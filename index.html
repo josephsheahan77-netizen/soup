@@ -142,6 +142,15 @@ ul.facts{margin:0;padding-left:20px;display:grid;gap:6px;max-width:60ch}
 .quickrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:8px}
 .quickrow input,.quickrow select{padding:9px;font-size:16px}
 @media (max-width:600px){.quickrow{grid-template-columns:minmax(0,1fr) auto}.quickrow select{grid-column:1/-1}}
+.sharerow{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.sheetwrap{position:fixed;inset:0;z-index:40;background:rgba(20,20,20,.45);display:grid;place-items:end center;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet{background:var(--card);color:var(--ink);border-radius:16px;padding:20px;width:100%;max-width:420px;display:grid;gap:10px;justify-items:center;text-align:center}
+.sheet h2{margin:0;font-family:var(--font-display);font-size:22px}
+.sheet p{margin:0}
+.sheet img{width:220px;height:220px;max-width:100%;image-rendering:pixelated;border-radius:8px;background:#fff}
+.shareurl{font-weight:700;font-size:17px}
+.sharebtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .how div{border-top:3px solid var(--a1);padding-top:10px}
 .how div:nth-child(2){border-color:var(--a2)}
@@ -203,7 +212,10 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       <p class="note" id="soupMsg" hidden></p>
       <div class="filters" id="soupFilters"></div>
       <div class="list" id="soupList"></div>
-      <button type="button" class="link" id="goHowto" style="color:var(--ink);font-weight:600;justify-self:start;padding:0;font-size:14px">Add <span data-c="name">Gorge Bowl</span> to your home screen</button>
+      <div class="sharerow">
+        <button type="button" class="btn" id="openShare">Share <span data-c="name">Gorge Bowl</span></button>
+        <button type="button" class="link" id="goHowto" style="color:var(--ink);font-weight:600;padding:0;font-size:14px">Add it to your home screen</button>
+      </div>
     </section>
 
     <section id="view-post" class="stack" hidden>
@@ -334,6 +346,21 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
     </footer>
   </div>
 </main>
+
+<div class="sheetwrap" id="shareSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <h2 id="shareTitle">Share <span data-c="name">Gorge Bowl</span></h2>
+    <p>Have a friend scan this with their phone camera:</p>
+    <img id="shareQR" src="qr/gorge-bowl-qr.png" alt="QR code that opens soupsandtunes.com/gorge" width="220" height="220">
+    <p class="shareurl" id="shareUrl">soupsandtunes.com/gorge</p>
+    <div class="sharebtns">
+      <button type="button" class="btn" id="shareNative">Share…</button>
+      <button type="button" class="btn ghost" id="shareCopy">Copy link</button>
+    </div>
+    <p class="note" id="shareMsg" aria-live="polite"></p>
+    <button type="button" class="link" id="shareClose">Close</button>
+  </div>
+</div>
 
 <aside class="sponsor" id="sponsor" aria-label="Local sponsor" hidden>
   <small>Local sponsor</small>
@@ -598,6 +625,27 @@ function showView(v){
 }
 document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
 $("#goHowto").addEventListener("click", () => showView("howto"));
+
+/* ---------- share ---------- */
+const SHARE_URL = "https://soupsandtunes.com/gorge";
+function closeShare(){ $("#shareSheet").hidden = true; $("#openShare").focus(); }
+$("#openShare").addEventListener("click", () => { $("#shareMsg").textContent = ""; $("#shareSheet").hidden = false; $("#shareNative").focus(); });
+$("#shareClose").addEventListener("click", closeShare);
+$("#shareSheet").addEventListener("click", e => { if (e.target.id === "shareSheet") closeShare(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#shareSheet").hidden) closeShare(); });
+if (!navigator.share) $("#shareNative").hidden = true;   // no share menu on this device: Copy link + QR still work
+$("#shareNative").addEventListener("click", async () => {
+  try { await navigator.share({title: COMMUNITY.name, text: "What's the soup today? " + COMMUNITY.name + " shows today's soups around town.", url: SHARE_URL}); }
+  catch(e){ /* cancelled */ }
+});
+$("#shareCopy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(SHARE_URL); $("#shareMsg").textContent = "Link copied."; }
+  catch(e){
+    const r = document.createRange(); r.selectNodeContents($("#shareUrl"));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    $("#shareMsg").textContent = "Press and hold the link to copy it.";
+  }
+});
 /* Home screen steps: show the ones for this phone. */
 function showPhone(ph){
   document.querySelectorAll(".phonepick button").forEach(b => b.setAttribute("aria-selected", b.dataset.phone === ph));
