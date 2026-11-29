@@ -680,7 +680,8 @@ function bestVoice(){
   };
   return vs.slice().sort((a,b) => score(b) - score(a))[0];
 }
-if ("speechSynthesis" in window && speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", () => {});
+/* Load the phone's voice list early, so the first tap already gets the best voice. */
+if ("speechSynthesis" in window){ try { speechSynthesis.getVoices(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", () => speechSynthesis.getVoices()); } catch(e){} }
 $("#speakBtn").addEventListener("click", () => {
   const synth = window.speechSynthesis;
   if (synth.speaking || synth.pending){ synth.cancel(); $("#speakBtn").setAttribute("aria-pressed", "false"); return; }
