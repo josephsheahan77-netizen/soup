@@ -9,7 +9,7 @@ const here = new URL(".", import.meta.url);
 const today = new Date().toLocaleDateString("en-CA", { timeZone: TZ });
 const lastDay = (() => { const d = new Date(today + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + DAYS_AHEAD); return d.toISOString().slice(0, 10); })();
 // Things on venue calendars that aren't live music.
-const NOT_MUSIC = /trivia|market|yoga|run club|\brun\b|quiz|bingo|karaoke|tour|history pub|breakfast|santa|workshop|class|tasting|dinner|brunch|comedy|movie|film|paint|craft|meeting|private|closed|fundraiser auction|pop-up|winery wednesday|line dancing/i;
+const NOT_MUSIC = /trivia|market|yoga|run club|\brun\b|quiz|bingo|karaoke|winery tour|makers tour|art tour|history pub|breakfast|santa|workshop|class|tasting|dinner|brunch|comedy|movie|film|paint|craft|meeting|private|closed|fundraiser auction|pop-up|winery wednesday|line dancing|\bvs\.?\b|game night|watch the game|photos with|gift-o|sprinkle|days off/i;
 
 const get = async (url, as = "text") => {
   const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (GorgeBowl calendar reader)" } });
@@ -76,7 +76,46 @@ async function edgefield() {
   return out;
 }
 
-const sources = { "Double Mountain": doubleMountain, "Walking Man": walkingMan, "McMenamins Edgefield": edgefield };
+/* Trout Lake Hall: its calendar service (Event Calendar App) answers in JSON, a few pages long. */
+async function troutLakeHall() {
+  const out = [];
+  let url = "https://api.eventcalendarapp.com/events?id=10864&widgetUuid=26d7de9e-195e-41c3-abfc-0a17e6a79124";
+  for (let page = 0; url && page < 6; page++) {
+    const data = await get(url, "json");
+    for (const e of data.events || []) {
+      const t = String(e.timezoneStart || "").match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);   // local start time
+      if (!t) continue;
+      out.push({ act: decode(e.summary || "").replace(/^\*?sold out\*?\s*[-–]?\s*/i, ""), title: e.summary || "",
+        venue: "Trout Lake Hall", town: "Trout Lake", day: t[1], time: t[2], url: e.url || "https://www.troutlakehall.com" });
+    }
+    url = data.pages && data.pages.nextPage;
+  }
+  return out;
+}
+
+/* Everybody's (White Salmon): a plain list on its location page, like "December 7th - Bottleneck Blues Band". */
+async function everybodys() {
+  const page = "https://everybodysbrewing.com/pages/locations-white-salmon";
+  const html = (await get(page)).replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ");
+  const lines = html.replace(/<[^>]+>/g, "\n").split("\n").map(decode).filter(Boolean);
+  const start = lines.findIndex(l => /live music every/i.test(l));
+  const months = ["january","february","march","april","may","june","july","august","september","october","november","december"];
+  const out = [];
+  for (let i = start + 1; start >= 0 && i < lines.length && i < start + 80; i++) {
+    const m = lines[i].match(/^([A-Z][a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*[-–]\s*(.*)$/);
+    if (!m || months.indexOf(m[1].toLowerCase()) < 0) continue;
+    const mon = months.indexOf(m[1].toLowerCase()) + 1, thisYear = +today.slice(0, 4);
+    const year = mon < +today.slice(5, 7) ? thisYear + 1 : thisYear;
+    const day = `${year}-${String(mon).padStart(2, "0")}-${String(m[2]).padStart(2, "0")}`;
+    const act = (m[3] || lines[i + 1] || "").trim();
+    const monday = new Date(day + "T12:00:00Z").getUTCDay() === 1;   // "Live music every Monday from 6-8pm"
+    out.push({ act, venue: "Everybody's Brewing", town: "White Salmon", day, time: monday ? "18:00" : "", url: page });
+  }
+  return out;
+}
+
+const sources = { "Double Mountain": doubleMountain, "Walking Man": walkingMan, "McMenamins Edgefield": edgefield,
+  "Trout Lake Hall": troutLakeHall, "Everybody's Brewing": everybodys };
 const report = {}; let shows = [];
 for (const [name, fn] of Object.entries(sources)) {
   try { const got = (await fn()).filter(s => s.act && !NOT_MUSIC.test(s.title || s.act)); report[name] = got.length; shows.push(...got); }

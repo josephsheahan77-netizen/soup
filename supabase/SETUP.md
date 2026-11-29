@@ -36,7 +36,7 @@ Until it's set up, the app still works but saves only on each device.
 ## Turning on "Post a show" (Tunes)
 Run [`shows.sql`](shows.sql) once (SQL Editor → New query → paste → Run). Until then the Tunes tab
 still lists venue calendars; only posting a show waits for this step.
-- Venue calendars (Double Mountain, Walking Man, Edgefield) come in every morning through
+- Venue calendars (Double Mountain, Walking Man, Edgefield, Trout Lake Hall, Everybody's) come in every morning through
   `.github/workflows/shows.yml`, which writes `tunes/shows.json`. To run it right away: GitHub →
   **Actions** → **Update shows** → **Run workflow**.
 - Add a show by hand (Granada, pFriem...) in `tunes/manual.json`. It shows up after the next morning run.
