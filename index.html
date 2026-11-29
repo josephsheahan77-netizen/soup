@@ -339,6 +339,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
         <h2>Hands-free</h2>
         <ul class="facts">
           <li>Tap the speaker at the top to hear today's soups read out loud.</li>
+          <li>Want a softer voice? On iPhone: Settings → Accessibility → Spoken Content → Voices → English, and download <b>Ava (Premium)</b> or <b>Zoe (Premium)</b>. Gorge Bowl uses it automatically.</li>
           <li>Posting? Tap the microphone on your keyboard and say the soup.</li>
           <li>Want a nudge? <a href="remind/?lunch" style="color:var(--ink);font-weight:600">Add a daily lunchtime reminder</a>.</li>
         </ul>
@@ -655,21 +656,43 @@ $("#welcomeHome").addEventListener("click", () => { showView("howto"); $("#homes
 
 /* ---------- hear today's soups (the phone's own voice, nothing sent anywhere) ---------- */
 if (!("speechSynthesis" in window)) $("#speakBtn").hidden = true;
-function soupsAsSpeech(){
+/* Read it as short sentences with pauses, in the most natural voice this phone has. */
+function soupLines(){
   const today = restaurants.filter(r => soups[r.id]).map(r => ({r, s: soups[r.id]}))
     .sort((a,b) => rank(a.r.id) - rank(b.r.id));
-  if (!today.length) return "No soups have been posted yet today.";
-  return "Here are today's soups. " + today.map(({r,s}) =>
-    `${r.name}${r.town ? ", in " + r.town : ""}: ${s.soup}.${s.special ? " Also today: " + s.special + "." : ""}`).join(" ");
+  if (!today.length) return ["No soups have been posted yet today."];
+  return [`Here are today's soups.`].concat(today.map(({r,s}) =>
+    `${r.name}${r.town ? ", in " + r.town : ""}, has ${s.soup}.${s.special ? " Also, " + s.special + "." : ""}`));
 }
+function bestVoice(){
+  const vs = (speechSynthesis.getVoices() || []).filter(v => /^en(-|_|$)/i.test(v.lang));
+  if (!vs.length) return null;
+  const score = v => {
+    const n = v.name.toLowerCase(); let sc = 0;
+    if (/premium/.test(n)) sc += 50;
+    if (/enhanced|natural|neural/.test(n)) sc += 40;
+    if (/^(ava|zoe|samantha|allison|susan|evan|nathan|serena)\b/.test(n)) sc += 20;
+    if (/google us english|google uk english female/.test(n)) sc += 25;
+    if (/en-us/i.test(v.lang)) sc += 5;
+    if (/compact|novelty|fred|ralph|kathy|junior|bad news|bells|boing|bubbles|cellos|whisper|zarvox|trinoids|albert|jester|superstar|organ|wobble|hysterical/.test(n)) sc -= 100;
+    if (v.localService) sc += 1;
+    return sc;
+  };
+  return vs.slice().sort((a,b) => score(b) - score(a))[0];
+}
+if ("speechSynthesis" in window && speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", () => {});
 $("#speakBtn").addEventListener("click", () => {
   const synth = window.speechSynthesis;
-  if (synth.speaking){ synth.cancel(); $("#speakBtn").setAttribute("aria-pressed", "false"); return; }
-  const u = new SpeechSynthesisUtterance(soupsAsSpeech());
-  u.rate = 0.95;
-  u.onend = u.onerror = () => $("#speakBtn").setAttribute("aria-pressed", "false");
+  if (synth.speaking || synth.pending){ synth.cancel(); $("#speakBtn").setAttribute("aria-pressed", "false"); return; }
+  const voice = bestVoice(), lines = soupLines();
   $("#speakBtn").setAttribute("aria-pressed", "true");
-  synth.speak(u);
+  lines.forEach((text, k) => {
+    const u = new SpeechSynthesisUtterance(text);
+    if (voice){ u.voice = voice; u.lang = voice.lang; }
+    u.rate = 0.92; u.pitch = 1;
+    if (k === lines.length - 1) u.onend = u.onerror = () => $("#speakBtn").setAttribute("aria-pressed", "false");
+    synth.speak(u);   // each line is queued, so the phone pauses naturally between restaurants
+  });
 });
 
 /* ---------- share ---------- */
