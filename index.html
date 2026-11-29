@@ -34,9 +34,17 @@ body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font-b
 
 header{background:var(--band);color:var(--band-ink);transition:background-color .8s ease;padding-top:env(safe-area-inset-top,0px)}
 header .wrap{padding-block:22px 0;display:grid;gap:14px}
-.brand{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .brand h1{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,7vw,44px);line-height:1;margin:0;letter-spacing:-.02em}
 .brand p{margin:6px 0 0;opacity:.85;font-size:15px}
+.hdr-ic{display:flex;gap:8px;align-self:flex-start}
+.icbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--band-ink) 50%,transparent);background:transparent;color:var(--band-ink);display:grid;place-items:center;cursor:pointer}
+.icbtn[aria-pressed="true"]{background:var(--band-ink);color:var(--band)}
+.welcome{position:relative;background:var(--band);color:var(--band-ink);border-radius:14px;padding:14px 16px;display:grid;gap:8px;transition:background-color .8s ease}
+.welcome b{font-size:16px;padding-right:28px}.welcome p{margin:0;font-size:14px;opacity:.9}
+.wrow{display:flex;gap:8px;flex-wrap:wrap}
+.wpill{display:inline-flex;align-items:center;gap:6px;font:600 14px var(--font-body);padding:8px 12px;border-radius:999px;border:0;background:var(--band-ink);color:var(--band);text-decoration:none;cursor:pointer}
+.wx{position:absolute;right:6px;top:4px;background:none;border:0;color:var(--band-ink);font-size:26px;line-height:1;padding:6px 10px;cursor:pointer;opacity:.75}
 .brand p.family{margin-top:2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
 .title{display:flex;align-items:center;gap:12px}
 .mark{width:clamp(44px,11vw,60px);height:auto;flex:none}
@@ -59,7 +67,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 main .wrap{padding-block:22px 48px;display:grid;gap:22px}
 .stack{display:grid;gap:14px}
 .daybar{display:grid;gap:4px}
-.toplink{font-size:14px;font-weight:600;color:var(--ink)}
 .daybar h2{font-family:var(--font-display);font-size:24px;margin:0;font-weight:700}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font:500 13px var(--font-body);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 11px;border-radius:999px;cursor:pointer}
@@ -142,7 +149,6 @@ ul.facts{margin:0;padding-left:20px;display:grid;gap:6px;max-width:60ch}
 .quickrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:8px}
 .quickrow input,.quickrow select{padding:9px;font-size:16px}
 @media (max-width:600px){.quickrow{grid-template-columns:minmax(0,1fr) auto}.quickrow select{grid-column:1/-1}}
-.sharerow{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .sheetwrap{position:fixed;inset:0;z-index:40;background:rgba(20,20,20,.45);display:grid;place-items:end center;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .sheet{background:var(--card);color:var(--ink);border-radius:16px;padding:20px;width:100%;max-width:420px;display:grid;gap:10px;justify-items:center;text-align:center}
@@ -185,6 +191,10 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
           <p class="family">part of Soups &amp; Tunes</p>
         </div>
       </div>
+      <div class="hdr-ic">
+        <button type="button" class="icbtn" id="speakBtn" aria-label="Hear today's soups" title="Hear today's soups"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+        <button type="button" class="icbtn" id="openShare" aria-label="Share Gorge Bowl" title="Share"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+      </div>
     </div>
     <nav class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-view="soup">Soup today</button>
@@ -199,8 +209,16 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   <div class="wrap">
 
     <section id="view-soup" class="stack">
-      <div class="daybar"><h2 id="soupDate">Today</h2>
-        <a class="toplink" href="remind/?lunch">Get a daily lunchtime reminder to check the soups</a></div>
+      <div class="daybar"><h2 id="soupDate">Today</h2></div>
+      <div class="welcome" id="welcome" hidden>
+        <button type="button" class="wx" id="welcomeX" aria-label="Hide this">×</button>
+        <b>New here? Make it a one-tap app</b>
+        <p>This goes away once Gorge Bowl is on your home screen.</p>
+        <div class="wrow">
+          <button type="button" class="wpill" id="welcomeHome"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg> Add to home screen</button>
+          <a class="wpill" href="remind/?lunch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg> Lunch reminder</a>
+        </div>
+      </div>
       <form class="quick" id="quickForm" novalidate hidden>
         <label for="qRest">Seeing a soup board? Post it</label>
         <div class="quickrow">
@@ -212,10 +230,6 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       <p class="note" id="soupMsg" hidden></p>
       <div class="filters" id="soupFilters"></div>
       <div class="list" id="soupList"></div>
-      <div class="sharerow">
-        <button type="button" class="btn" id="openShare">Share <span data-c="name">Gorge Bowl</span></button>
-        <button type="button" class="link" id="goHowto" style="color:var(--ink);font-weight:600;padding:0;font-size:14px">Add it to your home screen</button>
-      </div>
     </section>
 
     <section id="view-post" class="stack" hidden>
@@ -310,7 +324,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
         <ol class="steps">
           <li><span>Tap <b>Post a soup</b>.</span></li>
           <li><span>Pick the restaurant, or tap <b>Use my location</b> when you're there. Not listed? Pick <b>+ Add a restaurant</b> and search for it.</span></li>
-          <li><span>Type the soup, plus any second soup or specials.</span></li>
+          <li><span>Type the soup, plus any second soup or specials. Tip: tap the microphone on your keyboard to say it instead.</span></li>
           <li><span>Tap <b>Post soup</b>.</span></li>
         </ol>
       </div>
@@ -319,6 +333,15 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
         <h2>For restaurants</h2>
         <p>Post your soup just like anyone else: tap <b>Post a soup</b>, type it, done.</p>
         <p>Want a nudge every morning? <a href="remind/" style="color:var(--ink);font-weight:600">Add a daily 9:30 reminder to your phone</a>. Works on iPhone and Android.</p>
+      </div>
+
+      <div class="guide">
+        <h2>Hands-free</h2>
+        <ul class="facts">
+          <li>Tap the speaker at the top to hear today's soups read out loud.</li>
+          <li>Posting? Tap the microphone on your keyboard and say the soup.</li>
+          <li>Want a nudge? <a href="remind/?lunch" style="color:var(--ink);font-weight:600">Add a daily lunchtime reminder</a>.</li>
+        </ul>
       </div>
 
       <div class="guide">
@@ -624,7 +647,30 @@ function showView(v){
   window.scrollTo(0,0);
 }
 document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
-$("#goHowto").addEventListener("click", () => showView("howto"));
+/* One-time welcome banner: hidden once opened from the home screen, or after ×. */
+const installed = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+if (!installed && !load("gb.welcomeOff", false)) $("#welcome").hidden = false;
+$("#welcomeX").addEventListener("click", () => { $("#welcome").hidden = true; save("gb.welcomeOff", true); });
+$("#welcomeHome").addEventListener("click", () => { showView("howto"); $("#homescreen").scrollIntoView({behavior: "smooth"}); });
+
+/* ---------- hear today's soups (the phone's own voice, nothing sent anywhere) ---------- */
+if (!("speechSynthesis" in window)) $("#speakBtn").hidden = true;
+function soupsAsSpeech(){
+  const today = restaurants.filter(r => soups[r.id]).map(r => ({r, s: soups[r.id]}))
+    .sort((a,b) => rank(a.r.id) - rank(b.r.id));
+  if (!today.length) return "No soups have been posted yet today.";
+  return "Here are today's soups. " + today.map(({r,s}) =>
+    `${r.name}${r.town ? ", in " + r.town : ""}: ${s.soup}.${s.special ? " Also today: " + s.special + "." : ""}`).join(" ");
+}
+$("#speakBtn").addEventListener("click", () => {
+  const synth = window.speechSynthesis;
+  if (synth.speaking){ synth.cancel(); $("#speakBtn").setAttribute("aria-pressed", "false"); return; }
+  const u = new SpeechSynthesisUtterance(soupsAsSpeech());
+  u.rate = 0.95;
+  u.onend = u.onerror = () => $("#speakBtn").setAttribute("aria-pressed", "false");
+  $("#speakBtn").setAttribute("aria-pressed", "true");
+  synth.speak(u);
+});
 
 /* ---------- share ---------- */
 const SHARE_URL = "https://soupsandtunes.com/gorge";
