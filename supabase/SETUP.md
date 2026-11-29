@@ -147,3 +147,10 @@ addresses: each phone gets a random ID stored only on that phone. Only you can s
 select * from daily_stats order by day desc limit 14;
 ```
 Columns: `visitors` (different phones that day), `new_visitors` (first time ever), `views` (total opens), `soups_posted`.
+
+# Spam guards (links, phone numbers, shouting, and a posting limit)
+
+1. **Run [`keep-it-kind.sql`](keep-it-kind.sql) again** (it now also blocks links, emails, phone numbers and ALL-CAPS shouting).
+2. **Run [`rate-limit.sql`](rate-limit.sql)** once. It allows up to 20 new soups or restaurants per hour from one
+   internet connection. Only a scrambled, salted fingerprint of the connection is kept, never the address, and it's
+   deleted after a day. Posts you make from the SQL Editor aren't limited.
