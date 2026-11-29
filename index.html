@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gorge Bowl</title>
 <meta name="description" content="Today's soup at lunch spots around the Columbia River Gorge.">
-<meta name="theme-color" content="#1f3a2b">
+<meta name="theme-color" content="#3a2a18">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -13,18 +13,25 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Gorge Bowl">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" href="fonts/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fonts: Fraunces for headings, Work Sans for everything else (both free, SIL Open Font License, hosted here). */
+@font-face{font-family:"Fraunces";font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:700 800;font-display:swap;src:url(fonts/fraunces-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:400;font-display:swap;src:url(fonts/work-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:500;font-display:swap;src:url(fonts/work-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:600;font-display:swap;src:url(fonts/work-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:700;font-display:swap;src:url(fonts/work-sans-latin-700-normal.woff2) format("woff2")}
 /* Layout: a pine band frames a light seasonal ground. Ink stays black; only the color world changes with the season. */
 :root{
   color-scheme: light;
   --ink:#141414; --ink-soft:#4a4a44;
-  --font-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
-  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --band:#1f3a2b; --band-ink:#f7ecd6;
-  --ground:#f6e6cb; --card:#fffaf1; --line:#e2c9a0;
-  --a1:#c4561f; --a2:#b3261e; --a3:#e8b23a;
+  --font-display:"Fraunces",Georgia,serif;
+  --font-body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --band:#3a2a18; --band-ink:#fbe9b0;
+  --ground:#fcf0cf; --card:#fffaf0; --line:#eccf86;
+  --a1:#d0800a; --a2:#b5530a; --a3:#f2b705;
 }
 
 *{box-sizing:border-box}
@@ -32,11 +39,15 @@
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;transition:background-color .8s ease;padding-bottom:env(safe-area-inset-bottom,0px)}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-header{background:var(--band);color:var(--band-ink);transition:background-color .8s ease;padding-top:env(safe-area-inset-top,0px)}
+header{background-color:var(--band);background-image:var(--hdr-photo,none);background-size:cover;background-position:center 35%;color:var(--band-ink);transition:background-color .8s ease;padding-top:env(safe-area-inset-top,0px)}
+header.photo .wrap{padding-top:clamp(80px,22vw,150px)}
+header.photo .brand h1,header.photo .brand p{text-shadow:0 1px 8px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.5)}
+header.photo .brand p{opacity:1}
+header.photo .icbtn{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.7);color:#fff}
 header .wrap{padding-block:22px 0;display:grid;gap:14px}
 .brand{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.brand h1{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,7vw,44px);line-height:1;margin:0;letter-spacing:-.02em}
-.brand p{margin:6px 0 0;opacity:.85;font-size:15px}
+.brand h1{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,7vw,44px);line-height:1;margin:0;letter-spacing:-.02em}
+.brand p{margin:6px 0 0;opacity:.85;font-size:14px}
 .hdr-ic{display:flex;gap:8px;align-self:flex-start}
 .icbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--band-ink) 50%,transparent);background:transparent;color:var(--band-ink);display:grid;place-items:center;cursor:pointer}
 .icbtn[aria-pressed="true"]{background:var(--band-ink);color:var(--band)}
@@ -59,9 +70,10 @@ button,.chip{touch-action:manipulation}
 
 .foot{display:grid;gap:12px}
 
-nav.tabs{display:flex;gap:4px}
-nav.tabs button{font:700 15px var(--font-display);background:transparent;border:0;color:var(--band-ink);opacity:.7;padding:10px 12px 12px;white-space:nowrap;cursor:pointer;border-radius:10px 10px 0 0}
-nav.tabs button[aria-selected="true"]{background:var(--ground);color:var(--ink);opacity:1}
+nav.tabs{display:grid;grid-template-columns:1fr 1.15fr .8fr .8fr;gap:2px;margin-inline:-6px}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;font:600 14px var(--font-body);background:transparent;border:0;border-bottom:3px solid transparent;color:var(--band-ink);opacity:.72;padding:6px 2px 9px;white-space:nowrap;cursor:pointer}
+nav.tabs button i{font-style:normal;font-size:20px;line-height:1.2}
+nav.tabs button[aria-selected="true"]{opacity:1;border-bottom-color:var(--a3)}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
 
 main .wrap{padding-block:22px 48px;display:grid;gap:22px}
@@ -73,11 +85,11 @@ main .wrap{padding-block:22px 48px;display:grid;gap:22px}
 .chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--card)}
 
 .list{display:grid;gap:10px}
-.soup{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:2px;transition:background-color .8s ease,border-color .8s ease}
+.soup{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--a3);border-radius:12px;padding:14px 16px;display:grid;gap:2px;transition:background-color .8s ease,border-color .8s ease}
 .where{font-weight:600;font-size:14px;display:grid;gap:0}
 .where small{font-weight:400;color:var(--ink-soft);font-size:12px}
 .where a{color:var(--ink-soft);font-weight:500;font-size:12px}
-.soup h3{margin:0;font-family:var(--font-display);font-size:24px;font-weight:700;line-height:1.2}
+.soup h3{margin:0;font-family:var(--font-display);font-size:23px;font-weight:600;line-height:1.2}
 .soup h3.none{font-size:16px;font-weight:500;color:var(--ink-soft);font-family:var(--font-body)}
 .special{font-size:14px;color:var(--ink-soft);margin-top:4px}
 .special b{font-weight:600;color:var(--ink)}
@@ -177,6 +189,19 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   .how,.manual{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Tunes */
+.show{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--a3);border-radius:12px;padding:12px 16px;display:grid;gap:2px}
+.show h3{margin:0;font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.2}
+.show .at{font-size:15px;color:var(--ink-soft)}
+.show .at b{color:var(--ink);font-weight:600}
+.show .at a{color:var(--ink-soft)}
+.tag{justify-self:start;font-size:12px;font-weight:500;background:color-mix(in srgb,var(--a3) 30%,var(--card));border-radius:6px;padding:1px 8px;margin-top:4px}
+.dayhead{font-family:var(--font-display);font-size:22px;font-weight:700;margin:10px 0 0}
+.dayhead:first-child{margin-top:0}
+.dayhead span{font:400 14px var(--font-body);color:var(--ink-soft);margin-left:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--band);border-radius:12px;overflow:hidden}
+.seg button{font:600 16px var(--font-body);padding:10px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--band);color:var(--band-ink)}
 </style>
 </head>
 <body>
@@ -187,8 +212,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
         <img class="mark" src="icons/mark.svg" alt="" width="56" height="56">
         <div>
           <h1 data-c="name">Gorge Bowl</h1>
-          <p data-c="tagline">Soups around the Gorge</p>
-          <p class="family">part of Soups &amp; Tunes</p>
+          <p data-c="tagline">Soups &amp; tunes around the Gorge</p>
         </div>
       </div>
       <div class="hdr-ic">
@@ -197,9 +221,10 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       </div>
     </div>
     <nav class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-view="soup">Soup today</button>
-      <button role="tab" aria-selected="false" data-view="post">Post a soup</button>
-      <button role="tab" aria-selected="false" data-view="howto">How to</button>
+      <button role="tab" aria-selected="true" data-view="soup"><i aria-hidden="true">🍲</i>Soup today</button>
+      <button role="tab" aria-selected="false" data-view="tunes"><i aria-hidden="true">🎵</i>Tunes tonight</button>
+      <button role="tab" aria-selected="false" data-view="post"><i aria-hidden="true">＋</i>Post</button>
+      <button role="tab" aria-selected="false" data-view="howto"><i aria-hidden="true">?</i>How to</button>
     </nav>
   </div>
   <div class="stripes"><span></span><span></span><span></span></div>
@@ -232,9 +257,45 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       <div class="list" id="soupList"></div>
     </section>
 
+    <section id="view-tunes" class="stack" hidden>
+      <div class="daybar"><h2>Live music around the Gorge</h2><p class="note">Tonight and the next two weeks. Playing somewhere? <button type="button" class="link" id="goPostShow" style="padding:0;color:var(--ink);font-weight:600">Post a show</button>.</p></div>
+      <div class="filters" id="tuneFilters"></div>
+      <div class="list" id="tuneList"></div>
+    </section>
+
     <section id="view-post" class="stack" hidden>
-      <div class="panel">
-        <h2>Post today's soup</h2>
+      <div class="seg" role="group" aria-label="What are you posting?">
+        <button type="button" data-what="soup" aria-pressed="true">🍲 A soup</button>
+        <button type="button" data-what="show" aria-pressed="false">🎵 A show</button>
+      </div>
+      <div class="panel" id="showPanel" hidden>
+        <h2>Post a show</h2>
+        <p>Live music anywhere around the Gorge. It drops off the list after the night it happens.</p>
+        <form class="post" id="showForm" novalidate>
+          <div class="field">
+            <label for="sAct">Who's playing?</label>
+            <input id="sAct" type="text" placeholder="e.g. The Variants, or Open mic" maxlength="60" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sVenue">Where?</label>
+            <select id="sVenue"></select>
+          </div>
+          <div class="manual" id="sOtherBox" hidden>
+            <input id="sVenueOther" type="text" placeholder="Name of the place" maxlength="50" aria-label="Name of the place">
+            <select id="sTown" aria-label="Town"></select>
+          </div>
+          <div class="manual">
+            <div class="field"><label for="sDay">Day</label><input id="sDay" type="date"></div>
+            <div class="field"><label for="sTime">Starts (optional)</label><input id="sTime" type="time"></div>
+          </div>
+          <div class="row">
+            <button type="submit" class="btn">Post show</button>
+            <span class="toast" id="showToast" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+      <div class="panel" id="soupPanel">
+        <h2>Post a soup</h2>
         <p>Type in today's soup. Soups clear at the end of the day, so tomorrow starts fresh.</p>
         <p class="pnote" style="font-size:16px;opacity:1">Are you posting for a restaurant? <a href="remind/" style="color:var(--band-ink);font-weight:700">Get a daily reminder to post</a>.</p>
         <div class="picked owner" id="ownerBar" hidden>
@@ -322,7 +383,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       <div class="guide">
         <h2>Post today's soup</h2>
         <ol class="steps">
-          <li><span>Tap <b>Post a soup</b>.</span></li>
+          <li><span>Tap <b>Post</b>.</span></li>
           <li><span>Pick the restaurant, or tap <b>Use my location</b> when you're there. Not listed? Pick <b>+ Add a restaurant</b> and search for it.</span></li>
           <li><span>Type the soup, plus any second soup or specials. Tip: tap the microphone on your keyboard to say it instead.</span></li>
           <li><span>Tap <b>Post soup</b>.</span></li>
@@ -330,15 +391,25 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       </div>
 
       <div class="guide">
+        <h2>Post a show</h2>
+        <ol class="steps">
+          <li><span>Tap <b>Post</b>, then <b>A show</b>.</span></li>
+          <li><span>Type who's playing, pick the place and the day.</span></li>
+          <li><span>Tap <b>Post show</b>. It shows under <b>Tunes tonight</b> and drops off after the night it happens.</span></li>
+        </ol>
+        <p>Some venues' own calendars come in on their own each day, so you'll see their shows without anyone posting.</p>
+      </div>
+
+      <div class="guide">
         <h2>For restaurants</h2>
-        <p>Post your soup just like anyone else: tap <b>Post a soup</b>, type it, done.</p>
+        <p>Post your soup just like anyone else: tap <b>Post</b>, type it, done.</p>
         <p>Want a nudge every morning? <a href="remind/" style="color:var(--ink);font-weight:600">Add a daily 9:30 reminder to your phone</a>. Works on iPhone and Android.</p>
       </div>
 
       <div class="guide">
         <h2>Hands-free</h2>
         <ul class="facts">
-          <li>Tap the speaker at the top to hear today's soups read out loud.</li>
+          <li>Tap the speaker at the top to hear today's soups read out loud. On <b>Tunes tonight</b>, it reads tonight's shows.</li>
           <li>Want a softer voice? On iPhone: Settings → Accessibility → Spoken Content → Voices → English, and download <b>Ava (Premium)</b> or <b>Zoe (Premium)</b>. Gorge Bowl uses it automatically.</li>
           <li>Posting? Tap the microphone on your keyboard and say the soup.</li>
           <li>Want a nudge? <a href="remind/?lunch" style="color:var(--ink);font-weight:600">Add a daily lunchtime reminder</a>.</li>
@@ -357,9 +428,9 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       <div class="guide">
         <h2>The house rules</h2>
         <ul class="facts">
-          <li>No comments, no reviews, no ratings. Just soup.</li>
+          <li>No comments, no reviews, no ratings. Just soups and shows.</li>
           <li>We count visits anonymously, so we know how many people check the soups. No names, no ad tracking, and "Use my location" never leaves your phone.</li>
-          <li>Soups clear every night. The colors follow the seasons.</li>
+          <li>Soups clear every night, and shows drop off after they happen. The colors and the photo up top follow the seasons.</li>
         </ul>
       </div>
     </section>
@@ -399,11 +470,19 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 const COMMUNITY = {
   id: "gorge",
   name: "Gorge Bowl",
-  tagline: "Soups around the Gorge",
+  tagline: "Soups & tunes around the Gorge",
   description: "Today's soup at lunch spots around the Columbia River Gorge.",
   area: "around the Gorge",                   // used in phrases like "places around the Gorge"
   timeZone: "America/Los_Angeles",            // when "today" starts and ends
   search: {lat: 45.70, lon: -121.50, bbox: "-122.20,45.45,-120.80,45.95"},  // map area for place search
+  /* Music venues for the "Post a show" list. Anyone can also type a place that isn't here. */
+  venues: [
+    ["The Ruins","Hood River"],["Hood River Brewing","Hood River"],["Ferment Brewing","Hood River"],["Double Mountain","Hood River"],
+    ["64 Taphouse","Hood River"],["pFriem","Hood River"],["Everybody's Brewing","White Salmon"],["Bargeway Pub","The Dalles"],
+    ["River City Saloon","The Dalles"],["Granada Theatre","The Dalles"],["Wines on Second","The Dalles"],["Sunshine Mill","The Dalles"],
+    ["Walking Man","Stevenson"],["Clark & Lewie's","Stevenson"],["Thunder Island Brewing","Cascade Locks"],["Solera Brewery","Parkdale"],
+    ["Trout Lake Hall","Trout Lake"],["McMenamins Edgefield","Troutdale"]
+  ],
   towns: ["Hood River", "White Salmon", "Bingen", "The Dalles", "Mosier", "Cascade Locks", "Parkdale", "Stevenson", "Lyle", "Trout Lake", "Husum", "Underwood"],
   /* This month's sponsors. Each one is a 320 x 50 banner (see SPONSORS.md). The banner shows one
      at a time, in random order, switching every 20 seconds. Empty list = no banner at all.
@@ -641,9 +720,107 @@ $("#soupList").addEventListener("submit", async e => {
   } catch(err){ editing = null; flash(err.message + "."); refresh(); renderSoups(); }
 });
 
+/* ---------- tunes ----------
+   Shows come from two places: tunes/shows.json (venue calendars, pulled in once a day, plus
+   regular nights) and the "shows" table, where anyone can post one. Only the next two weeks show. */
+let shows = [], regulars = [], showsLoaded = false, tuneTown = "all", postedHere = [];
+const WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const addDays = (k, n) => { const d = new Date(k + "T12:00:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("en-CA"); };
+const nice12 = t => { if (!t) return ""; const [h, m] = t.split(":").map(Number); if (isNaN(h)) return ""; return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "am" : "pm"}`; };
+async function loadShows(){
+  const [file, posted] = await Promise.all([
+    fetch("tunes/shows.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+    REMOTE ? api("upcoming_shows?select=*").catch(() => []) : Promise.resolve([])
+  ]);
+  shows = [...(file.shows || []), ...(Array.isArray(posted) ? posted : []), ...postedHere]
+    .filter(x => x && x.act && x.venue && /^\d{4}-\d{2}-\d{2}$/.test(x.day || ""));
+  regulars = (file.regulars || []).filter(x => x && x.act && x.venue && x.weekday >= 0);
+  showsLoaded = true;
+  renderTunes();
+}
+function upcoming(){
+  const today = todayKey(), last = addDays(today, 13), out = [], seen = new Set();
+  const add = x => { const k = (x.day + "|" + x.venue + "|" + x.act).toLowerCase(); if (!seen.has(k)){ seen.add(k); out.push(x); } };
+  shows.filter(x => x.day >= today && x.day <= last).forEach(add);
+  for (let i = 0; i <= 13; i++){
+    const day = addDays(today, i), wd = new Date(day + "T12:00:00").getDay();
+    regulars.filter(r => r.weekday === wd && !(r.until && day > r.until) && !(r.from && day < r.from))
+      .forEach(r => add({...r, day, regular: true}));
+  }
+  return out.sort((a,b) => a.day.localeCompare(b.day) || (a.time || "99").localeCompare(b.time || "99") || a.venue.localeCompare(b.venue));
+}
+function dayLabel(day){
+  const today = todayKey(), d = new Date(day + "T12:00:00");
+  const date = d.toLocaleDateString(undefined, {month: "short", day: "numeric"});
+  if (day === today) return ["Tonight", d.toLocaleDateString(undefined, {weekday: "long"}) + ", " + date];
+  if (day === addDays(today, 1)) return ["Tomorrow", d.toLocaleDateString(undefined, {weekday: "long"}) + ", " + date];
+  return [WEEKDAYS[d.getDay()], date];
+}
+function renderTunes(){
+  if (!showsLoaded){ $("#tuneList").innerHTML = `<div class="empty"><h3>Loading shows…</h3></div>`; return; }
+  const all = upcoming();
+  const towns = [...new Set(all.map(x => x.town).filter(Boolean))].sort();
+  if (tuneTown !== "all" && !towns.includes(tuneTown)) tuneTown = "all";
+  $("#tuneFilters").hidden = towns.length < 2;
+  $("#tuneFilters").innerHTML = ["all", ...towns].map(t => `<button class="chip" data-f="${esc(t)}" aria-pressed="${t===tuneTown}">${t==="all" ? "All" : esc(t)}</button>`).join("");
+  const list = all.filter(x => tuneTown === "all" || x.town === tuneTown);
+  const byDay = {}; list.forEach(x => (byDay[x.day] = byDay[x.day] || []).push(x));
+  const today = todayKey();
+  if (!byDay[today]) byDay[today] = [];
+  $("#tuneList").innerHTML = Object.keys(byDay).sort().map(day => {
+    const [h, sub] = dayLabel(day);
+    return `<h3 class="dayhead">${h}<span>${esc(sub)}</span></h3>` + (byDay[day].length ? byDay[day].map(x => `
+    <article class="show">
+      <h3>${esc(x.act)}</h3>
+      <div class="at">${x.time ? `<b>${nice12(x.time)}</b> · ` : ""}${esc(x.venue)}${x.town ? ", " + esc(x.town) : ""}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Details</a>` : ""}</div>
+      ${x.regular ? `<span class="tag">Every ${WEEKDAYS[x.weekday]}</span>` : ""}
+    </article>`).join("") : `<p class="waiting">Nothing posted for tonight${tuneTown !== "all" ? " in " + esc(tuneTown) : ""} yet. Know of a show? <button type="button" class="link" data-act="postshow">Post it</button>.</p>`);
+  }).join("");
+}
+$("#tuneFilters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; tuneTown = b.dataset.f; renderTunes(); });
+$("#tuneList").addEventListener("click", e => { if (e.target.closest('[data-act="postshow"]')) openShowForm(); });
+$("#goPostShow").addEventListener("click", () => openShowForm());
+
+/* Post: a soup or a show. */
+function postWhat(w){
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.what === w));
+  $("#soupPanel").hidden = w !== "soup"; $("#showPanel").hidden = w !== "show";
+}
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => postWhat(b.dataset.what)));
+function openShowForm(){ showView("post"); postWhat("show"); }
+$("#sVenue").innerHTML = `<option value="">Pick the place</option>` + COMMUNITY.venues.slice().sort((a,b) => a[0].localeCompare(b[0]))
+  .map(([n, t], i) => `<option value="${esc(n)}|${esc(t)}">${esc(n)} · ${esc(t)}</option>`).join("") + `<option value="__other">Somewhere else</option>`;
+$("#sTown").innerHTML = [...COMMUNITY.towns, "Troutdale"].map(t => `<option>${esc(t)}</option>`).join("");
+$("#sVenue").addEventListener("change", () => { $("#sOtherBox").hidden = $("#sVenue").value !== "__other"; });
+$("#sDay").value = todayKey(); $("#sDay").min = todayKey(); $("#sDay").max = addDays(todayKey(), 90);
+$("#showForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const say = m => { $("#showToast").textContent = m; };
+  const act = $("#sAct").value.trim(); let venue = "", town = "";
+  if ($("#sVenue").value === "__other"){ venue = $("#sVenueOther").value.trim(); town = $("#sTown").value; }
+  else [venue, town] = $("#sVenue").value.split("|");
+  const day = $("#sDay").value, time = $("#sTime").value;
+  if (!act){ say("Who's playing?"); $("#sAct").focus(); return; }
+  if (!venue){ say("Pick the place."); $("#sVenue").focus(); return; }
+  if (!day || day < todayKey()){ say("Pick today or a day coming up."); $("#sDay").focus(); return; }
+  const btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true;
+  try {
+    const row = await api("rpc/post_show", {p_act: act, p_venue: venue, p_town: town || "", p_day: day, p_time: time || null});
+    if (row && row.act){ shows.push(row); postedHere.push(row); }
+    $("#sAct").value = ""; $("#sTime").value = ""; say("Posted. Thanks!");
+    renderTunes(); setTimeout(() => { say(""); showView("tunes"); }, 900);
+  } catch(err){
+    say(/could not find|post_show|does not exist/i.test(err.message) ? "Posting shows turns on soon. Thanks for trying!" : err.message + ".");
+  }
+  btn.disabled = false;
+});
+
 /* ---------- views ---------- */
+let currentView = "soup";
 function showView(v){
-  ["soup","post","howto"].forEach(n => { $("#view-"+n).hidden = n!==v; });
+  currentView = v;
+  ["soup","tunes","post","howto"].forEach(n => { $("#view-"+n).hidden = n!==v; });
+  if (v === "tunes"){ renderTunes(); if (!showsLoaded) loadShows(); }
   document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view===v));
   window.scrollTo(0,0);
 }
@@ -663,6 +840,12 @@ function soupLines(){
   if (!today.length) return ["No soups have been posted yet today."];
   return [`Here are today's soups.`].concat(today.map(({r,s}) =>
     `${r.name}${r.town ? ", in " + r.town : ""}, has ${s.soup}.${s.special ? " Also, " + s.special + "." : ""}`));
+}
+function tuneLines(){
+  const tonight = upcoming().filter(x => x.day === todayKey());
+  if (!tonight.length) return ["No shows posted for tonight yet."];
+  return ["Here's the live music tonight."].concat(tonight.map(x =>
+    `${x.act}, at ${x.venue}${x.town ? " in " + x.town : ""}${x.time ? ", at " + nice12(x.time).replace("pm", "P M").replace("am", "A M") : ""}.`));
 }
 function bestVoice(){
   const vs = (speechSynthesis.getVoices() || []).filter(v => /^en(-|_|$)/i.test(v.lang));
@@ -685,7 +868,7 @@ if ("speechSynthesis" in window){ try { speechSynthesis.getVoices(); if (speechS
 $("#speakBtn").addEventListener("click", () => {
   const synth = window.speechSynthesis;
   if (synth.speaking || synth.pending){ synth.cancel(); $("#speakBtn").setAttribute("aria-pressed", "false"); return; }
-  const voice = bestVoice(), lines = soupLines();
+  const voice = bestVoice(), lines = currentView === "tunes" ? tuneLines() : soupLines();
   $("#speakBtn").setAttribute("aria-pressed", "true");
   lines.forEach((text, k) => {
     const u = new SpeechSynthesisUtterance(text);
@@ -863,10 +1046,10 @@ $("#findMe").addEventListener("click", findWhereIAm);
    The colors follow the calendar. Each season holds its own palette, and over the last
    three weeks before the next season starts, the colors slowly blend into the next one. */
 const PALETTES = {
-  winter: {band:"#24425a", bandInk:"#f4f9fc", ground:"#edf4f9", card:"#ffffff", line:"#c9dbe8", a1:"#2f6f9f", a2:"#24425a", a3:"#bcd9ee"},
+  winter: {band:"#1d3557", bandInk:"#f1f7fd", ground:"#eef5fb", card:"#ffffff", line:"#c6d9ec", a1:"#c62828", a2:"#2f7fd6", a3:"#8ec1ee"},   // snow, blue sky, red ornaments
   spring: {band:"#35603a", bandInk:"#fff7f5", ground:"#fcf0ee", card:"#fffdfb", line:"#efcfd2", a1:"#c8331f", a2:"#f0be2c", a3:"#f2a9b9"},
   summer: {band:"#2a6c8c", bandInk:"#fbfdff", ground:"#eef7fb", card:"#ffffff", line:"#cfe3ec", a1:"#d2692b", a2:"#5f9e46", a3:"#f6c65c"},
-  fall:   {band:"#1f3a2b", bandInk:"#f7ecd6", ground:"#f6e6cb", card:"#fffaf1", line:"#e2c9a0", a1:"#c4561f", a2:"#b3261e", a3:"#e8b23a"}
+  fall:   {band:"#3a2a18", bandInk:"#fbe9b0", ground:"#fcf0cf", card:"#fffaf0", line:"#eccf86", a1:"#d0800a", a2:"#b5530a", a3:"#f2b705"}    // maple gold, bark, sky
 };
 /* Season start dates: equinoxes and solstices (month is 0-based). */
 const SEASON_STARTS = [["spring",2,20],["summer",5,21],["fall",8,22],["winter",11,21]];
@@ -890,10 +1073,16 @@ function mixHex(a, b, t){
   const [x, y] = [p(a), p(b)];
   return "#" + x.map((v, k) => Math.round(v + (y[k] - v) * t).toString(16).padStart(2, "0")).join("");
 }
+/* Header photos (local photos by Joe). December gets the ornaments; spring and summer have none yet. */
+const PHOTOS = {fall: "photos/fall-maple.jpg", winter: "photos/winter-snow.jpg", december: "photos/winter-ornaments.jpg"};
+function headerPhoto(d, season){ return d.getMonth() === 11 ? PHOTOS.december : PHOTOS[season] || ""; }
 function applySeason(d = new Date()){
   const {season, next, t} = seasonState(d);
   const from = PALETTES[season], to = PALETTES[next];
   for (const k in VAR_NAMES) document.body.style.setProperty(VAR_NAMES[k], mixHex(from[k], to[k], t));
+  const band = mixHex(from.band, to.band, t), photo = headerPhoto(d, season), hdr = document.querySelector("header");
+  hdr.classList.toggle("photo", !!photo);
+  hdr.style.setProperty("--hdr-photo", photo ? `linear-gradient(180deg,${band}00 15%,${band}99 55%,${band} 80%),url(${photo})` : "none");
   document.querySelector('meta[name="theme-color"]').setAttribute("content", mixHex(from.band, to.band, t));
   $("#seasonNote").textContent = t > 0
     ? `The colors follow the seasons. Right now: ${season}, turning to ${next}.`
@@ -940,6 +1129,7 @@ $("#footNote").textContent = REMOTE ? "Early version. Everyone sees the same sou
 renderPicker(); renderSoups();
 if (location.hash === "#howto") showView("howto");
 if (location.hash === "#post") showView("post");
+if (location.hash === "#tunes") showView("tunes");
 
 /* ---------- restaurant links ---------- */
 function showOwner(){

@@ -1,0 +1,12 @@
+{
+ "_how": "Shows added by hand. Each show: act, venue, town, day (YYYY-MM-DD), time (24h like 19:30, or empty), url (optional). Regular nights: act, venue, town, weekday (0 = Sunday ... 6 = Saturday), time, and optional from/until dates. Past shows are skipped automatically.",
+ "shows": [
+  {"act": "Jess Clemons", "venue": "pFriem", "town": "Hood River", "day": "2026-12-03", "time": "", "url": "https://www.pfriembeer.com/about/events/"},
+  {"act": "Kerry Williams", "venue": "pFriem", "town": "Hood River", "day": "2026-12-17", "time": "", "url": "https://www.pfriembeer.com/about/events/"},
+  {"act": "Al Hare (acoustic)", "venue": "Hood River Brewing", "town": "Hood River", "day": "2026-12-02", "time": "18:30", "url": "https://www.hoodriverbrewing.com"},
+  {"act": "New Year's Eve with MPort DJ", "venue": "Granada Theatre", "town": "The Dalles", "day": "2026-12-31", "time": "19:00", "url": "https://www.granadatheatrethedalles.com"},
+  {"act": "Wild Rumors (Fleetwood Mac Experience)", "venue": "Granada Theatre", "town": "The Dalles", "day": "2027-02-13", "time": "19:00", "url": "https://www.granadatheatrethedalles.com"},
+  {"act": "Bullet Boys", "venue": "Granada Theatre", "town": "The Dalles", "day": "2027-02-20", "time": "19:00", "url": "https://www.granadatheatrethedalles.com"}
+ ],
+ "regulars": []
+}

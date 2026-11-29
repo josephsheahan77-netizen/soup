@@ -1,0 +1,371 @@
+{
+ "updated": "2026-11-29T19:54:04.378Z",
+ "sources": {
+  "Double Mountain": 3,
+  "Walking Man": 4,
+  "McMenamins Edgefield": 39
+ },
+ "shows": [
+  {
+   "act": "Erin Corzine",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-11-29",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279217-erin-corzine"
+  },
+  {
+   "act": "Kris Deelane Full Moon Celebration Series",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-11-30",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279218-kris-deelane-full-moon-celebration-series"
+  },
+  {
+   "act": "Tiffany Bird",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-01",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279750-tiffany-bird"
+  },
+  {
+   "act": "Al Hare (acoustic)",
+   "venue": "Hood River Brewing",
+   "town": "Hood River",
+   "day": "2026-12-02",
+   "time": "18:30",
+   "url": "https://www.hoodriverbrewing.com"
+  },
+  {
+   "act": "Ben Larsen",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-02",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279751-ben-larsen"
+  },
+  {
+   "act": "Kendall Lujan",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-03",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279752-kendall-lujan"
+  },
+  {
+   "act": "Jess Clemons",
+   "venue": "pFriem",
+   "town": "Hood River",
+   "day": "2026-12-03",
+   "time": "",
+   "url": "https://www.pfriembeer.com/about/events/"
+  },
+  {
+   "act": "Dust & Thirst",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-04",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279753-dust-thirst"
+  },
+  {
+   "act": "The Variants",
+   "venue": "Walking Man",
+   "town": "Stevenson",
+   "day": "2026-12-05",
+   "time": "18:00",
+   "url": "https://www.walkingmanbeer.com/music/2026/12/5/the-variants"
+  },
+  {
+   "act": "Water",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-05",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279754-water"
+  },
+  {
+   "act": "Great American Train Wreck",
+   "venue": "Double Mountain",
+   "town": "Hood River",
+   "day": "2026-12-05",
+   "time": "19:30",
+   "url": "https://doublemountainbrewery.com/event/live-music-with-great-american-train-wreck-2/"
+  },
+  {
+   "act": "Tracy Kim",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-06",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279755-tracy-kim"
+  },
+  {
+   "act": "Bennett Pylkas",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-07",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279756-bennett-pylkas"
+  },
+  {
+   "act": "Charlene & Her Champagne Bruts",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-08",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279757-charlene-her-champagne-bruts"
+  },
+  {
+   "act": "Sonny Hess",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-10",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279759-sonny-hess"
+  },
+  {
+   "act": "Seismic Standard",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-11",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279760-seismic-standard"
+  },
+  {
+   "act": "Second Saturday Irish Night",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-12",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279761-second-saturday-irish-night"
+  },
+  {
+   "act": "Lewi Longmire",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-13",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279762-lewi-longmire"
+  },
+  {
+   "act": "Robert Meade",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-14",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279763-robert-meade"
+  },
+  {
+   "act": "Dumpster Joe",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-15",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279764-dumpster-joe"
+  },
+  {
+   "act": "Andrew & Courtney's Mystery Box",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-16",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279765-andrew-courtneys-mystery-box"
+  },
+  {
+   "act": "The Old Yellers",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-17",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279766-the-old-yellers"
+  },
+  {
+   "act": "Kerry Williams",
+   "venue": "pFriem",
+   "town": "Hood River",
+   "day": "2026-12-17",
+   "time": "",
+   "url": "https://www.pfriembeer.com/about/events/"
+  },
+  {
+   "act": "Dickens Carolers",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-18",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279144-dickens-carolers"
+  },
+  {
+   "act": "County Line",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-18",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279767-county-line"
+  },
+  {
+   "act": "The Magic of Ukrainian Christmas: Carols, Traditions & Folk Songs with Inna Kovtun",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-18",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280036-the-magic-of-ukrainian-christmas-carols-traditions-folk-songs-with-inna-kovtun"
+  },
+  {
+   "act": "The Alex Lucero Band",
+   "venue": "Double Mountain",
+   "town": "Hood River",
+   "day": "2026-12-18",
+   "time": "19:30",
+   "url": "https://doublemountainbrewery.com/event/live-music-featuring-the-alex-lucero-band/"
+  },
+  {
+   "act": "Frank Goodman with Rose Esposito",
+   "venue": "Walking Man",
+   "town": "Stevenson",
+   "day": "2026-12-19",
+   "time": "18:00",
+   "url": "https://www.walkingmanbeer.com/music/2026/12/19/frank-goodman-with-rose-esposito"
+  },
+  {
+   "act": "Dickens Carolers",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-19",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279143-dickens-carolers"
+  },
+  {
+   "act": "Batwater Trio",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-19",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279768-batwater-trio"
+  },
+  {
+   "act": "The Talbott Brothers",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-19",
+   "time": "20:00",
+   "url": "https://www.mcmenamins.com/events/279655-the-talbott-brothers"
+  },
+  {
+   "act": "Mark MacMinn",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-20",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279769-mark-macminn"
+  },
+  {
+   "act": "Kris Deelane Full Moon Celebration Series",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-21",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279770-kris-deelane-full-moon-celebration-series"
+  },
+  {
+   "act": "Arbielle",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-22",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279771-arbielle"
+  },
+  {
+   "act": "Lexie",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-23",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279772-lexie"
+  },
+  {
+   "act": "Maurice Spencer",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-24",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279773-maurice-spencer"
+  },
+  {
+   "act": "Nicholas James & The Giant Peach",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-26",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279774-nicholas-james-the-giant-peach"
+  },
+  {
+   "act": "Brother Blackfoot",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-27",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279775-brother-blackfoot"
+  },
+  {
+   "act": "Steve Hale",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-28",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279776-steve-hale"
+  },
+  {
+   "act": "Jet Black Pearl",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-29",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279777-jet-black-pearl"
+  },
+  {
+   "act": "Tony Smiley",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-30",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279778-tony-smiley"
+  },
+  {
+   "act": "New Year's Eve Party",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-31",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/279779-new-years-eve-party"
+  },
+  {
+   "act": "New Year's Eve with MPort DJ",
+   "venue": "Granada Theatre",
+   "town": "The Dalles",
+   "day": "2026-12-31",
+   "time": "19:00",
+   "url": "https://www.granadatheatrethedalles.com"
+  },
+  {
+   "act": "New Year’s Eve with My Siamese Twin",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-31",
+   "time": "20:00",
+   "url": "https://www.mcmenamins.com/events/279432-new-years-eve-with-my-siamese-twin"
+  },
+  {
+   "act": "Ring in 2027 with The West Coast Superstars!",
+   "venue": "Double Mountain",
+   "town": "Hood River",
+   "day": "2026-12-31",
+   "time": "21:00",
+   "url": "https://doublemountainbrewery.com/event/ring-in-2027-with-the-west-coast-superstars/"
+  }
+ ],
+ "regulars": []
+}

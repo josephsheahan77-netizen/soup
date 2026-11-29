@@ -30,7 +30,8 @@ type the soup (or the band), done. Information only. Nothing to argue about.
 
 ## Later
 - **"I want chicken noodle"**: type a soup and see who has it today. If nobody does, gently show what's close ("No chicken noodle today, but here's what's warm right now: tomato bisque, chicken tortilla..."). Results are never paid for.
-- **Tonight tab**: music, theater, markets. Anyone posts; the venue's post wins; events disappear after they happen.
+- [x] **Tunes tonight**: live music for the next two weeks. Venue calendars come in daily; anyone can post a show; shows drop off after they happen (built).
+- **Tonight, more**: theater, markets.
 - **Seasonal joy**: small seasonal touches beyond color, such as a local wildflower or snowflake drawing that fits each region.
 - **More towns**: a community column in the database, one address per town (soupsandtunes.com/teton), each town sees only its own.
 - **Sponsors**: turn on the bottom banner when the first business says yes (see SPONSORS.md).

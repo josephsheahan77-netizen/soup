@@ -33,6 +33,15 @@ Until it's set up, the app still works but saves only on each device.
 - **Can't:** edit or delete anything directly; post a soup longer than 40 characters; overwrite a soup the restaurant posted that day; add a duplicate restaurant.
 - Soups are kept by day (Pacific time); the app shows only today's.
 
+## Turning on "Post a show" (Tunes)
+Run [`shows.sql`](shows.sql) once (SQL Editor → New query → paste → Run). Until then the Tunes tab
+still lists venue calendars; only posting a show waits for this step.
+- Venue calendars (Double Mountain, Walking Man, Edgefield) come in every morning through
+  `.github/workflows/shows.yml`, which writes `tunes/shows.json`. To run it right away: GitHub →
+  **Actions** → **Update shows** → **Run workflow**.
+- Add a show by hand (Granada, pFriem...) in `tunes/manual.json`. It shows up after the next morning run.
+- Remove a posted show: `delete from shows where id = '...';` (see the top of `shows.sql`).
+
 ## Housekeeping
 - To remove a restaurant or a bad post: Supabase → **Table Editor** → `restaurants` or `soups` → select the row → delete. Deleting a restaurant also deletes its soups.
 - Free projects pause after a week with no visits. If that happens, open the project in Supabase and click **Restore**.
