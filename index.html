@@ -420,7 +420,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
         <h2>The house rules</h2>
         <ul class="facts">
           <li>No comments, no reviews, no ratings. Just soups and shows.</li>
-          <li>We count visits anonymously, so we know how many people check the soups. No names, no ad tracking, and "Use my location" never leaves your phone.</li>
+          <li>We count visits anonymously, so we know how many people check the soups. No names, no ad tracking, and "Use my location" never leaves your phone. <button type="button" class="link" id="noCount" style="padding:0;min-height:0"></button></li>
           <li>Soups clear every night, and shows drop off after they happen. The colors and the photo up top follow the seasons.</li>
         </ul>
       </div>
@@ -1153,7 +1153,7 @@ window.addEventListener("hashchange", () => {
 if (!readLinkInHash() && owner) checkOwnerKey(owner.key, false);   // quietly re-check, in case Joe made a new link
 /* Anonymous visit count: a random ID kept only on this phone, no names, no tracking elsewhere. */
 function logVisit(){
-  if (!REMOTE) return;
+  if (!REMOTE || load("gb.noCount", false)) return;   // "Don't count this phone" (How to tab)
   let id = load("gb.device", null);
   if (!id){
     id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
@@ -1162,6 +1162,9 @@ function logVisit(){
   api("rpc/log_visit", {p_device: id}).catch(() => {});
 }
 logVisit();
+function showNoCount(){ $("#noCount").textContent = load("gb.noCount", false) ? "This phone isn't counted. Count it again" : "Don't count this phone"; }
+$("#noCount").addEventListener("click", () => { save("gb.noCount", !load("gb.noCount", false)); showNoCount(); });
+showNoCount();
 document.addEventListener("visibilitychange", () => {   // count a return visit after 30+ minutes away
   if (document.hidden){ logVisit.away = Date.now(); return; }
   if (logVisit.away && Date.now() - logVisit.away > 30 * 60000) logVisit();
