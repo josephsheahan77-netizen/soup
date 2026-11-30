@@ -28,6 +28,13 @@ type the soup (or the band), done. Information only. Nothing to argue about.
 **Sponsors**
 - Season sponsor line at the top ("Spring on Gorge Bowl is brought to you by ___"), $250 a season. See PITCH.md.
 
+## Gorge Soup Week (planning)
+- One week in a slow, cold stretch: Feb 1–7 or Feb 22–28 (not PDX Soup Week, Jan 18–24; not Valentine's/Super Bowl Feb 14 or Presidents' Day Feb 15; spring breaks are late March / early April).
+- Each spot makes one special soup for $10. Free to join. No voting, no ranking.
+- **Year one: soup only.** App banner, Soup Week tag and filter, "I had this" soup passport (on the phone only), food bank drawing, poster, table card, restaurant one-pager.
+- **Year two: add music.** Soup & a Show nights at venues, shown on Tunes tonight.
+- Mockups: `mockups/soup-week/`.
+
 ## Later
 - **"I want chicken noodle"**: type a soup and see who has it today. If nobody does, gently show what's close ("No chicken noodle today, but here's what's warm right now: tomato bisque, chicken tortilla..."). Results are never paid for.
 - [x] **Tunes tonight**: live music for the next two weeks. Venue calendars come in daily; anyone can post a show; shows drop off after they happen (built).
