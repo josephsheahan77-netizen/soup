@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gorge Bowl</title>
 <meta name="description" content="Today's soup at lunch spots around the Columbia River Gorge.">
-<meta name="theme-color" content="#3a2a18">
+<meta name="theme-color" content="#3d4226">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -15,24 +15,9 @@
 <meta name="apple-mobile-web-app-title" content="Gorge Bowl">
 <link rel="preload" href="fonts/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/work-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="brand/brand.css">
 <style>
-/* Fonts: Fraunces for headings, Work Sans for everything else (both free, SIL Open Font License, hosted here). */
-@font-face{font-family:"Fraunces";font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Fraunces";font-weight:700 800;font-display:swap;src:url(fonts/fraunces-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Work Sans";font-weight:400;font-display:swap;src:url(fonts/work-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Work Sans";font-weight:500;font-display:swap;src:url(fonts/work-sans-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Work Sans";font-weight:600;font-display:swap;src:url(fonts/work-sans-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Work Sans";font-weight:700;font-display:swap;src:url(fonts/work-sans-latin-700-normal.woff2) format("woff2")}
-/* Layout: a pine band frames a light seasonal ground. Ink stays black; only the color world changes with the season. */
-:root{
-  color-scheme: light;
-  --ink:#141414; --ink-soft:#4a4a44;
-  --font-display:"Fraunces",Georgia,serif;
-  --font-body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --band:#3a2a18; --band-ink:#fbe9b0;
-  --ground:#fcf0cf; --card:#fffaf0; --line:#eccf86;
-  --a1:#d0800a; --a2:#b5530a; --a3:#f2b705;
-}
+/* Main app layout. Fonts, colors and corner sizes come from brand/brand.css; seasons from brand/season.js. */
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -468,6 +453,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   <a id="sponsorLink" href="#" target="_blank" rel="noopener sponsored"><img id="sponsorImg" alt="" width="320" height="50"></a>
 </aside>
 
+<script src="brand/season.js"></script>
 <script>
 /* ---------- community settings ----------
    Local Bowl is built to serve more than one community. Everything specific to a place
@@ -1078,50 +1064,9 @@ function findWhereIAm(){
 }
 $("#findMe").addEventListener("click", findWhereIAm);
 
-/* ---------- seasons ----------
-   The colors follow the calendar. Each season holds its own palette, and over the last
-   three weeks before the next season starts, the colors slowly blend into the next one. */
-const PALETTES = {
-  winter: {band:"#2f4256", bandInk:"#f5f1e8", ground:"#f3f0e8", card:"#fffdf8", line:"#d8d4c8", a1:"#2e5a47", a2:"#33363a", a3:"#8fa7ba"},   // slate blue, evergreen, charcoal, ivory
-  spring: {band:"#4c6848", bandInk:"#fbf9ee", ground:"#f5f7ec", card:"#ffffff", line:"#dce2cb", a1:"#4f7f32", a2:"#a9bc94", a3:"#ecd56a"},   // sage, fresh green, pale yellow
-  summer: {band:"#1d6f7a", bandInk:"#ffffff", ground:"#f7fcfc", card:"#ffffff", line:"#cde8ea", a1:"#0e7480", a2:"#7cc4e8", a3:"#f4e47a"},   // cool aqua, sky blue, pale lemon, white
-  fall:   {band:"#3d4226", bandInk:"#f6ecd6", ground:"#f8efdf", card:"#fffaf1", line:"#e3cfa8", a1:"#b5521a", a2:"#6b7a3a", a3:"#d99a2b"}    // olive, burnt orange, harvest gold, cream
-};
-/* Season start dates: equinoxes and solstices (month is 0-based). */
-const SEASON_STARTS = [["spring",2,20],["summer",5,21],["fall",8,22],["winter",11,21]];
-const BLEND_DAYS = 21;
-const VAR_NAMES = {band:"--band", bandInk:"--band-ink", ground:"--ground", card:"--card", line:"--line", a1:"--a1", a2:"--a2", a3:"--a3"};
-
-function seasonState(d){
-  const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  const starts = [];
-  for (const y of [day.getFullYear() - 1, day.getFullYear(), day.getFullYear() + 1])
-    for (const [name, m, dd] of SEASON_STARTS) starts.push({name, at: new Date(y, m, dd)});
-  starts.sort((a,b) => a.at - b.at);
-  let i = starts.findIndex(s => s.at > day) - 1;
-  const cur = starts[i], next = starts[i + 1];
-  const daysLeft = Math.round((next.at - day) / 86400000);
-  const t = daysLeft <= BLEND_DAYS ? (BLEND_DAYS - daysLeft + 1) / (BLEND_DAYS + 1) : 0;
-  return {season: cur.name, next: next.name, t};
-}
-function mixHex(a, b, t){
-  const p = h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16));
-  const [x, y] = [p(a), p(b)];
-  return "#" + x.map((v, k) => Math.round(v + (y[k] - v) * t).toString(16).padStart(2, "0")).join("");
-}
-/* Header photos (local photos by Joe). December gets the ornaments; spring and summer have none yet. */
-const PHOTOS = {fall: "photos/fall-maple.jpg", winter: "photos/winter-snow.jpg", december: "photos/winter-ornaments.jpg"};
-const CAPTIONS = {"photos/fall-maple.jpg": "Cover · Fall maple", "photos/winter-snow.jpg": "Cover · First snow", "photos/winter-ornaments.jpg": "Cover · December"};
-function headerPhoto(d, season){ return d.getMonth() === 11 ? PHOTOS.december : PHOTOS[season] || ""; }
+/* ---------- seasons (colors and photos live in brand/season.js) ---------- */
 function applySeason(d = new Date()){
-  const {season, next, t} = seasonState(d);
-  const from = PALETTES[season], to = PALETTES[next];
-  for (const k in VAR_NAMES) document.body.style.setProperty(VAR_NAMES[k], mixHex(from[k], to[k], t));
-  const band = mixHex(from.band, to.band, t), photo = headerPhoto(d, season), hdr = document.querySelector("header");
-  hdr.classList.toggle("photo", !!photo);
-  $("#coverNote").textContent = CAPTIONS[photo] || "";
-  hdr.style.setProperty("--hdr-photo", photo ? `linear-gradient(180deg,${band}00 15%,${band}99 55%,${band} 80%),url(${photo})` : "none");
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", mixHex(from.band, to.band, t));
+  const {season, next, t} = SEASONS.apply(d, "");
   $("#seasonNote").textContent = t > 0
     ? `The colors follow the seasons. Right now: ${season}, turning to ${next}.`
     : `The colors follow the seasons. Right now: ${season}.`;

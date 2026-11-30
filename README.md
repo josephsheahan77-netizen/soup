@@ -73,3 +73,6 @@ Database changes: edit `supabase/setup.sql` and run it in Supabase's SQL Editor.
 
 **Ground rules** (see MISSION.md): no ratings, reviews or comments; nobody pays for position; keep it simple.
 Next up is in ROADMAP.md (vandalism guards, restaurant sign-in, multi-town).
+
+## Look and feel
+The brand rules (fonts, colors, seasons, photos, words) are in [BRAND.md](BRAND.md). Shared styles are in `brand/brand.css`; seasonal colors and photos in `brand/season.js`. Every page uses them, so change them there, never page by page.
