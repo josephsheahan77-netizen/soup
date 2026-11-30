@@ -42,7 +42,8 @@ Only colors and the header photo. Layout, fonts and wording stay put.
 - Header photos: wide, with sky or open space at the top (the name sits on the lower part).
   Save at about 900 px wide, under ~150 KB, in `photos/`, named like `spring-balsamroot.jpg`.
 - Each has a short caption: "Cover · First snow".
-- Still needed: a spring photo and a summer photo.
+- Spring: balsamroot (`spring-balsamroot.jpg`); a wider river view is saved too (`spring-river.jpg`).
+- Still needed: a summer photo.
 
 ## Words
 - Short, friendly, local. "What's the soup today?" not "Discover today's culinary offerings."
