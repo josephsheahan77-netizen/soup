@@ -1046,10 +1046,10 @@ $("#findMe").addEventListener("click", findWhereIAm);
    The colors follow the calendar. Each season holds its own palette, and over the last
    three weeks before the next season starts, the colors slowly blend into the next one. */
 const PALETTES = {
-  winter: {band:"#1d3557", bandInk:"#f1f7fd", ground:"#eef5fb", card:"#ffffff", line:"#c6d9ec", a1:"#c62828", a2:"#2f7fd6", a3:"#8ec1ee"},   // snow, blue sky, red ornaments
-  spring: {band:"#35603a", bandInk:"#fff7f5", ground:"#fcf0ee", card:"#fffdfb", line:"#efcfd2", a1:"#c8331f", a2:"#f0be2c", a3:"#f2a9b9"},
-  summer: {band:"#2a6c8c", bandInk:"#fbfdff", ground:"#eef7fb", card:"#ffffff", line:"#cfe3ec", a1:"#d2692b", a2:"#5f9e46", a3:"#f6c65c"},
-  fall:   {band:"#3a2a18", bandInk:"#fbe9b0", ground:"#fcf0cf", card:"#fffaf0", line:"#eccf86", a1:"#d0800a", a2:"#b5530a", a3:"#f2b705"}    // maple gold, bark, sky
+  winter: {band:"#2f4256", bandInk:"#f5f1e8", ground:"#f3f0e8", card:"#fffdf8", line:"#d8d4c8", a1:"#2e5a47", a2:"#33363a", a3:"#8fa7ba"},   // slate blue, evergreen, charcoal, ivory
+  spring: {band:"#4c6848", bandInk:"#fbf9ee", ground:"#f5f7ec", card:"#ffffff", line:"#dce2cb", a1:"#4f7f32", a2:"#a9bc94", a3:"#ecd56a"},   // sage, fresh green, pale yellow
+  summer: {band:"#1d6f7a", bandInk:"#ffffff", ground:"#f7fcfc", card:"#ffffff", line:"#cde8ea", a1:"#0e7480", a2:"#7cc4e8", a3:"#f4e47a"},   // cool aqua, sky blue, pale lemon, white
+  fall:   {band:"#3d4226", bandInk:"#f6ecd6", ground:"#f8efdf", card:"#fffaf1", line:"#e3cfa8", a1:"#b5521a", a2:"#6b7a3a", a3:"#d99a2b"}    // olive, burnt orange, harvest gold, cream
 };
 /* Season start dates: equinoxes and solstices (month is 0-based). */
 const SEASON_STARTS = [["spring",2,20],["summer",5,21],["fall",8,22],["winter",11,21]];
