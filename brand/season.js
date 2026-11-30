@@ -16,9 +16,9 @@ const SEASONS = (() => {
   /* Season start dates: equinoxes and solstices (month is 0-based). */
   const STARTS = [["spring",2,20],["summer",5,21],["fall",8,22],["winter",11,21]];
   const BLEND_DAYS = 21;
-  /* Header photos (Joe's own photos; never stock). Add a summer photo here when there is one. */
-  const PHOTOS = {spring: "photos/spring-balsamroot.jpg", fall: "photos/fall-maple.jpg", winter: "photos/winter-snow.jpg", december: "photos/winter-ornaments.jpg"};
-  const CAPTIONS = {"photos/spring-balsamroot.jpg": "Cover · Balsamroot", "photos/spring-river.jpg": "Cover · Spring on the river", "photos/fall-maple.jpg": "Cover · Fall maple", "photos/winter-snow.jpg": "Cover · First snow", "photos/winter-ornaments.jpg": "Cover · December"};
+  /* Header photos (Joe's own photos; never stock). Every season has one now; swap a file here to change it. */
+  const PHOTOS = {spring: "photos/spring-balsamroot.jpg", summer: "photos/summer-river.jpg", fall: "photos/fall-maple.jpg", winter: "photos/winter-snow.jpg", december: "photos/winter-ornaments.jpg"};
+  const CAPTIONS = {"photos/spring-balsamroot.jpg": "Cover · Balsamroot", "photos/summer-river.jpg": "Cover · The river", "photos/fall-maple.jpg": "Cover · Fall maple", "photos/winter-snow.jpg": "Cover · First snow", "photos/winter-ornaments.jpg": "Cover · December"};
 
   function state(d){
     const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
