@@ -346,6 +346,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
             <select id="pDays">
               <option value="1">Today only (resets tonight)</option><option value="2">2 days</option><option value="3">3 days</option>
               <option value="4">4 days</option><option value="5">5 days</option>
+              <option value="always">Every day (always on the menu)</option>
             </select>
           </div>
           <div class="row">
@@ -386,6 +387,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
           <li><span>Tap <b>Post</b>.</span></li>
           <li><span>Pick the restaurant, or tap <b>Use my location</b> when you're there. Not listed? Pick <b>+ Add a restaurant</b> and search for it.</span></li>
           <li><span>Type the soup, plus any second soup or specials. Tip: tap the microphone on your keyboard to say it instead.</span></li>
+          <li><span>Same soup for a few days? Pick how many under <b>Same soup for</b>. On the menu every day, like beer cheese? Pick <b>Every day</b> and it never resets.</span></li>
           <li><span>Tap <b>Post soup</b>.</span></li>
         </ol>
       </div>
@@ -548,7 +550,8 @@ async function refresh(){
   if (!REMOTE) return;
   try {
     const [rs, ss, ys] = await Promise.all([
-      api("restaurants?select=id,name,town,address,lat,lon&order=name"),
+      /* always_soup arrives with every-day-soup.sql; until that's run, load restaurants without it. */
+      api("restaurants?select=id,name,town,address,lat,lon,always_soup&order=name").catch(() => api("restaurants?select=id,name,town,address,lat,lon&order=name")),
       api("todays_soups?select=*"),
       api("soups?select=restaurant_id,soup,special,created_at,day,until_day&day=gte." + daysAgoKey(7) + "&order=created_at.asc").catch(() => [])
     ]);
@@ -635,15 +638,16 @@ function renderSoups(){
   const list = restaurants
     .filter(r => townFilter==="all" || r.town===townFilter)
     .map(r => ({r, s: soups[r.id]}))
-    .sort((a,b) => (!!b.s - !!a.s) || (a.s ? rank(a.r.id) - rank(b.r.id) : a.r.name.localeCompare(b.r.name)));
-  const showCard = ({r,s}) => s || yesterday[r.id] || editing === r.id;
+    .sort((a,b) => (!!b.s - !!a.s) || (!!b.r.always_soup - !!a.r.always_soup) || (a.s || a.r.always_soup ? rank(a.r.id) - rank(b.r.id) : a.r.name.localeCompare(b.r.name)));
+  const showCard = ({r,s}) => s || r.always_soup || yesterday[r.id] || editing === r.id;
   const cards = list.filter(showCard);
   $("#soupList").innerHTML = cards.map(({r,s}) => {
     const mine = s && checked[s.id];
     return `
     <article class="soup">
       <div class="where"><span>${esc(r.name)}</span><small>${esc(r.town || "")}${s ? " · posted " + timeStr(s.ts) : ""} · <a href="${mapsUrl(r)}" target="_blank" rel="noopener">Map</a></small></div>
-      ${s ? `<h3>${esc(s.soup)}</h3>` : `<h3 class="none">No soup posted yet today</h3>`}
+      ${s ? `<h3>${esc(s.soup)}</h3>` : r.always_soup ? `<h3>${esc(r.always_soup)}</h3><span class="tag">On every day</span>` : `<h3 class="none">No soup posted yet today</h3>`}
+      ${s && r.always_soup ? `<div class="special"><b>Every day:</b> ${esc(r.always_soup)}</div>` : ""}
       ${!s && yesterday[r.id] ? `<div class="yest">Yesterday: <b>${esc(yesterday[r.id].soup)}</b>${yesterday[r.id].special ? " · " + esc(yesterday[r.id].special) : ""}</div>` : ""}
       ${s && s.special ? `<div class="special"><b>Also today:</b> ${esc(s.special)}</div>` : ""}
       ${s && s.until && s.until > todayKey() ? `<div class="special">On through ${new Date(s.until + "T12:00:00").toLocaleDateString(undefined,{weekday:"long"})}</div>` : ""}
@@ -651,7 +655,8 @@ function renderSoups(){
         ${s ? `${s.by==="restaurant" ? `<span class="who restaurant">Posted by the restaurant</span>` : ""}
         <button type="button" class="check" data-act="check" data-id="${r.id}" aria-pressed="${!!mine}">✓ ${mine ? "You checked" : "That's right"}${s.checks ? " · " + s.checks : ""}</button>
         ${isOwnerOf(r.id) ? `<button type="button" class="link" data-act="fix" data-id="${r.id}">Update our soup</button>` : s.by==="restaurant" ? "" : `<button type="button" class="link" data-act="fix" data-id="${r.id}">Different soup?</button>`}`
-        : `${yesterday[r.id] ? `<button type="button" class="check" data-act="same" data-id="${r.id}">✓ Same soup today</button>` : ""}<button type="button" class="link" data-act="fix" data-id="${r.id}">${yesterday[r.id] ? "Different soup?" : "Post the soup"}</button>`}
+        : `${yesterday[r.id] ? `<button type="button" class="check" data-act="same" data-id="${r.id}">✓ Same soup today</button>` : ""}<button type="button" class="link" data-act="fix" data-id="${r.id}">${yesterday[r.id] ? "Different soup?" : r.always_soup ? "Also a soup of the day?" : "Post the soup"}</button>`}
+        ${r.always_soup ? `<button type="button" class="link" data-act="unalways" data-id="${r.id}">Not every day anymore?</button>` : ""}
         ${history[r.id] && Object.keys(history[r.id]).length ? `<button type="button" class="link" data-act="hist" data-id="${r.id}" aria-expanded="${!!openHist[r.id]}">${openHist[r.id] ? "Hide past week" : "Past week"}</button>` : ""}
       </div>
       ${editing===r.id ? `<form class="fix" data-id="${r.id}"><label for="fixIn" class="vh">Soup name</label><input id="fixIn" type="text" placeholder="Soup name only" maxlength="40" autocomplete="off"><button type="submit" class="btn">Update</button></form>` : ""}
@@ -689,6 +694,13 @@ $("#soupList").addEventListener("click", async e => {
   if (act === "hist"){ openHist[b.dataset.id] = !openHist[b.dataset.id]; return renderSoups(); }
   if (act === "quick"){ $("#qRest").value = b.dataset.id; window.scrollTo({top: 0, behavior: "smooth"}); $("#qSoup").focus(); return; }
   if (act === "retry"){ loadError = ""; renderSoups(); return refresh(); }
+  if (act === "unalways"){
+    const r = restaurants.find(x => x.id === b.dataset.id);
+    if (!r || !confirm(`Is ${r.always_soup} no longer on the menu every day at ${r.name}?`)) return;
+    try { await api("rpc/set_always_soup", {p_restaurant_id: r.id, p_soup: null}); r.always_soup = null; renderSoups(); flash("Thanks. Taken off."); }
+    catch(err){ flash(err.message + "."); }
+    return;
+  }
   const id = b.dataset.id, s = soups[id];
   if (act === "fix"){ editing = editing === id ? null : id; return renderSoups(); }
   if (act === "same" && yesterday[id]){
@@ -835,11 +847,12 @@ $("#welcomeHome").addEventListener("click", () => { showView("howto"); $("#homes
 if (!("speechSynthesis" in window)) $("#speakBtn").hidden = true;
 /* Read it as short sentences with pauses, in the most natural voice this phone has. */
 function soupLines(){
-  const today = restaurants.filter(r => soups[r.id]).map(r => ({r, s: soups[r.id]}))
-    .sort((a,b) => rank(a.r.id) - rank(b.r.id));
+  const today = restaurants.filter(r => soups[r.id] || r.always_soup).map(r => ({r, s: soups[r.id]}))
+    .sort((a,b) => (!!b.s - !!a.s) || rank(a.r.id) - rank(b.r.id));
   if (!today.length) return ["No soups have been posted yet today."];
-  return [`Here are today's soups.`].concat(today.map(({r,s}) =>
-    `${r.name}${r.town ? ", in " + r.town : ""}, has ${s.soup}.${s.special ? " Also, " + s.special + "." : ""}`));
+  return [`Here are today's soups.`].concat(today.map(({r,s}) => s
+    ? `${r.name}${r.town ? ", in " + r.town : ""}, has ${s.soup}.${s.special ? " Also, " + s.special + "." : ""}${r.always_soup ? " And every day, " + r.always_soup + "." : ""}`
+    : `${r.name}${r.town ? ", in " + r.town : ""}, always has ${r.always_soup}.`));
 }
 function tuneLines(){
   const tonight = upcoming().filter(x => x.day === todayKey());
@@ -1000,6 +1013,21 @@ $("#postForm").addEventListener("submit", async e => {
   if (!soup){ $("#toast").textContent = "Add the soup name, then post."; $("#pSoup").focus(); return; }
   const btn = e.target.querySelector("button[type=submit]");
   btn.disabled = true; $("#toast").textContent = "Posting…";
+  if ($("#pDays").value === "always"){
+    try {
+      const v = await api("rpc/set_always_soup", {p_restaurant_id: id, p_soup: soup});
+      const r = restaurants.find(x => x.id === id); if (r) r.always_soup = v;
+    } catch(err){
+      btn.disabled = false;
+      $("#toast").textContent = /could not find|set_always_soup|always_soup/i.test(err.message) ? "Every-day soups turn on soon. Pick Today only for now." : err.message;
+      return;
+    }
+    btn.disabled = false; renderSoups();
+    $("#toast").textContent = "Saved. It'll show every day.";
+    $("#pSoup").value = ""; $("#pSpecial").value = ""; $("#pDays").value = "1"; $("#pickedBox").hidden = true; $("#whereNote").hidden = true;
+    setTimeout(() => { $("#toast").textContent = ""; showView("soup"); }, 900);
+    return;
+  }
   try {
     soups[id] = await store.postSoup(id, soup, $("#pSpecial").value.trim() || null, +$("#pDays").value);
   } catch(err){
