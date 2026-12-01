@@ -19,6 +19,9 @@ create table if not exists public.visits (
 alter table public.devices enable row level security;   -- no policies: the public can't read these
 alter table public.visits  enable row level security;
 revoke all on public.devices, public.visits from anon, authenticated;
+-- Phones left out of the numbers (Joe's own). To hide the top viewer:
+--   update devices set hidden = true where device = (select device from visits group by device order by sum(views) desc limit 1);
+alter table public.devices add column if not exists hidden boolean not null default false;
 
 -- The app calls this once each time it's opened.
 create or replace function public.log_visit(p_device text)
@@ -41,5 +44,6 @@ create or replace view public.daily_stats with (security_invoker = true) as
          sum(v.views)                                as views,
          (select count(*) from soups s where s.day = v.day) as soups_posted
   from visits v join devices d on d.device = v.device
+  where not d.hidden
   group by v.day;
 revoke all on public.daily_stats from anon, authenticated;
