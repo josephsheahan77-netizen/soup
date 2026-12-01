@@ -1,21 +1,13 @@
 {
- "updated": "2026-11-30T04:00:05.887Z",
+ "updated": "2026-12-01T03:49:38.935Z",
  "sources": {
   "Double Mountain": 3,
   "Walking Man": 4,
-  "McMenamins Edgefield": 39,
-  "Trout Lake Hall": 22,
+  "McMenamins Edgefield": 38,
+  "Trout Lake Hall": 26,
   "Everybody's Brewing": 5
  },
  "shows": [
-  {
-   "act": "Erin Corzine",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-11-29",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279217-erin-corzine"
-  },
   {
    "act": "Everwalden",
    "venue": "Everybody's Brewing",
@@ -503,6 +495,14 @@
    "day": "2027-01-16",
    "time": "18:00",
    "url": "https://troutlakehall.eventcalendarapp.com/january-16-2027"
+  },
+  {
+   "act": "Ben Parker Campfire Sessions",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-01-28",
+   "time": "18:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-28-2027"
   }
  ],
  "regulars": []
