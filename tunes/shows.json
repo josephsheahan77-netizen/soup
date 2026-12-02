@@ -1,37 +1,13 @@
 {
- "updated": "2026-12-01T03:49:38.935Z",
+ "updated": "2026-12-02T11:47:19.392Z",
  "sources": {
   "Double Mountain": 3,
   "Walking Man": 4,
-  "McMenamins Edgefield": 38,
+  "McMenamins Edgefield": 36,
   "Trout Lake Hall": 26,
   "Everybody's Brewing": 5
  },
  "shows": [
-  {
-   "act": "Everwalden",
-   "venue": "Everybody's Brewing",
-   "town": "White Salmon",
-   "day": "2026-11-30",
-   "time": "18:00",
-   "url": "https://everybodysbrewing.com/pages/locations-white-salmon"
-  },
-  {
-   "act": "Kris Deelane Full Moon Celebration Series",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-11-30",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279218-kris-deelane-full-moon-celebration-series"
-  },
-  {
-   "act": "Tiffany Bird",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-01",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279750-tiffany-bird"
-  },
   {
    "act": "Lady Eight Winter Concert",
    "venue": "Dog River Coffee",
@@ -503,6 +479,14 @@
    "day": "2027-01-28",
    "time": "18:00",
    "url": "https://troutlakehall.eventcalendarapp.com/january-28-2027"
+  },
+  {
+   "act": "Dolly & Friends with Honey Jays",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-01-30",
+   "time": "18:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-30-2027"
   }
  ],
  "regulars": []
