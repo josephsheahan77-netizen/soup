@@ -117,8 +117,8 @@ input,select{font:400 16px var(--font-body);color:var(--ink);background:var(--ca
 .guide h2{margin:0;font-family:var(--font-display);font-size:26px;line-height:1.1;letter-spacing:-.01em}
 .guide p{margin:0;color:var(--ink-soft);max-width:60ch}
 .phonepick{display:flex;gap:6px}
-.phonepick button{flex:none;font:600 13px var(--font-body);letter-spacing:.1em;text-transform:uppercase;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink-soft);padding:6px 0;margin-right:18px;border-radius:0;cursor:pointer}
-.phonepick button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--a1)}
+.phonepick button{flex:1;font:600 15px var(--font-body);border:1px solid var(--ink);background:transparent;color:var(--ink);padding:10px;min-height:44px;margin:0;border-radius:4px;cursor:pointer}
+.phonepick button[aria-selected="true"]{background:var(--ink);color:var(--card)}
 ol.steps{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:12px}
 ol.steps li{counter-increment:step;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}
 ol.steps li::before{content:counter(step);display:block;width:24px;font:600 22px/1 var(--font-display);color:var(--a1);background:none}
@@ -350,6 +350,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       <div class="guide" id="homescreen">
         <h2>Put <span data-c="name">Gorge Bowl</span> on your home screen</h2>
         <p>It works like any other app, with no app store and no account.</p>
+        <p style="font-weight:600">Which phone do you have?</p>
         <div class="phonepick" role="tablist" aria-label="Your phone">
           <button role="tab" aria-selected="true" data-phone="iphone">iPhone</button>
           <button role="tab" aria-selected="false" data-phone="android">Android</button>
@@ -420,7 +421,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
         <h2>The house rules</h2>
         <ul class="facts">
           <li>No comments, no reviews, no ratings. Just soups and shows.</li>
-          <li>We count visits anonymously, so we know how many people check the soups. No names, no ad tracking, and "Use my location" never leaves your phone. <button type="button" class="link" id="noCount" style="padding:0;min-height:0"></button></li>
+          <li>We count visits anonymously, so we know how many people check the soups. No names, no ad tracking, and "Use my location" never leaves your phone.</li>
           <li>Soups clear every night, and shows drop off after they happen. The colors and the photo up top follow the seasons.</li>
         </ul>
       </div>
@@ -1162,9 +1163,6 @@ function logVisit(){
   api("rpc/log_visit", {p_device: id}).catch(() => {});
 }
 logVisit();
-function showNoCount(){ $("#noCount").textContent = load("gb.noCount", false) ? "This phone isn't counted. Count it again" : "Don't count this phone"; }
-$("#noCount").addEventListener("click", () => { save("gb.noCount", !load("gb.noCount", false)); showNoCount(); });
-showNoCount();
 document.addEventListener("visibilitychange", () => {   // count a return visit after 30+ minutes away
   if (document.hidden){ logVisit.away = Date.now(); return; }
   if (logVisit.away && Date.now() - logVisit.away > 30 * 60000) logVisit();
