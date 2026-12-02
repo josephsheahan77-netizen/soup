@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email banners · Gorge Bowl</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../icons/icon.svg">
+<link rel="stylesheet" href="../brand/brand.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--font-body)}
+main{max-width:680px;margin:0 auto;padding:28px 16px 48px;display:grid;gap:18px}
+h1{font:700 32px/1.1 var(--font-display);margin:0}
+h2{font:600 22px/1.2 var(--font-display);margin:0}
+p{margin:0}
+.st-card{display:grid;gap:12px}
+.pick{background:#fff;border:1px dashed var(--line);border-radius:var(--r-small);padding:14px}
+.pick img{display:block;max-width:100%;height:auto;border:0}
+textarea{width:100%;height:92px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:var(--r-small);padding:8px;background:var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+small{color:var(--ink-soft)}
+ol{margin:0;padding-left:20px}ol li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<main>
+  <div><div class="st-kicker">Soups &amp; Tunes</div><h1>Gorge Bowl for your emails</h1></div>
+  <p>Put a tappable Gorge Bowl banner in an email or your signature. Tapping it opens soupsandtunes.com/gorge.</p>
+
+  <section class="st-card">
+    <h2>Easiest: copy and paste</h2>
+    <ol>
+      <li>Tap <b>Copy banner</b> under the one you want (or press and hold it, then Copy).</li>
+      <li>Paste it into your email. The link comes with it.</li>
+    </ol>
+    <small>Works in Gmail, Apple Mail and Outlook. In a signature: Gmail → Settings → Signature, then paste.</small>
+  </section>
+
+  <section class="st-card">
+    <h2>Banner (for the body of an email)</h2>
+    <div class="pick" id="bigBox"><a href="https://soupsandtunes.com/gorge"><img src="https://soupsandtunes.com/email/gorge-bowl-banner.png" width="600" height="160" alt="Gorge Bowl: today's soups and tonight's tunes around the Gorge"></a></div>
+    <div class="row"><button class="st-btn" data-copy="bigBox">Copy banner</button><span class="note" aria-live="polite"></span></div>
+  </section>
+
+  <section class="st-card">
+    <h2>Small (for your signature)</h2>
+    <div class="pick" id="smallBox"><a href="https://soupsandtunes.com/gorge"><img src="https://soupsandtunes.com/email/gorge-bowl-signature.png" width="320" height="80" alt="Gorge Bowl · soupsandtunes.com/gorge"></a></div>
+    <div class="row"><button class="st-btn" data-copy="smallBox">Copy banner</button><span class="note" aria-live="polite"></span></div>
+  </section>
+
+  <section class="st-card">
+    <h2>For email tools (Mailchimp, etc.)</h2>
+    <p>If a tool asks for HTML code, paste one of these:</p>
+    <textarea readonly id="bigCode"></textarea>
+    <textarea readonly id="smallCode"></textarea>
+  </section>
+
+  <p><a class="st-link" href="../gorge/">Back to Gorge Bowl</a></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+$("bigCode").value = $("bigBox").innerHTML.trim();
+$("smallCode").value = $("smallBox").innerHTML.trim();
+document.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
+  const box = $(btn.dataset.copy), note = btn.nextElementSibling;
+  try {
+    const html = box.innerHTML.trim();
+    await navigator.clipboard.write([new ClipboardItem({
+      "text/html": new Blob([html], {type: "text/html"}),
+      "text/plain": new Blob(["https://soupsandtunes.com/gorge"], {type: "text/plain"})})]);
+    note.textContent = "Copied. Paste it into your email.";
+  } catch (e) {
+    const r = document.createRange(); r.selectNodeContents(box);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    note.textContent = document.execCommand("copy") ? "Copied. Paste it into your email." : "Press and hold the banner, then Copy.";
+  }
+}));
+</script>
+</body>
+</html>
