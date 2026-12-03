@@ -1,37 +1,13 @@
 {
- "updated": "2026-12-02T11:47:19.392Z",
+ "updated": "2026-12-03T15:51:26.115Z",
  "sources": {
   "Double Mountain": 3,
   "Walking Man": 4,
-  "McMenamins Edgefield": 36,
-  "Trout Lake Hall": 26,
+  "McMenamins Edgefield": 35,
+  "Trout Lake Hall": 27,
   "Everybody's Brewing": 5
  },
  "shows": [
-  {
-   "act": "Lady Eight Winter Concert",
-   "venue": "Dog River Coffee",
-   "town": "Hood River",
-   "day": "2026-12-02",
-   "time": "18:00",
-   "url": ""
-  },
-  {
-   "act": "Al Hare (acoustic)",
-   "venue": "Hood River Brewing",
-   "town": "Hood River",
-   "day": "2026-12-02",
-   "time": "18:30",
-   "url": "https://www.hoodriverbrewing.com"
-  },
-  {
-   "act": "Ben Larsen",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-02",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279751-ben-larsen"
-  },
   {
    "act": "Kendall Lujan",
    "venue": "McMenamins Edgefield",
@@ -201,12 +177,12 @@
    "url": "https://www.mcmenamins.com/events/279763-robert-meade"
   },
   {
-   "act": "Dumpster Joe",
+   "act": "Erin Corzine",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
    "day": "2026-12-15",
    "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279764-dumpster-joe"
+   "url": "https://www.mcmenamins.com/events/279764-erin-corzine"
   },
   {
    "act": "Andrew & Courtney's Mystery Box",
