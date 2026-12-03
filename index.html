@@ -56,6 +56,8 @@ button,.chip{touch-action:manipulation}
 .stripes span:nth-child(3){background:var(--a3)}
 
 .foot{display:grid;gap:12px}
+.today{margin:0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:500 14px var(--font-body);color:var(--ink)}
+.today b{font:700 18px var(--font-display)}
 
 nav.tabs{display:flex;justify-content:space-between;gap:8px;flex-wrap:nowrap;border-top:1px solid color-mix(in srgb,var(--band-ink) 30%,transparent);margin-top:4px}
 nav.tabs button{font:600 13px var(--font-body);letter-spacing:.03em;text-transform:uppercase;background:none;border:0;border-bottom:3px solid transparent;color:var(--band-ink);opacity:.72;padding:14px 0 11px;min-height:44px;white-space:nowrap;cursor:pointer}
@@ -428,6 +430,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
     </section>
 
     <footer class="foot">
+      <p class="today" id="todayCount" hidden></p>
       <span id="footNote">Early version.</span>
       <span id="seasonNote"></span>
     </footer>
@@ -1163,6 +1166,18 @@ function logVisit(){
   api("rpc/log_visit", {p_device: id}).catch(() => {});
 }
 logVisit();
+/* Today's totals at the bottom ("Today: 37 people looked · 52 views · 5 soups posted"). Totals only, from today-counts.sql. */
+function showToday(){
+  if (!REMOTE) return;
+  api("rpc/today_counts", {}).then(c => {
+    if (!c || typeof c.people !== "number") return;
+    const n = (k, one, many) => `<b>${c[k]}</b> ${c[k] === 1 ? one : many}`;
+    $("#todayCount").innerHTML = `Today: ${n("people", "person looked", "people looked")} · ${n("views", "view", "views")} · ${n("soups", "soup posted", "soups posted")}`;
+    $("#todayCount").hidden = false;
+  }).catch(() => {});
+}
+setTimeout(showToday, 1500);   // after this visit has been counted
+setInterval(() => { if (!document.hidden) showToday(); }, 5 * 60000);
 document.addEventListener("visibilitychange", () => {   // count a return visit after 30+ minutes away
   if (document.hidden){ logVisit.away = Date.now(); return; }
   if (logVisit.away && Date.now() - logVisit.away > 30 * 60000) logVisit();
