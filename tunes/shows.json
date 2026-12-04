@@ -1,29 +1,13 @@
 {
- "updated": "2026-12-03T15:51:26.115Z",
+ "updated": "2026-12-04T21:28:21.257Z",
  "sources": {
   "Double Mountain": 3,
   "Walking Man": 4,
-  "McMenamins Edgefield": 35,
-  "Trout Lake Hall": 27,
+  "McMenamins Edgefield": 56,
+  "Trout Lake Hall": 32,
   "Everybody's Brewing": 5
  },
  "shows": [
-  {
-   "act": "Kendall Lujan",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-03",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279752-kendall-lujan"
-  },
-  {
-   "act": "Jess Clemons",
-   "venue": "pFriem",
-   "town": "Hood River",
-   "day": "2026-12-03",
-   "time": "",
-   "url": "https://www.pfriembeer.com/about/events/"
-  },
   {
    "act": "Outer Orbit Presents: The Music of Sly & The Family Stone",
    "venue": "Trout Lake Hall",
@@ -89,12 +73,12 @@
    "url": "https://everybodysbrewing.com/pages/locations-white-salmon"
   },
   {
-   "act": "Bennett Pylkas",
+   "act": "Matt Mitchell",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
    "day": "2026-12-07",
    "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279756-bennett-pylkas"
+   "url": "https://www.mcmenamins.com/events/279756-matt-mitchell"
   },
   {
    "act": "Charlene & Her Champagne Bruts",
@@ -441,12 +425,172 @@
    "url": "https://doublemountainbrewery.com/event/ring-in-2027-with-the-west-coast-superstars/"
   },
   {
+   "act": "Reb Conner",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-01",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280740-reb-conner"
+  },
+  {
+   "act": "Mark Seymour",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-02",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280741-mark-seymour"
+  },
+  {
+   "act": "Tracy Kim",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-03",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280742-tracy-kim"
+  },
+  {
+   "act": "Ben Larsen",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-06",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280743-ben-larsen"
+  },
+  {
+   "act": "Kendall Lujan",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-07",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280744-kendall-lujan"
+  },
+  {
+   "act": "Second Saturday Irish Night",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-09",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280745-second-saturday-irish-night"
+  },
+  {
+   "act": "Lewi Longmire",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-10",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280746-lewi-longmire"
+  },
+  {
+   "act": "Sonny Hess",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-14",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280748-sonny-hess"
+  },
+  {
+   "act": "A Town Called Home",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-15",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280749-a-town-called-home"
+  },
+  {
    "act": "Megan Alder & the Woods",
    "venue": "Trout Lake Hall",
    "town": "Trout Lake",
    "day": "2027-01-16",
    "time": "18:00",
    "url": "https://troutlakehall.eventcalendarapp.com/january-16-2027"
+  },
+  {
+   "act": "Batwater Trio",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-16",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280750-batwater-trio"
+  },
+  {
+   "act": "Mick Overman",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-17",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280751-mick-overman"
+  },
+  {
+   "act": "FREE! NFL Wild Card Game",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-01-18",
+   "time": "17:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-18-2027"
+  },
+  {
+   "act": "Blair Borax",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-20",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280752-blair-borax"
+  },
+  {
+   "act": "The Old Yellers",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-21",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280753-the-old-yellers"
+  },
+  {
+   "act": "Mad Love",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-22",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280754-mad-love"
+  },
+  {
+   "act": "Andrew & Courtney's Mystery Box",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-23",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280755-andrew-courtneys-mystery-box"
+  },
+  {
+   "act": "Galen Clark",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-24",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280756-galen-clark"
+  },
+  {
+   "act": "FREE! NCAA Championship Game",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-01-25",
+   "time": "16:30",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-25-2027"
+  },
+  {
+   "act": "Kris Deelane Full Moon Celebration Series",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-25",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280757-kris-deelane-full-moon-celebration-series"
+  },
+  {
+   "act": "Henry Ivie-Gardner",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-27",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280758-henry-ivie-gardner"
   },
   {
    "act": "Ben Parker Campfire Sessions",
@@ -457,12 +601,60 @@
    "url": "https://troutlakehall.eventcalendarapp.com/january-28-2027"
   },
   {
+   "act": "Erin Corzine",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-28",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280759-erin-corzine"
+  },
+  {
+   "act": "Date Night with special guest Chef Bird Creek Provisions",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-01-29",
+   "time": "16:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-29-2027"
+  },
+  {
+   "act": "The Pete Krebs Trio",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-29",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280760-the-pete-krebs-trio"
+  },
+  {
    "act": "Dolly & Friends with Honey Jays",
    "venue": "Trout Lake Hall",
    "town": "Trout Lake",
    "day": "2027-01-30",
    "time": "18:00",
    "url": "https://troutlakehall.eventcalendarapp.com/january-30-2027"
+  },
+  {
+   "act": "The Mood Swings",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-30",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280761-the-mood-swings"
+  },
+  {
+   "act": "FREE! AFC Championship Game",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-01-31",
+   "time": "16:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-31-2027"
+  },
+  {
+   "act": "Sav",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-31",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280762-sav"
   }
  ],
  "regulars": []
