@@ -56,6 +56,9 @@ button,.chip{touch-action:manipulation}
 .stripes span:nth-child(3){background:var(--a3)}
 
 .foot{display:grid;gap:12px}
+.elsewhere{display:grid;gap:8px;background:var(--ground);border:1px solid var(--line);border-left:4px solid var(--a1);border-radius:4px;padding:12px 14px}
+.elsewhere > b{font:600 18px var(--font-display)}.elsewhere p{margin:0}.elsewhere small{color:var(--ink-soft)}
+.elsewhere a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .today{margin:0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:500 14px var(--font-body);color:var(--ink)}
 .today b{font:700 18px var(--font-display)}
 
@@ -352,6 +355,15 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       <div class="guide" id="homescreen">
         <h2>Put <span data-c="name">Gorge Bowl</span> on your home screen</h2>
         <p>It works like any other app, with no app store and no account.</p>
+        <div class="elsewhere" id="iosElsewhere" hidden>
+          <b id="iosElsewhereTitle">First, open this in Safari</b>
+          <p id="iosElsewhereText">You're looking at Gorge Bowl inside another app. iPhones only let Safari add it to your home screen.</p>
+          <div class="row">
+            <a class="btn" id="openSafari" href="x-safari-https://soupsandtunes.com/gorge/#howto">Open in Safari</a>
+            <button type="button" class="btn ghost" id="copyForSafari">Copy link</button>
+          </div>
+          <small id="iosElsewhereHelp">Button not working? Tap the <b>•••</b> or <b>compass</b> icon in this app and choose <b>Open in Safari</b>, or copy the link and paste it into Safari.</small>
+        </div>
         <p style="font-weight:600">Which phone do you have?</p>
         <div class="phonepick" role="tablist" aria-label="Your phone">
           <button role="tab" aria-selected="true" data-phone="iphone">iPhone</button>
@@ -369,7 +381,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
           <li><span>Tap <span class="key">Add to Home screen</span> (some phones say <span class="key">Install app</span>).</span></li>
           <li><span>Tap <span class="key">Install</span> or <span class="key">Add</span>.</span></li>
         </ol>
-        <p class="tip" id="tip-iphone">Don't see Add to Home Screen? Make sure you're in Safari, then scroll the list all the way down.</p>
+        <p class="tip" id="tip-iphone">Don't see Add to Home Screen? Make sure you're in Safari (or Chrome: tap the <b>Share</b> icon in the address bar), then scroll the list all the way down.</p>
         <p class="tip" id="tip-android" hidden>Using Samsung Internet? Tap the <b>≡</b> menu, then <b>Add page to</b> → <b>Home screen</b>.</p>
       </div>
 
@@ -917,6 +929,27 @@ function showPhone(ph){
 }
 document.querySelectorAll(".phonepick button").forEach(b => b.addEventListener("click", () => showPhone(b.dataset.phone)));
 if (/android/i.test(navigator.userAgent)) showPhone("android");
+/* iPhone, but not in Safari: inside Gmail, Instagram, Facebook, Messages... can't add to the home screen there.
+   Chrome, Edge and Firefox on iPhone can, through their own Share button. */
+(function iosElsewhere(){
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  if (!ios || standalone) return;
+  const otherBrowser = /CriOS|FxiOS|EdgiOS/.test(ua);
+  const safari = /Version\/[\d.]+.*Mobile\/.*Safari\//.test(ua) && !otherBrowser && !/GSA|FBAN|FBAV|Instagram|Line\/|Snapchat|LinkedInApp|Pinterest/.test(ua);
+  if (safari) return;
+  $("#iosElsewhere").hidden = false;
+  if (otherBrowser){
+    $("#iosElsewhereTitle").textContent = "Using Chrome? That works too";
+    $("#iosElsewhereText").innerHTML = 'Tap the <b>Share</b> icon in the address bar (top right), then <b>Add to Home Screen</b>. Or open it in Safari and follow the steps below.';
+    $("#iosElsewhereHelp").hidden = true;
+  }
+  $("#copyForSafari").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("https://soupsandtunes.com/gorge"); $("#copyForSafari").textContent = "Copied. Paste it in Safari"; }
+    catch(e){ $("#copyForSafari").textContent = "soupsandtunes.com/gorge"; }
+  });
+})();
 
 /* ---------- restaurant picker ---------- */
 /* What the picker should keep showing when the lists reload: a real pick stays, "add new" stays
