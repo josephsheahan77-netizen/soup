@@ -1,29 +1,13 @@
 {
- "updated": "2026-12-04T21:28:21.257Z",
+ "updated": "2026-12-05T21:16:19.570Z",
  "sources": {
   "Double Mountain": 3,
   "Walking Man": 4,
-  "McMenamins Edgefield": 56,
-  "Trout Lake Hall": 32,
+  "McMenamins Edgefield": 57,
+  "Trout Lake Hall": 31,
   "Everybody's Brewing": 5
  },
  "shows": [
-  {
-   "act": "Outer Orbit Presents: The Music of Sly & The Family Stone",
-   "venue": "Trout Lake Hall",
-   "town": "Trout Lake",
-   "day": "2026-12-04",
-   "time": "18:00",
-   "url": "https://troutlakehall.eventcalendarapp.com/december-4-2026"
-  },
-  {
-   "act": "Dust & Thirst",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-04",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279753-dust-thirst"
-  },
   {
    "act": "The Variants",
    "venue": "Walking Man",
@@ -489,6 +473,14 @@
    "url": "https://www.mcmenamins.com/events/280748-sonny-hess"
   },
   {
+   "act": "KJ Moore",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-15",
+   "time": "18:00",
+   "url": "https://www.mcmenamins.com/events/280812-kj-moore"
+  },
+  {
    "act": "A Town Called Home",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
@@ -543,6 +535,14 @@
    "day": "2027-01-21",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/280753-the-old-yellers"
+  },
+  {
+   "act": "Tony Smiley",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-22",
+   "time": "18:00",
+   "url": "https://www.mcmenamins.com/events/280814-tony-smiley"
   },
   {
    "act": "Mad Love",
