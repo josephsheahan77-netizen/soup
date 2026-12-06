@@ -1,0 +1,25 @@
+{
+ "_how": "Every music venue we know. status: auto = its calendar is read every morning (feed); custom = read by its own code in fetch-shows.mjs; page-only = shows are on its site but not in a form the app can read; no-calendar = nothing to read (people post its shows); no-website = no site found; new = just showed up in a posted show and needs a look. To have a venue checked, put its website in and set status to new. aliases = other spellings people use.",
+ "venues": [
+  {"name": "Double Mountain", "town": "Hood River", "website": "https://doublemountainbrewery.com", "status": "auto", "feed": {"type": "ical", "url": "https://doublemountainbrewery.com/events/hood-river/?ical=1"}},
+  {"name": "Walking Man", "town": "Stevenson", "website": "https://www.walkingmanbeer.com", "status": "auto", "feed": {"type": "squarespace", "page": "https://www.walkingmanbeer.com/music"}, "aliases": ["Walking Man Brewing"]},
+  {"name": "Trout Lake Hall", "town": "Trout Lake", "website": "https://www.troutlakehall.com", "status": "auto", "feed": {"type": "eventcalendarapp", "id": 10864, "uuid": "26d7de9e-195e-41c3-abfc-0a17e6a79124"}},
+  {"name": "McMenamins Edgefield", "town": "Troutdale", "website": "https://www.mcmenamins.com/edgefield", "status": "custom", "reader": "edgefield", "aliases": ["Edgefield"]},
+  {"name": "Everybody's Brewing", "town": "White Salmon", "website": "https://everybodysbrewing.com/pages/locations-white-salmon", "status": "custom", "reader": "everybodys", "aliases": ["Everybody's"]},
+  {"name": "pFriem", "town": "Hood River", "website": "https://www.pfriembeer.com", "status": "page-only", "note": "Events page is built in the browser; shows added by hand.", "aliases": ["pFriem Family Brewers"]},
+  {"name": "Hood River Brewing", "town": "Hood River", "website": "https://www.hoodriverbrewing.com", "status": "page-only", "note": "Shows written on the homepage."},
+  {"name": "Granada Theatre", "town": "The Dalles", "website": "https://www.granadatheatrethedalles.com", "status": "page-only", "note": "Shows written on the homepage.", "aliases": ["Granada Theater"]},
+  {"name": "Bargeway Pub", "town": "The Dalles", "website": "https://bargeway.squarespace.com", "status": "page-only", "note": "Lineup posted as a picture."},
+  {"name": "Ferment Brewing", "town": "Hood River", "website": "https://fermentbrewing.com", "status": "no-calendar", "note": "Summer concert series only."},
+  {"name": "Sunshine Mill", "town": "The Dalles", "website": "https://www.sunshinemill.com", "status": "no-calendar"},
+  {"name": "Thunder Island Brewing", "town": "Cascade Locks", "website": "https://thunderislandbrewing.com", "status": "no-calendar"},
+  {"name": "Dog River Coffee", "town": "Hood River", "website": "", "status": "no-calendar", "note": "Occasional shows, ticketed by the performers."},
+  {"name": "The Ruins", "town": "Hood River", "website": "", "status": "no-website", "note": "Shows listed on JamBase/Songkick (they block automated reading)."},
+  {"name": "The Pines 1852", "town": "Hood River", "website": "https://www.thepines1852.com", "status": "no-calendar", "note": "Site didn't load when checked."},
+  {"name": "64 Taphouse", "town": "Hood River", "website": "", "status": "no-website"},
+  {"name": "River City Saloon", "town": "The Dalles", "website": "", "status": "no-website"},
+  {"name": "Wines on Second", "town": "The Dalles", "website": "", "status": "no-website"},
+  {"name": "Clark & Lewie's", "town": "Stevenson", "website": "", "status": "no-website"},
+  {"name": "Solera Brewery", "town": "Parkdale", "website": "", "status": "no-website"}
+ ]
+}

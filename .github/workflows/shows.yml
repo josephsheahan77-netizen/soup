@@ -1,5 +1,8 @@
-# Pulls venue calendars into tunes/shows.json every morning (and whenever you run it by hand
-# from the Actions tab). Free on GitHub. If a venue's site is down, its last shows are kept.
+# Every morning (and whenever you run it by hand from the Actions tab):
+# 1. venue-watch: finds new venues in posted shows, checks their websites for a readable calendar,
+#    and opens a "Music venues to check" issue (GitHub emails it to you) for any that need a person.
+# 2. fetch-shows: pulls every readable venue calendar into tunes/shows.json.
+# Free on GitHub. If a venue's site is down, its last shows are kept.
 name: Update shows
 on:
   schedule:
@@ -7,6 +10,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 jobs:
   shows:
     runs-on: ubuntu-latest
@@ -15,12 +19,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check venues
+        run: node tunes/venue-watch.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        continue-on-error: true
       - run: node tunes/fetch-shows.mjs
       - name: Save if anything changed
         run: |
           git config user.name "Gorge Bowl shows"
           git config user.email "actions@users.noreply.github.com"
-          git add tunes/shows.json
-          git diff --cached --quiet -- tunes/shows.json && exit 0
+          git add tunes/shows.json tunes/venues.json
+          git diff --cached --quiet && exit 0
           git commit -m "Update shows"
           git push

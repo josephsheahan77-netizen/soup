@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-06T21:15:53.667Z",
+ "updated": "2026-12-06T23:24:38.971Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
-  "McMenamins Edgefield": 56,
   "Trout Lake Hall": 30,
+  "McMenamins Edgefield": 56,
   "Everybody's Brewing": 5
  },
  "shows": [
@@ -353,20 +353,20 @@
    "url": "https://www.granadatheatrethedalles.com"
   },
   {
-   "act": "New Year’s Eve with My Siamese Twin",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-31",
-   "time": "20:00",
-   "url": "https://www.mcmenamins.com/events/279432-new-years-eve-with-my-siamese-twin"
-  },
-  {
    "act": "Drag in the New Year with Never Come Down, Tradwife Stringband, Silk & Steel",
    "venue": "Trout Lake Hall",
    "town": "Trout Lake",
    "day": "2026-12-31",
    "time": "20:00",
    "url": "https://troutlakehall.eventcalendarapp.com/december-31-2026"
+  },
+  {
+   "act": "New Year’s Eve with My Siamese Twin",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2026-12-31",
+   "time": "20:00",
+   "url": "https://www.mcmenamins.com/events/279432-new-years-eve-with-my-siamese-twin"
   },
   {
    "act": "Ring in 2027 with The West Coast Superstars!",
