@@ -1,45 +1,13 @@
 {
- "updated": "2026-12-05T21:16:19.570Z",
+ "updated": "2026-12-06T21:15:53.667Z",
  "sources": {
-  "Double Mountain": 3,
-  "Walking Man": 4,
-  "McMenamins Edgefield": 57,
-  "Trout Lake Hall": 31,
+  "Double Mountain": 2,
+  "Walking Man": 7,
+  "McMenamins Edgefield": 56,
+  "Trout Lake Hall": 30,
   "Everybody's Brewing": 5
  },
  "shows": [
-  {
-   "act": "The Variants",
-   "venue": "Walking Man",
-   "town": "Stevenson",
-   "day": "2026-12-05",
-   "time": "18:00",
-   "url": "https://www.walkingmanbeer.com/music/2026/12/5/the-variants"
-  },
-  {
-   "act": "Chris Staples / Lilly Miller",
-   "venue": "Trout Lake Hall",
-   "town": "Trout Lake",
-   "day": "2026-12-05",
-   "time": "18:00",
-   "url": "https://troutlakehall.eventcalendarapp.com/december-5-2026"
-  },
-  {
-   "act": "Water",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-05",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279754-water"
-  },
-  {
-   "act": "Great American Train Wreck",
-   "venue": "Double Mountain",
-   "town": "Hood River",
-   "day": "2026-12-05",
-   "time": "19:30",
-   "url": "https://doublemountainbrewery.com/event/live-music-with-great-american-train-wreck-2/"
-  },
   {
    "act": "Tracy Kim",
    "venue": "McMenamins Edgefield",
@@ -415,6 +383,14 @@
    "day": "2027-01-01",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/280740-reb-conner"
+  },
+  {
+   "act": "Parlour Mouth",
+   "venue": "Walking Man",
+   "town": "Stevenson",
+   "day": "2027-01-02",
+   "time": "18:00",
+   "url": "https://www.walkingmanbeer.com/music/2027/1/2/parlour-mouth"
   },
   {
    "act": "Mark Seymour",
