@@ -56,6 +56,19 @@
    ]
   },
   {
+   "name": "Hood Crest Winery",
+   "town": "Hood River",
+   "website": "https://www.hoodcrestwinery.com/music",
+   "status": "custom",
+   "reader": "hoodcrest",
+   "note": "Music Thu–Mon most weeks; schedule written on its Music page (Wix).",
+   "aliases": [
+    "Hood Crest",
+    "Hoodcrest",
+    "Hoodcrest Winery"
+   ]
+  },
+  {
    "name": "pFriem",
    "town": "Hood River",
    "website": "https://www.pfriembeer.com",

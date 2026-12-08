@@ -58,8 +58,35 @@ async function everybodys() {
   return out;
 }
 
+/* Hood Crest Winery (Hood River): a written schedule on its Music page, like "Fri 12/4: Moe Dixon",
+   or a day line followed by "Patrik's Banjo Band, 2:00 p.m. to 3:30 p.m." lines. */
+async function hoodcrest() {
+  const page = "https://www.hoodcrestwinery.com/music";
+  const html = (await get(page)).replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ");
+  const lines = html.replace(/<[^>]+>/g, "\n").split("\n").map(l => decode(l).replace(/\u200b/g, "").trim()).filter(Boolean);
+  const to24 = (h, m, ap) => `${String(+h % 12 + (/p/i.test(ap) ? 12 : 0)).padStart(2, "0")}:${m || "00"}`;
+  const out = [];
+  let start = "", day = null;
+  for (const l of lines) {
+    const head = l.match(/^[A-Z ]*(?:JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)[A-Z ]*\((\d{1,2}):(\d{2})\s*([ap])/);
+    if (head){ start = to24(head[1], head[2], head[3]); day = null; continue; }
+    const d = l.match(/^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?\s+(\d{1,2})\/(\d{1,2}):\s*(.*)$/);
+    if (d) {
+      const mon = +d[1], thisYear = +today.slice(0, 4), year = mon < +today.slice(5, 7) - 1 ? thisYear + 1 : thisYear;
+      day = `${year}-${String(mon).padStart(2, "0")}-${String(d[2]).padStart(2, "0")}`;
+      const fallback = start || ([12, 1, 2].includes(mon) ? "15:30" : "16:30");
+      if (d[3] && !/closed|to be announced|\btba\b/i.test(d[3])) out.push({ act: d[3].replace(/,\s*\d.*$/, ""), title: d[3], venue: "Hood Crest Winery", town: "Hood River", day, time: fallback, url: page });
+      continue;
+    }
+    const sub = day && l.match(/^(.+?),\s*(\d{1,2}):(\d{2})\s*([ap])\.?m/i);
+    if (sub) { out.push({ act: sub[1], title: sub[1], venue: "Hood Crest Winery", town: "Hood River", day, time: to24(sub[2], sub[3], sub[4]), url: page }); continue; }
+    if (day && !/^(Tess Barr|GOOD TO KNOW|Play Video)/.test(l)) day = null;   // left the schedule
+  }
+  return out;
+}
+
 /* Venues with their own reader (their sites need special handling). */
-const CUSTOM = { edgefield, everybodys };
+const CUSTOM = { edgefield, everybodys, hoodcrest };
 const registry = JSON.parse(await readFile(new URL("venues.json", here), "utf8")).venues;
 const report = {}; let shows = [];
 for (const v of registry) {

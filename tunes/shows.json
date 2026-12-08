@@ -1,13 +1,22 @@
 {
- "updated": "2026-12-08T02:57:28.824Z",
+ "updated": "2026-12-08T03:55:25.063Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
   "Trout Lake Hall": 33,
   "McMenamins Edgefield": 56,
-  "Everybody's Brewing": 5
+  "Everybody's Brewing": 5,
+  "Hood Crest Winery": 30
  },
  "shows": [
+  {
+   "act": "Patrik, Tess and Friends",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-07",
+   "time": "15:30",
+   "url": "https://www.hoodcrestwinery.com/music"
+  },
   {
    "act": "Bottlneck Blues Band",
    "venue": "Everybody's Brewing",
@@ -39,6 +48,14 @@
    "day": "2026-12-10",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/279759-sonny-hess"
+  },
+  {
+   "act": "Moe Dixon",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-11",
+   "time": "15:30",
+   "url": "https://www.hoodcrestwinery.com/music"
   },
   {
    "act": "Two Runner / Trinity Jane",
@@ -73,6 +90,14 @@
    "url": "https://www.mcmenamins.com/events/279761-second-saturday-irish-night"
   },
   {
+   "act": "Patrik's Banjo Band",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-13",
+   "time": "15:30",
+   "url": "https://www.hoodcrestwinery.com/music"
+  },
+  {
    "act": "A John Prine Christmas with the Jenner Fox Band",
    "venue": "Trout Lake Hall",
    "town": "Trout Lake",
@@ -87,6 +112,14 @@
    "day": "2026-12-13",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/279762-lewi-longmire"
+  },
+  {
+   "act": "Patrik, Tess and Friends",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-14",
+   "time": "15:30",
+   "url": "https://www.hoodcrestwinery.com/music"
   },
   {
    "act": "Jack Radsliff",
@@ -121,6 +154,14 @@
    "url": "https://www.mcmenamins.com/events/279765-andrew-courtneys-mystery-box"
   },
   {
+   "act": "Patrik, Tess and Friends",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-17",
+   "time": "15:30",
+   "url": "https://www.hoodcrestwinery.com/music"
+  },
+  {
    "act": "The Old Yellers",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
@@ -135,6 +176,14 @@
    "day": "2026-12-17",
    "time": "",
    "url": "https://www.pfriembeer.com/about/events/"
+  },
+  {
+   "act": "Moe Dixon",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-18",
+   "time": "15:30",
+   "url": "https://www.hoodcrestwinery.com/music"
   },
   {
    "act": "FREE! Open Mic All Stars featuring Brian McClintic",
@@ -177,6 +226,22 @@
    "url": "https://doublemountainbrewery.com/event/live-music-featuring-the-alex-lucero-band/"
   },
   {
+   "act": "Patrik's Banjo Band",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-19",
+   "time": "14:00",
+   "url": "https://www.hoodcrestwinery.com/music"
+  },
+  {
+   "act": "Tess Barr Band",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-19",
+   "time": "16:00",
+   "url": "https://www.hoodcrestwinery.com/music"
+  },
+  {
    "act": "Frank Goodman with Rose Esposito",
    "venue": "Walking Man",
    "town": "Stevenson",
@@ -217,12 +282,28 @@
    "url": "https://www.mcmenamins.com/events/279655-the-talbott-brothers"
   },
   {
+   "act": "Willie and Nelson Duo",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-20",
+   "time": "15:30",
+   "url": "https://www.hoodcrestwinery.com/music"
+  },
+  {
    "act": "Mark MacMinn",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
    "day": "2026-12-20",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/279769-mark-macminn"
+  },
+  {
+   "act": "Jeff Minnick",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-21",
+   "time": "15:30",
+   "url": "https://www.hoodcrestwinery.com/music"
   },
   {
    "act": "Three Rivers Jazz Group",
@@ -265,6 +346,22 @@
    "url": "https://www.mcmenamins.com/events/279773-maurice-spencer"
   },
   {
+   "act": "Patrik's Banjo Band",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-26",
+   "time": "14:00",
+   "url": "https://www.hoodcrestwinery.com/music"
+  },
+  {
+   "act": "Tess Barr Band",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-26",
+   "time": "16:00",
+   "url": "https://www.hoodcrestwinery.com/music"
+  },
+  {
    "act": "FREE! BARN BURNER: Contra Dance",
    "venue": "Trout Lake Hall",
    "town": "Trout Lake",
@@ -281,12 +378,28 @@
    "url": "https://www.mcmenamins.com/events/279774-nicholas-james-the-giant-peach"
   },
   {
+   "act": "Alonso Garbonzo",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-27",
+   "time": "15:30",
+   "url": "https://www.hoodcrestwinery.com/music"
+  },
+  {
    "act": "Brother Blackfoot",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
    "day": "2026-12-27",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/279775-brother-blackfoot"
+  },
+  {
+   "act": "Rick Campbell",
+   "venue": "Hood Crest Winery",
+   "town": "Hood River",
+   "day": "2026-12-28",
+   "time": "15:30",
+   "url": "https://www.hoodcrestwinery.com/music"
   },
   {
    "act": "Riley Downing / Jess Clemons",
