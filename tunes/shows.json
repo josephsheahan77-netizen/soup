@@ -1,21 +1,13 @@
 {
- "updated": "2026-12-06T23:29:37.565Z",
+ "updated": "2026-12-08T02:57:28.824Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
-  "Trout Lake Hall": 30,
+  "Trout Lake Hall": 33,
   "McMenamins Edgefield": 56,
   "Everybody's Brewing": 5
  },
  "shows": [
-  {
-   "act": "Tracy Kim",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-06",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279755-tracy-kim"
-  },
   {
    "act": "Bottlneck Blues Band",
    "venue": "Everybody's Brewing",
@@ -425,6 +417,14 @@
    "url": "https://www.mcmenamins.com/events/280744-kendall-lujan"
   },
   {
+   "act": "Lucid Fusion",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-08",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/280865-lucid-fusion"
+  },
+  {
    "act": "Second Saturday Irish Night",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
@@ -527,6 +527,14 @@
    "day": "2027-01-22",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/280754-mad-love"
+  },
+  {
+   "act": "BARN BURNER: Moon Music / Far Out West",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-01-23",
+   "time": "18:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-23-2027"
   },
   {
    "act": "Andrew & Courtney's Mystery Box",
