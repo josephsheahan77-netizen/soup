@@ -10,7 +10,7 @@ const here = new URL(".", import.meta.url);
 const today = new Date().toLocaleDateString("en-CA", { timeZone: TZ });
 const lastDay = (() => { const d = new Date(today + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + DAYS_AHEAD); return d.toISOString().slice(0, 10); })();
 // Things on venue calendars that aren't live music.
-const NOT_MUSIC = /trivia|market|yoga|run club|\brun\b|quiz|bingo|karaoke|winery tour|makers tour|art tour|history pub|breakfast|santa|workshop|class|tasting|dinner|brunch|comedy|movie|film|paint|craft|meeting|private|closed|fundraiser auction|pop-up|winery wednesday|line dancing|\bvs\.?\b|game night|watch the game|photos with|gift-o|sprinkle|days off/i;
+const NOT_MUSIC = /trivia|market|yoga|run club|\brun\b|quiz|bingo|karaoke|winery tour|makers tour|art tour|history pub|breakfast|santa|workshop|class|tasting|dinner|brunch|comedy|movie|film|paint|craft|meeting|private|closed|fundraiser auction|pop-up|winery wednesday|line dancing|\bvs\.?\b|game night|watch the game|photos with|gift-o|sprinkle|days off|storytell|comedian|comedic|dating show|game show|speakeasy/i;
 
 
 /* McMenamins Edgefield (Troutdale): the events list on its page. */

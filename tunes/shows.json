@@ -1,22 +1,15 @@
 {
- "updated": "2026-12-09T00:04:08.632Z",
+ "updated": "2026-12-09T21:21:21.662Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
-  "Trout Lake Hall": 33,
-  "McMenamins Edgefield": 55,
+  "Trout Lake Hall": 36,
+  "McMenamins Edgefield": 54,
   "Everybody's Brewing": 5,
-  "Hood Crest Winery": 30
+  "Hood Crest Winery": 30,
+  "The Ruins": 9
  },
  "shows": [
-  {
-   "act": "Charlene & Her Champagne Bruts",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-08",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279757-charlene-her-champagne-bruts"
-  },
   {
    "act": "Sonny Hess",
    "venue": "McMenamins Edgefield",
@@ -458,6 +451,14 @@
    "url": "https://doublemountainbrewery.com/event/ring-in-2027-with-the-west-coast-superstars/"
   },
   {
+   "act": "NYE Party with Scott Pemberton O Theory",
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "day": "2026-12-31",
+   "time": "21:00",
+   "url": "https://www.theruins.org/event-details/nye-party-with-scott-pemberton-o-theory"
+  },
+  {
    "act": "Reb Conner",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
@@ -610,6 +611,14 @@
    "url": "https://www.mcmenamins.com/events/280814-tony-smiley"
   },
   {
+   "act": "Glitterfox",
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "day": "2027-01-22",
+   "time": "18:00",
+   "url": "https://www.theruins.org/event-details/glitterfox-3"
+  },
+  {
    "act": "Mad Love",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
@@ -736,6 +745,14 @@
    "day": "2027-02-06",
    "time": "18:00",
    "url": "https://www.walkingmanbeer.com/music/2027/2/6/jeff-minick-duo"
+  },
+  {
+   "act": "FREE! Open Mic Night",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-02-07",
+   "time": "17:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-7-2027"
   }
  ],
  "regulars": []

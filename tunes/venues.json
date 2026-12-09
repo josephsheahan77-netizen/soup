@@ -145,9 +145,13 @@
   {
    "name": "The Ruins",
    "town": "Hood River",
-   "website": "",
-   "status": "no-website",
-   "note": "Shows listed on JamBase/Songkick (they block automated reading)."
+   "website": "https://www.theruins.org/music-calendar",
+   "status": "auto",
+   "note": "Wix Events calendar on its own site.",
+   "feed": {
+    "type": "wixevents",
+    "page": "https://www.theruins.org/music-calendar"
+   }
   },
   {
    "name": "The Pines 1852",

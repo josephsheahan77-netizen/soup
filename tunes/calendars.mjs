@@ -55,7 +55,24 @@ export async function readEventCalendarApp({ id, uuid }, venue, town) {
   return out;
 }
 
-export const READERS = { ical: readIcal, squarespace: readSquarespace, eventcalendarapp: readEventCalendarApp };
+/* Wix Events (used by The Ruins): each event in the page carries an "add to Google Calendar" link
+   with its title and start time, plus a slug for its own page. */
+export async function readWixEvents({ page }, venue, town) {
+  const html = await get(page), origin = new URL(page).origin, out = [];
+  const slugs = [...html.matchAll(/"slug":"([^"]+)"/g)].map(m => ({ at: m.index, slug: m[1] }));
+  for (const m of html.matchAll(/"calendarLinks":\{"google":"([^"]+)"/g)) {
+    const q = new URL(m[1].replace(/\\\//g, "/").replace(/\\u0026/g, "&")).searchParams;
+    const d = (q.get("dates") || "").match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})\d{2}(Z)?/);
+    if (!d || !q.get("text")) continue;
+    const when = d[6] ? localDayTime(Date.UTC(+d[1], d[2] - 1, +d[3], +d[4], +d[5])) : { day: `${d[1]}-${d[2]}-${d[3]}`, time: `${d[4]}:${d[5]}` };
+    const slug = slugs.filter(x => x.at < m.index).pop();
+    out.push({ act: cleanAct(q.get("text")), title: q.get("text"), venue, town, ...when, url: slug ? `${origin}/event-details/${slug.slug}` : page });
+  }
+  if (!out.length && !/wix/i.test(html)) throw new Error("no Wix events");
+  return out;
+}
+
+export const READERS = { ical: readIcal, squarespace: readSquarespace, eventcalendarapp: readEventCalendarApp, wixevents: readWixEvents };
 
 /* Look at a venue's website and find a calendar we can read. Returns {type, ...} or null, plus notes. */
 export async function sniff(website) {
@@ -83,6 +100,7 @@ export async function sniff(website) {
       for (const m of html.matchAll(/href="(\/[a-z0-9-]*(?:event|music|show|calendar|live|happening)[a-z0-9-]*)"/gi))
         tries.push({ type: "squarespace", page: origin + m[1] });
     }
+    if (/"calendarLinks":\{"google"/.test(html)) tries.push({ type: "wixevents", page });
     if (/eventbrite\.com\/o\//.test(html)) notes.push("sells tickets on Eventbrite");
     if (/facebook\.com\/[^"]*\/events/.test(html)) notes.push("links to Facebook events");
   }
