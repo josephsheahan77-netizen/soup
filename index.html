@@ -60,7 +60,7 @@ button,.chip{touch-action:manipulation}
 .pastebox label{font-weight:600}.pastebox label small{font-weight:400;color:var(--ink-soft)}
 .pastebox textarea{font:400 16px/1.4 var(--font-body);color:var(--ink);background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:4px;padding:10px;width:100%;resize:vertical}
 .pastebox small{color:var(--ink-soft)}
-#sFound{font-size:15px;opacity:1}
+#sFound,#pFound{font-size:15px;opacity:1}
 .elsewhere{display:grid;gap:8px;background:var(--ground);border:1px solid var(--line);border-left:4px solid var(--a1);border-radius:4px;padding:12px 14px}
 .elsewhere > b{font:600 18px var(--font-display)}.elsewhere p{margin:0}.elsewhere small{color:var(--ink-soft)}
 .elsewhere a.btn{text-decoration:none;display:inline-flex;align-items:center}
@@ -310,6 +310,13 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
             <a class="btn" id="remindBtn" href="reminder.ics">Remind me every morning</a>
             <button type="button" class="link" id="ownerOff">Not this restaurant? Remove from this phone</button>
           </div>
+        </div>
+        <div class="pastebox">
+          <label for="pPaste">Paste a post <small>(optional, fills in the form for you)</small></label>
+          <textarea id="pPaste" rows="3" placeholder="e.g. Soup of the day: Tomato Basil Bisque at Pine Street"></textarea>
+          <small>Copy the words from a restaurant's post. From a photo of the soup board: open it in Photos, press and hold the words, tap <b>Select All</b>, then <b>Copy</b>.</small>
+          <div class="row"><button type="button" class="btn ghost" id="pFill">Fill it in</button></div>
+          <p class="pnote" id="pFound" hidden></p>
         </div>
         <form class="post" id="postForm" novalidate>
           <button type="button" class="locbtn" id="findMe">Use my location to pick the restaurant</button>
@@ -946,7 +953,7 @@ $("#showForm").addEventListener("submit", async e => {
   try {
     const row = await api("rpc/post_show", {p_act: act, p_venue: venue, p_town: town || "", p_day: day, p_time: time || null});
     if (row && row.act){ shows.push(row); postedHere.push(row); }
-    $("#sAct").value = ""; $("#sTime").value = ""; say("Posted. Thanks!");
+    $("#sAct").value = ""; $("#sTime").value = ""; $("#sPaste").value = ""; $("#sFound").hidden = true; say("Posted. Thanks!");
     renderTunes(); setTimeout(() => { say(""); showView("tunes"); }, 900);
   } catch(err){
     say(/could not find|post_show|does not exist/i.test(err.message) ? "Posting shows turns on soon. Thanks for trying!" : err.message + ".");
@@ -1154,6 +1161,87 @@ async function addRestaurant(p){
 }
 
 /* ---------- posting ---------- */
+/* Read a pasted soup post or soup-board text: restaurant, soup(s), how many days. Runs on the phone.
+   restaurants: [{id, name, town}] */
+function parseSoupText(raw, todayKey, restaurants){
+  const WORDS = "soups?|chowder|bisque|chili|chile|stew|pho|ramen|gumbo|minestrone|pozole|posole|gazpacho|broth|potage|borscht|bouillabaisse|dal|dahl|laksa|udon|zuppa|velout[eé]|congee|menudo|caldo|mulligatawny|avgolemono";
+  const KW = new RegExp("\\b(" + WORDS + ")\\b", "i");
+  const text = String(raw || "").replace(/https?:\/\/\S+/g, " ").replace(/#[\w]+/g, " ")
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, " ").replace(/[ \t]+/g, " ").trim();
+  const plain = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const low = plain(text.toLowerCase()).replace(/['’]/g, "");
+  const out = {};
+
+  /* Restaurant: the longest name found; also tried without words like "Cafe" or "Brewing". */
+  const strip = n => plain(n.toLowerCase()).replace(/['’]/g, "").replace(/\b(the|cafe|café|restaurant|kitchen|bakery|brewing|brewery|company|co|bar|grill|pub|deli)\b/g, "").replace(/\s+/g, " ").trim();
+  let best = null;
+  for (const r of restaurants) for (const k of [plain(r.name.toLowerCase()).replace(/['’]/g, ""), strip(r.name)]) {
+    if (k.length >= 4 && low.includes(k) && (!best || k.length > best.len)) best = {r, len: k.length};
+  }
+  if (best) out.restaurant = best.r;
+
+  /* Soups. "Soup of the day: A, B" lists; otherwise any phrase that names a soup. */
+  const tidy = s => s.replace(/^(?:\s*(?:today'?s|todays|our|the|we have|we've got|weve got|come (?:in )?(?:and )?try|try|featuring|serving|it'?s|its|soups? (?:of the day|today|du jour)|soup|is|are|and|also|plus|a|some|fresh|homemade|house[- ]made|hot|daily|special|specials)\b[\s:,-]*)+/i, "")
+    .replace(/\s*(?:\bis\b|\bare\b)?\s*(?:on|back|today|tonight|available|all week|this week|until .*|till .*|while (?:it|they) lasts?.*|\$\d.*|\d+\s*(?:oz|cup|bowl).*)\s*$/i, "")
+    .replace(/[\s!.:,;–-]+$/, "").replace(/^[\s!.:,;–-]+/, "").trim();
+  const cutAt = s => { const m = s.match(new RegExp("^.*?\\b(?:" + WORDS + ")\\b(?:\\s+(?:" + WORDS + ")\\b)?(?:\\s+(?:with|w\\/)\\s+[\\w'’&-]+(?:\\s+[\\w'’&-]+)?)?", "i")); return m ? m[0] : s; };
+  const nice = s => (s.length && s === s.toUpperCase() ? s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()) : s).replace(/^./, c => c.toUpperCase());
+  let soups = [];
+  const list = text.match(/soups?[ \t]*(?:of the day|today|du jour)?[ \t]*(?:is|are|:|-|–)[ \t]*([^\n!]+)/i);
+  if (list) soups = list[1].split(/\s*(?:,|\/|\||\bor\b|\s&\s(?=[A-Z][a-z]+\s+(?:\w+\s+)?(?:soup|chowder|bisque|chili|stew)))\s*/).map(cutAt).map(tidy).filter(Boolean);
+  /* A board: a "SOUP" / "Today's Soups" heading line, then the soups on the lines under it. */
+  if (!soups.length) {
+    const lines = text.split(/\n+/).map(l => l.trim()).filter(Boolean);
+    const h = lines.findIndex(l => /^(?:today'?s\s+)?soups?(?:\s+(?:of the day|today|du jour))?\s*:?$/i.test(l));
+    if (h >= 0) for (const l of lines.slice(h + 1, h + 6)) {
+      if (/^(?:salads?|sandwich(?:es)?|specials?|entrees?|desserts?|drinks?|lunch|dinner)\s*:?$/i.test(l)) break;   // next heading
+      if (/^(?:cup|bowl|\$|\d)/i.test(l)) continue;                                                              // prices
+      const t = tidy(l.replace(/\s*(?:cup|bowl)?\s*\$?\d+(?:\.\d\d)?.*$/i, ""));
+      if (t) soups.push(t);
+    }
+  }
+  if (!soups.length) {
+    for (const seg of text.split(/\n+|(?<=[.!?])\s+|\s[|·•]\s|,\s*/)) {
+      if (!KW.test(seg)) continue;
+      const m = seg.match(new RegExp("((?:[\\w'’&-]+\\s+){0,5}?(?:" + WORDS + ")(?:\\s+(?:" + WORDS + "))?(?:\\s+(?:with|w\\/)\\s+[\\w'’&-]+(?:\\s+[\\w'’&-]+)?)?)", "i"));
+      const t = tidy(m ? m[1] : seg);
+      if (t && !/^(soups?|of the day)$/i.test(t)) soups.push(t);
+    }
+  }
+  soups = [...new Set(soups.map(nice))].filter(s => s.length >= 3 && s.length <= 60);
+  if (soups[0]) out.soup = soups[0].slice(0, 40);
+  if (soups.length > 1) out.special = soups.slice(1).join(", ").slice(0, 60);
+
+  /* How long it's on. */
+  if (/\b(every ?day|always on|always have|daily soup|year[- ]round)\b/i.test(text)) out.days = "always";
+  else if (/\ball (?:this )?week\b|\bthis week\b/i.test(text)) out.days = "5";
+  else {
+    const m = text.match(/\b(?:through|thru|till|til|until)\s+(sun|mon|tue|wed|thu|fri|sat)/i);
+    if (m) {
+      const want = ["sun","mon","tue","wed","thu","fri","sat"].indexOf(m[1].toLowerCase());
+      const now = new Date(todayKey + "T12:00:00").getDay();
+      out.days = String(Math.min(5, ((want - now + 7) % 7) + 1));
+    }
+  }
+  return out;
+}
+
+/* "Paste a post" for soups: fill the soup form from pasted text. */
+function fillSoupFromPaste(){
+  const raw = $("#pPaste").value.trim(); if (!raw) return;
+  const r = parseSoupText(raw, todayKey(), restaurants), got = [], missing = [];
+  if (r.restaurant){ renderPicker(r.restaurant.id); $("#pRest").dispatchEvent(new Event("change")); got.push(esc(r.restaurant.name)); }
+  else if (!$("#pRest").value || $("#pRest").value === "__new") missing.push("the restaurant");
+  if (r.soup){ $("#pSoup").value = r.soup; got.push(`<b>${esc(r.soup)}</b>`); } else missing.push("the soup");
+  if (r.special){ $("#pSpecial").value = r.special; got.push("also " + esc(r.special)); }
+  if (r.days){ $("#pDays").value = r.days; got.push(r.days === "always" ? "every day" : r.days + " days"); }
+  $("#pFound").innerHTML = (got.length ? "Found: " + got.join(" · ") + ". " : "")
+    + (missing.length ? `Couldn't find ${missing.join(" or ")}, so pick or type it below. ` : "") + "Check it, then tap <b>Post soup</b>.";
+  $("#pFound").hidden = false;
+}
+$("#pFill").addEventListener("click", fillSoupFromPaste);
+$("#pPaste").addEventListener("paste", () => setTimeout(fillSoupFromPaste, 50));
+
 $("#postForm").addEventListener("submit", async e => {
   e.preventDefault();
   const id = $("#pRest").value, soup = $("#pSoup").value.trim();
@@ -1172,7 +1260,7 @@ $("#postForm").addEventListener("submit", async e => {
     }
     btn.disabled = false; renderSoups();
     $("#toast").textContent = "Saved. It'll show every day.";
-    $("#pSoup").value = ""; $("#pSpecial").value = ""; $("#pDays").value = "1"; $("#pickedBox").hidden = true; $("#whereNote").hidden = true;
+    $("#pSoup").value = ""; $("#pSpecial").value = ""; $("#pDays").value = "1"; $("#pPaste").value = ""; $("#pFound").hidden = true; $("#pickedBox").hidden = true; $("#whereNote").hidden = true;
     setTimeout(() => { $("#toast").textContent = ""; showView("soup"); }, 900);
     return;
   }
@@ -1186,7 +1274,7 @@ $("#postForm").addEventListener("submit", async e => {
   btn.disabled = false;
   saveLocal(); renderSoups();
   $("#toast").textContent = "Posted.";
-  $("#pSoup").value = ""; $("#pSpecial").value = ""; $("#pDays").value = "1"; $("#pickedBox").hidden = true;
+  $("#pSoup").value = ""; $("#pSpecial").value = ""; $("#pDays").value = "1"; $("#pPaste").value = ""; $("#pFound").hidden = true; $("#pickedBox").hidden = true;
   $("#whereNote").hidden = true;
   setTimeout(() => { $("#toast").textContent = ""; showView("soup"); }, 800);
 });
