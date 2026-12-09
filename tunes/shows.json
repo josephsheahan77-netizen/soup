@@ -1,38 +1,14 @@
 {
- "updated": "2026-12-08T03:55:25.063Z",
+ "updated": "2026-12-09T00:04:08.632Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
   "Trout Lake Hall": 33,
-  "McMenamins Edgefield": 56,
+  "McMenamins Edgefield": 55,
   "Everybody's Brewing": 5,
   "Hood Crest Winery": 30
  },
  "shows": [
-  {
-   "act": "Patrik, Tess and Friends",
-   "venue": "Hood Crest Winery",
-   "town": "Hood River",
-   "day": "2026-12-07",
-   "time": "15:30",
-   "url": "https://www.hoodcrestwinery.com/music"
-  },
-  {
-   "act": "Bottlneck Blues Band",
-   "venue": "Everybody's Brewing",
-   "town": "White Salmon",
-   "day": "2026-12-07",
-   "time": "18:00",
-   "url": "https://everybodysbrewing.com/pages/locations-white-salmon"
-  },
-  {
-   "act": "Matt Mitchell",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-07",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279756-matt-mitchell"
-  },
   {
    "act": "Charlene & Her Champagne Bruts",
    "venue": "McMenamins Edgefield",
@@ -752,6 +728,14 @@
    "day": "2027-01-31",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/280762-sav"
+  },
+  {
+   "act": "Jeff Minick Duo",
+   "venue": "Walking Man",
+   "town": "Stevenson",
+   "day": "2027-02-06",
+   "time": "18:00",
+   "url": "https://www.walkingmanbeer.com/music/2027/2/6/jeff-minick-duo"
   }
  ],
  "regulars": []
