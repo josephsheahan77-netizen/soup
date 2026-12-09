@@ -57,7 +57,8 @@ button,.chip{touch-action:manipulation}
 
 .foot{display:grid;gap:12px}
 .rows{display:grid;gap:8px}
-.srow{display:grid;grid-template-columns:minmax(0,1fr) 112px 40px;gap:6px;align-items:center}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:6px;align-items:center}
+@media (max-width:480px){.srow{grid-template-columns:minmax(0,1fr) 44px;padding-bottom:8px;border-bottom:1px solid var(--line)}.srow .sname{grid-column:1/-1}}
 .srow select{padding:10px 6px}
 .sx{min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:4px;font:600 20px/1 var(--font-body);cursor:pointer}
 ul.soups{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:1px}
@@ -358,7 +359,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
             <label id="rowsLabel">Soups</label>
             <p class="note" id="rowsNote" hidden></p>
             <div id="soupRows" class="rows" aria-labelledby="rowsLabel"></div>
-            <button type="button" class="link" id="addRow">+ Add another soup</button>
+            <button type="button" class="link" id="addRow" style="justify-self:start;font-weight:600;color:var(--ink)">+ Add another soup</button>
           </div>
           <div class="field">
             <label for="pSpecial">Specials (optional)</label>
@@ -695,7 +696,8 @@ function renderSoups(){
     <article class="soup">
       <div class="where"><span>${esc(r.name)}</span></div>
       ${items.length ? `<ul class="soups${items.length > 2 ? " many" : ""}">${ordered.map(it => `<li><h3>${esc(it.soup)}</h3>${
-          it.always ? `<span class="len">every day</span>` : it.until > todayKey() ? `<span class="len">through ${weekday(it.until)}</span>` : ""}</li>`).join("")}</ul>`
+          it.always ? (daily.length ? `<span class="len">every day</span>` : "") : it.until > todayKey() ? `<span class="len">through ${weekday(it.until)}</span>` : ""}</li>`).join("")}</ul>${
+          !daily.length ? `<span class="len">${items.length > 1 ? "All on every day" : "On every day"}</span>` : ""}`
         : `<h3 class="none">No soup posted yet today</h3><div class="yest">Yesterday: <b>${esc(andList(yesterday[r.id]))}</b></div>`}
       ${m.special && items.length ? `<div class="special"><b>Also today:</b> ${esc(m.special)}</div>` : ""}
       <div class="meta">${esc(r.town || "")}${lastTs ? " · posted " + timeStr(lastTs) : ""} · <a href="${mapsUrl(r)}" target="_blank" rel="noopener">Map</a></div>
