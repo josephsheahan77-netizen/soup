@@ -202,6 +202,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .show .at{font-size:14px;color:var(--ink-soft);margin-top:2px}
 .show .tm{font:600 13px var(--font-body);padding-top:6px;color:var(--ink)}
 .show .at a{color:var(--ink-soft)}
+.show .fixshow{display:inline-block;margin-top:6px;font-size:13px}
 .tag{justify-self:start;font:600 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:color-mix(in srgb,var(--a3) 35%,var(--card));border-radius:3px;padding:3px 7px;margin-top:4px}
 .dayhead{font-family:var(--font-display);font-size:24px;font-weight:700;margin:18px 0 2px;letter-spacing:-.01em}
 .dayhead:first-child{margin-top:0}
@@ -277,9 +278,9 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
         <button type="button" data-what="show" aria-pressed="false">A show</button>
       </div>
       <div class="panel" id="showPanel" hidden>
-        <h2>Post a show</h2>
-        <p>Live music anywhere around the Gorge. It drops off the list after the night it happens.</p>
-        <div class="pastebox">
+        <h2 id="showHead">Post a show</h2>
+        <p id="showLede">Live music anywhere around the Gorge. It drops off the list after the night it happens.</p>
+        <div class="pastebox" id="sPasteBox">
           <label for="sPaste">Paste a post <small>(optional, fills in the form for you)</small></label>
           <textarea id="sPaste" rows="4" placeholder="e.g. Live music tonight! The Variants at Walking Man, 6pm"></textarea>
           <small>Copy the words from a Facebook or Instagram post. From a screenshot or flyer: open it in Photos, press and hold the words, tap <b>Select All</b>, then <b>Copy</b>.</small>
@@ -304,7 +305,8 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
             <div class="field"><label for="sTime">Starts (optional)</label><input id="sTime" type="time"></div>
           </div>
           <div class="row">
-            <button type="submit" class="btn">Post show</button>
+            <button type="submit" class="btn" id="sSubmit">Post show</button>
+            <button type="button" class="link" id="sCancelFix" hidden>Cancel</button>
             <span class="toast" id="showToast" aria-live="polite"></span>
           </div>
         </form>
@@ -509,7 +511,7 @@ const COMMUNITY = {
   venues: [   // [name, town, other spellings people use...]
     ["The Ruins","Hood River"],["Hood River Brewing","Hood River","HRB"],["Ferment Brewing","Hood River","Ferment"],["Double Mountain","Hood River","Double Mountain Brewery"],
     ["64 Taphouse","Hood River"],["pFriem","Hood River","pFriem Family Brewers"],["The Pines 1852","Hood River","The Pines"],["Hood Crest Winery","Hood River","Hood Crest","Hoodcrest"],
-    ["Dog River Coffee","Hood River","Dog River"],["Everybody's Brewing","White Salmon","Everybody's","Everybodys"],["Bargeway Pub","The Dalles","Bargeway"],
+    ["Dog River Coffee","Hood River","Dog River"],["Rockford Grange","Hood River","Rockford"],["Everybody's Brewing","White Salmon","Everybody's","Everybodys"],["Bargeway Pub","The Dalles","Bargeway"],
     ["River City Saloon","The Dalles"],["Granada Theatre","The Dalles","Granada Theater","The Granada"],["Wines on Second","The Dalles"],["Sunshine Mill","The Dalles"],
     ["Walking Man","Stevenson","Walking Man Brewing"],["Clark & Lewie's","Stevenson","Clark and Lewie's"],["Thunder Island Brewing","Cascade Locks","Thunder Island"],["Solera Brewery","Parkdale","Solera"],
     ["Trout Lake Hall","Trout Lake"],["McMenamins Edgefield","Troutdale","Edgefield"]
@@ -817,12 +819,16 @@ function renderTunes(){
         <h3>${esc(x.act)}</h3>
         <div class="at">${esc(x.venue)}${x.town ? ", " + esc(x.town) : ""}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Details</a>` : ""}</div>
         ${x.regular ? `<span class="tag">Every ${WEEKDAYS[x.weekday]}</span>` : ""}
+        ${x.id ? `<button type="button" class="link fixshow" data-act="fixshow" data-id="${esc(x.id)}">Fix details</button>` : ""}
       </div>
     </article>`).join("") : `<p class="waiting">Nothing posted for tonight${tuneTown !== "all" ? " in " + esc(tuneTown) : ""} yet. Know of a show? <button type="button" class="link" data-act="postshow">Post it</button>.</p>`);
   }).join("");
 }
 $("#tuneFilters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; tuneTown = b.dataset.f; renderTunes(); });
-$("#tuneList").addEventListener("click", e => { if (e.target.closest('[data-act="postshow"]')) openShowForm(); });
+$("#tuneList").addEventListener("click", e => {
+  if (e.target.closest('[data-act="postshow"]')) openShowForm();
+  const f = e.target.closest('[data-act="fixshow"]'); if (f) fixShow(f.dataset.id);
+});
 $("#goPostShow").addEventListener("click", () => openShowForm());
 
 /* Post: a soup or a show. */
@@ -831,7 +837,32 @@ function postWhat(w){
   $("#soupPanel").hidden = w !== "soup"; $("#showPanel").hidden = w !== "show";
 }
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => postWhat(b.dataset.what)));
-function openShowForm(){ showView("post"); postWhat("show"); }
+/* "Fix details": the same form, filled in with a posted show, saved over it. */
+let fixingShow = null;
+function setShowMode(x){
+  fixingShow = x ? x.id : null;
+  $("#showHead").textContent = x ? "Fix this show" : "Post a show";
+  $("#showLede").textContent = x ? "Change whatever's wrong or missing, then save. It updates for everyone."
+    : "Live music anywhere around the Gorge. It drops off the list after the night it happens.";
+  $("#sPasteBox").hidden = !!x; $("#sCancelFix").hidden = !x;
+  $("#sSubmit").textContent = x ? "Save changes" : "Post show";
+  $("#showToast").textContent = "";
+}
+function openShowForm(){ setShowMode(null); showView("post"); postWhat("show"); }
+function fixShow(id){
+  const x = shows.find(s => s.id === id); if (!x) return;
+  setShowMode(x); showView("post"); postWhat("show");
+  $("#sAct").value = x.act;
+  const known = COMMUNITY.venues.find(v => v[0].toLowerCase() === x.venue.toLowerCase());
+  if (known){ $("#sVenue").value = known[0] + "|" + known[1]; $("#sOtherBox").hidden = true; }
+  else {
+    $("#sVenue").value = "__other"; $("#sOtherBox").hidden = false; $("#sVenueOther").value = x.venue;
+    if (x.town && [...$("#sTown").options].some(o => o.value === x.town)) $("#sTown").value = x.town;
+  }
+  $("#sDay").value = x.day; $("#sTime").value = x.time || "";
+  $("#sAct").focus();
+}
+$("#sCancelFix").addEventListener("click", () => { setShowMode(null); $("#sAct").value = ""; $("#sTime").value = ""; showView("tunes"); });
 $("#sVenue").innerHTML = `<option value="">Pick the place</option>` + COMMUNITY.venues.slice().sort((a,b) => a[0].localeCompare(b[0]))
   .map(([n, t], i) => `<option value="${esc(n)}|${esc(t)}">${esc(n)} · ${esc(t)}</option>`).join("") + `<option value="__other">Somewhere else</option>`;
 $("#sTown").innerHTML = [...COMMUNITY.towns, "Troutdale"].map(t => `<option>${esc(t)}</option>`).join("");
@@ -953,12 +984,20 @@ $("#showForm").addEventListener("submit", async e => {
   if (!day || day < todayKey()){ say("Pick today or a day coming up."); $("#sDay").focus(); return; }
   const btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true;
   try {
-    const row = await api("rpc/post_show", {p_act: act, p_venue: venue, p_town: town || "", p_day: day, p_time: time || null});
-    if (row && row.act){ shows.push(row); postedHere.push(row); }
-    $("#sAct").value = ""; $("#sTime").value = ""; $("#sPaste").value = ""; $("#sFound").hidden = true; say("Posted. Thanks!");
+    const args = {p_act: act, p_venue: venue, p_town: town || "", p_day: day, p_time: time || null};
+    const wasFix = !!fixingShow;
+    if (wasFix){
+      const row = await api("rpc/fix_show", {p_id: fixingShow, ...args});
+      if (row && row.act) [shows, postedHere].forEach(list => { const i = list.findIndex(s => s.id === row.id); if (i >= 0) list[i] = row; });
+      setShowMode(null);
+    } else {
+      const row = await api("rpc/post_show", args);
+      if (row && row.act){ shows.push(row); postedHere.push(row); }
+    }
+    $("#sAct").value = ""; $("#sTime").value = ""; $("#sPaste").value = ""; $("#sFound").hidden = true; say(wasFix ? "Saved. Thanks!" : "Posted. Thanks!");
     renderTunes(); setTimeout(() => { say(""); showView("tunes"); }, 900);
   } catch(err){
-    say(/could not find|post_show|does not exist/i.test(err.message) ? "Posting shows turns on soon. Thanks for trying!" : err.message + ".");
+    say(fixingShow && /could not find|fix_show|does not exist/i.test(err.message) ? "Fixing shows turns on soon. Thanks for trying!" : /could not find|post_show|does not exist/i.test(err.message) ? "Posting shows turns on soon. Thanks for trying!" : err.message + ".");
   }
   btn.disabled = false;
 });
