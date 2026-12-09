@@ -202,6 +202,8 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .show .at{font-size:14px;color:var(--ink-soft);margin-top:2px}
 .show .tm{font:600 13px var(--font-body);padding-top:6px;color:var(--ink)}
 .show .at a{color:var(--ink-soft)}
+.show .tix{display:inline-block;margin-top:6px;margin-right:14px;font-size:14px;font-weight:600;color:var(--ink)}
+.show .tix span{font-weight:400;color:var(--ink-soft);font-size:13px;margin-left:4px}
 .show .fixshow{display:inline-block;margin-top:6px;font-size:13px}
 .tag{justify-self:start;font:600 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:color-mix(in srgb,var(--a3) 35%,var(--card));border-radius:3px;padding:3px 7px;margin-top:4px}
 .dayhead{font-family:var(--font-display);font-size:24px;font-weight:700;margin:18px 0 2px;letter-spacing:-.01em}
@@ -303,6 +305,10 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
           <div class="manual">
             <div class="field"><label for="sDay">Day</label><input id="sDay" type="date"></div>
             <div class="field"><label for="sTime">Starts (optional)</label><input id="sTime" type="time"></div>
+          </div>
+          <div class="field">
+            <label for="sUrl">Tickets or info link <small>(optional)</small></label>
+            <input id="sUrl" type="url" inputmode="url" placeholder="Paste the link to buy tickets or the event page" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false">
           </div>
           <div class="row">
             <button type="submit" class="btn" id="sSubmit">Post show</button>
@@ -769,6 +775,9 @@ $("#soupList").addEventListener("click", async e => {
 let shows = [], regulars = [], showsLoaded = false, tuneTown = "all", postedHere = [];
 const WEEKDAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const addDays = (k, n) => { const d = new Date(k + "T12:00:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("en-CA"); };
+/* Links people post on shows: http(s) only, and we show the site name so you know where it goes. */
+const safeLink = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
+const siteName = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 const nice12 = t => { if (!t) return ""; const [h, m] = t.split(":").map(Number); if (isNaN(h)) return ""; return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "am" : "pm"}`; };
 async function loadShows(){
   const [file, posted] = await Promise.all([
@@ -817,7 +826,8 @@ function renderTunes(){
       <div class="tm">${x.time ? nice12(x.time) : "—"}</div>
       <div>
         <h3>${esc(x.act)}</h3>
-        <div class="at">${esc(x.venue)}${x.town ? ", " + esc(x.town) : ""}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Details</a>` : ""}</div>
+        <div class="at">${esc(x.venue)}${x.town ? ", " + esc(x.town) : ""}${x.url && !x.id ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Details</a>` : ""}</div>
+        ${x.id && safeLink(x.url) ? `<a class="tix" href="${esc(safeLink(x.url))}" target="_blank" rel="noopener nofollow ugc">Tickets &amp; info <span>${esc(siteName(x.url))}</span></a>` : ""}
         ${x.regular ? `<span class="tag">Every ${WEEKDAYS[x.weekday]}</span>` : ""}
         ${x.id ? `<button type="button" class="link fixshow" data-act="fixshow" data-id="${esc(x.id)}">Edit details</button>` : ""}
       </div>
@@ -859,10 +869,10 @@ function fixShow(id){
     $("#sVenue").value = "__other"; $("#sOtherBox").hidden = false; $("#sVenueOther").value = x.venue;
     if (x.town && [...$("#sTown").options].some(o => o.value === x.town)) $("#sTown").value = x.town;
   }
-  $("#sDay").value = x.day; $("#sTime").value = x.time || "";
+  $("#sDay").value = x.day; $("#sTime").value = x.time || ""; $("#sUrl").value = x.url || "";
   $("#sAct").focus();
 }
-$("#sCancelFix").addEventListener("click", () => { setShowMode(null); $("#sAct").value = ""; $("#sTime").value = ""; showView("tunes"); });
+$("#sCancelFix").addEventListener("click", () => { setShowMode(null); $("#sAct").value = ""; $("#sTime").value = ""; $("#sUrl").value = ""; showView("tunes"); });
 $("#sVenue").innerHTML = `<option value="">Pick the place</option>` + COMMUNITY.venues.slice().sort((a,b) => a[0].localeCompare(b[0]))
   .map(([n, t], i) => `<option value="${esc(n)}|${esc(t)}">${esc(n)} · ${esc(t)}</option>`).join("") + `<option value="__other">Somewhere else</option>`;
 $("#sTown").innerHTML = [...COMMUNITY.towns, "Troutdale"].map(t => `<option>${esc(t)}</option>`).join("");
@@ -965,6 +975,8 @@ function fillFromPaste(){
   } else missing.push("where");
   if (r.day && r.day >= todayKey()){ $("#sDay").value = r.day; got.push(dayLabel(r.day).join(", ")); } else missing.push("the day");
   if (r.time){ $("#sTime").value = r.time; got.push(nice12(r.time)); }
+  const link = (raw.match(/https?:\/\/[^\s<>"')]+/) || [])[0];
+  if (link && !$("#sUrl").value){ $("#sUrl").value = link.replace(/[.,!?]+$/, ""); got.push("the link"); }
   $("#sFound").innerHTML = (got.length ? "Found: " + got.join(" · ") + ". " : "")
     + (missing.length ? `Couldn't find ${missing.join(", ")}, so fill that in below. ` : "") + "Check it, then tap <b>Post show</b>.";
   $("#sFound").hidden = false;
@@ -979,22 +991,31 @@ $("#showForm").addEventListener("submit", async e => {
   if ($("#sVenue").value === "__other"){ venue = $("#sVenueOther").value.trim(); town = $("#sTown").value; }
   else [venue, town] = $("#sVenue").value.split("|");
   const day = $("#sDay").value, time = $("#sTime").value;
+  let link = $("#sUrl").value.trim();
+  if (link && !/^https?:\/\//i.test(link)) link = "https://" + link;
+  if (link && (!safeLink(link) || !/\.[a-z]{2,}/i.test(siteName(link)))){ say("That link doesn't look right. Paste the whole web address."); $("#sUrl").focus(); return; }
   if (!act){ say("Who's playing?"); $("#sAct").focus(); return; }
   if (!venue){ say("Pick the place."); $("#sVenue").focus(); return; }
   if (!day || day < todayKey()){ say("Pick today or a day coming up."); $("#sDay").focus(); return; }
   const btn = e.target.querySelector('button[type="submit"]'); btn.disabled = true;
   try {
     const args = {p_act: act, p_venue: venue, p_town: town || "", p_day: day, p_time: time || null};
+    if (link) args.p_url = link;
+    // Until show-links.sql is run, the database doesn't know p_url yet: post without the link.
+    let linkLater = false;
+    const call = async (fn, a) => { try { return await api(fn, a); } catch(err){
+      if (a.p_url && /could not find|p_url|does not exist/i.test(err.message)){ linkLater = true; const {p_url, ...rest} = a; return api(fn, rest); }
+      throw err; } };
     const wasFix = !!fixingShow;
     if (wasFix){
-      const row = await api("rpc/fix_show", {p_id: fixingShow, ...args});
+      const row = await call("rpc/fix_show", {p_id: fixingShow, ...args});
       if (row && row.act) [shows, postedHere].forEach(list => { const i = list.findIndex(s => s.id === row.id); if (i >= 0) list[i] = row; });
       setShowMode(null);
     } else {
-      const row = await api("rpc/post_show", args);
+      const row = await call("rpc/post_show", args);
       if (row && row.act){ shows.push(row); postedHere.push(row); }
     }
-    $("#sAct").value = ""; $("#sTime").value = ""; $("#sPaste").value = ""; $("#sFound").hidden = true; say(wasFix ? "Saved. Thanks!" : "Posted. Thanks!");
+    $("#sAct").value = ""; $("#sTime").value = ""; $("#sUrl").value = ""; $("#sPaste").value = ""; $("#sFound").hidden = true; say((wasFix ? "Saved. Thanks!" : "Posted. Thanks!") + (linkLater ? " (Links turn on soon.)" : ""));
     renderTunes(); setTimeout(() => { say(""); showView("tunes"); }, 900);
   } catch(err){
     say(fixingShow && /could not find|fix_show|does not exist/i.test(err.message) ? "Fixing shows turns on soon. Thanks for trying!" : /could not find|post_show|does not exist/i.test(err.message) ? "Posting shows turns on soon. Thanks for trying!" : err.message + ".");
