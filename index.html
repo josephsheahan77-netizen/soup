@@ -56,6 +56,14 @@ button,.chip{touch-action:manipulation}
 .stripes span:nth-child(3){background:var(--a3)}
 
 .foot{display:grid;gap:12px}
+.rows{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 112px 40px;gap:6px;align-items:center}
+.srow select{padding:10px 6px}
+.sx{min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);border-radius:4px;font:600 20px/1 var(--font-body);cursor:pointer}
+ul.soups{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:1px}
+ul.soups li{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+ul.soups.many h3{font-size:21px;line-height:1.2}
+.len{font:600 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--a1)}
 .pastebox{display:grid;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .pastebox label{font-weight:600}.pastebox label small{font-weight:400;color:var(--ink-soft)}
 .pastebox textarea{font:400 16px/1.4 var(--font-body);color:var(--ink);background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:4px;padding:10px;width:100%;resize:vertical}
@@ -302,7 +310,7 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       </div>
       <div class="panel" id="soupPanel">
         <h2>Post a soup</h2>
-        <p>Type in today's soup. Soups clear at the end of the day, so tomorrow starts fresh.</p>
+        <p>List today's soups. Each one can be on for today, a few days, or every day.</p>
         <p class="pnote" style="font-size:16px;opacity:1">Are you posting for a restaurant? <a href="remind/" style="color:var(--ink);font-weight:600">Get a daily reminder to post</a>.</p>
         <div class="picked owner" id="ownerBar" hidden>
           <div><b>Posting as <span id="ownerName"></span></b><small>Your posts show as "Posted by the restaurant" and lock your soup for the day.</small></div>
@@ -347,23 +355,17 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
           <div id="pickedBox" class="picked" hidden></div>
 
           <div class="field">
-            <label for="pSoup">Soup today</label>
-            <input id="pSoup" type="text" placeholder="e.g. Tomato bisque" maxlength="40" autocomplete="off">
+            <label id="rowsLabel">Soups</label>
+            <p class="note" id="rowsNote" hidden></p>
+            <div id="soupRows" class="rows" aria-labelledby="rowsLabel"></div>
+            <button type="button" class="link" id="addRow">+ Add another soup</button>
           </div>
           <div class="field">
-            <label for="pSpecial">Other soups &amp; specials (optional)</label>
-            <input id="pSpecial" type="text" placeholder="e.g. Split pea, grilled cheese special" maxlength="60" autocomplete="off">
-          </div>
-          <div class="field" id="daysField">
-            <label for="pDays">Same soup for</label>
-            <select id="pDays">
-              <option value="1">Today only (resets tonight)</option><option value="2">2 days</option><option value="3">3 days</option>
-              <option value="4">4 days</option><option value="5">5 days</option>
-              <option value="always">Every day (always on the menu)</option>
-            </select>
+            <label for="pSpecial">Specials (optional)</label>
+            <input id="pSpecial" type="text" placeholder="e.g. Half sandwich + cup $9" maxlength="60" autocomplete="off">
           </div>
           <div class="row">
-            <button type="submit" class="btn">Post soup</button>
+            <button type="submit" class="btn">Post soups</button>
             <span class="toast" id="toast" aria-live="polite"></span>
           </div>
         </form>
@@ -409,9 +411,9 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
         <ol class="steps">
           <li><span>Tap <b>Post</b>.</span></li>
           <li><span>Pick the restaurant, or tap <b>Use my location</b> when you're there. Not listed? Pick <b>+ Add a restaurant</b> and search for it.</span></li>
-          <li><span>Type the soup, plus any second soup or specials. Tip: tap the microphone on your keyboard to say it instead.</span></li>
-          <li><span>Same soup for a few days? Pick how many under <b>Same soup for</b>. On the menu every day, like beer cheese? Pick <b>Every day</b> and it never resets.</span></li>
-          <li><span>Tap <b>Post soup</b>.</span></li>
+          <li><span>Type the soup. More than one? Tap <b>+ Add another soup</b>. Tip: tap the microphone on your keyboard to say it instead.</span></li>
+          <li><span>Next to each soup, pick how long it's on: <b>Today</b>, a few days, or <b>Every day</b> (like beer cheese, so it never resets).</span></li>
+          <li><span>Tap <b>Post soups</b>.</span></li>
         </ol>
       </div>
 
@@ -445,8 +447,8 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
         <h2>Check a soup</h2>
         <ul class="facts">
           <li>See the same soup on the board? Tap <b>✓ That's right</b>. The count shows how many people agree.</li>
-          <li>Different soup? Tap <b>Different soup?</b> and type the right one.</li>
-          <li>Each morning starts fresh. If yesterday's soup is still on, tap <b>✓ Same soup today</b>.</li>
+          <li>Something changed? Tap <b>Update soups</b>. The list opens with what's on now, so you can swap or take off just the one that changed.</li>
+          <li>Each morning starts fresh (every-day soups stay). If yesterday's soups are still on, tap <b>✓ Same soups today</b>.</li>
         </ul>
       </div>
 
@@ -538,22 +540,14 @@ function load(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return
 function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 
 let restaurants = [];                   // {id,name,town,address,lat,lon}
-let soups = {};                         // restaurant id -> {id,soup,special,by,checks,ts}
-let checked = load("gb.checked", {});   // soup ids this device has checked
-let yesterday = {};                     // restaurant id -> yesterday's last soup
-let history = {};                       // restaurant id -> {date: soup} for the past week (not today)
+/* Each restaurant's soups on today: menus[rid] = {items:[{id,soup,always,day,until,by,ts}], special, checks} */
+let menus = {};
+let checked = load("gb.checked2", {});  // "rid|day" -> 1 when this phone tapped ✓ That's right
+let yesterday = {};                     // rid -> [soup names] on yesterday (not every-day ones)
+let history = {};                       // rid -> {date: [soup names]} for the past week (not today)
 const openHist = {};                    // which cards have "Past week" open
-let loaded = !REMOTE, loadError = "";
-
-if (!REMOTE){
-  restaurants = load("gb.restaurants", []);
-  const day = load("gb.day", {date: todayKey(), soups:{}});
-  soups = day.date === todayKey() ? day.soups : {};
-}
-function saveLocal(){
-  save("gb.checked", checked);
-  if (!REMOTE){ save("gb.restaurants", restaurants); save("gb.day", {date: todayKey(), soups}); }
-}
+let loaded = false, loadError = "";
+function saveLocal(){ save("gb.checked2", checked); }
 
 /* ---------- talking to the database ---------- */
 async function api(path, body){
@@ -569,28 +563,47 @@ async function api(path, body){
 }
 const nextDay = k => { const d = new Date(k + "T12:00:00"); d.setDate(d.getDate() + 1); return d.toLocaleDateString("en-CA"); };
 const daysAgoKey = n => { const d = new Date(todayKey() + "T12:00:00"); d.setDate(d.getDate() - n); return d.toLocaleDateString("en-CA"); };
-const yesterdayKey = () => { const d = new Date(todayKey() + "T12:00:00"); d.setDate(d.getDate() - 1); return d.toLocaleDateString("en-CA"); };
-const toSoup = row => ({id:row.id, soup:row.soup, special:row.special, by:row.posted_by, checks:row.checks, ts:Date.parse(row.created_at), until:row.until_day || null});
+const yesterdayKey = () => daysAgoKey(1);
+const toItem = row => ({id:row.id, soup:row.soup, always:!!row.always, day:row.day, until:row.until_day || row.day, by:row.posted_by, ts:Date.parse(row.created_at)});
+const menuOf = rid => menus[rid] || {items:[], special:null, checks:0};
+const hasSoup = rid => menuOf(rid).items.length > 0;
+const checkKey = rid => rid + "|" + todayKey();
+/* Multi-soup setup (multi-soup.sql) not run yet? Read the old one-soup view instead, so the app keeps working. */
+let multi = true;
 
 async function refresh(){
-  if (!REMOTE) return;
   try {
-    const [rs, ss, ys] = await Promise.all([
-      /* always_soup arrives with every-day-soup.sql; until that's run, load restaurants without it. */
-      api("restaurants?select=id,name,town,address,lat,lon,always_soup&order=name").catch(() => api("restaurants?select=id,name,town,address,lat,lon&order=name")),
-      api("todays_soups?select=*"),
-      api("soups?select=restaurant_id,soup,special,created_at,day,until_day&day=gte." + daysAgoKey(7) + "&order=created_at.asc").catch(() => [])
+    const [rs, ms, ns, ys] = await Promise.all([
+      api("restaurants?select=id,name,town,address,lat,lon&order=name"),
+      api("todays_menu?select=*").catch(() => null),
+      api("todays_notes?select=*").catch(() => []),
+      api("soups?select=restaurant_id,soup,day,until_day,always,ended_on,created_at&or=(day.gte." + daysAgoKey(7) + ",always.is.true)&order=created_at.asc")
+        .catch(() => api("soups?select=restaurant_id,soup,day,until_day,created_at&day=gte." + daysAgoKey(7) + "&order=created_at.asc")).catch(() => [])
     ]);
-    if (!Array.isArray(rs) || !Array.isArray(ss)) throw new Error("The soup database sent back something unexpected.");
-    restaurants = rs;
-    soups = Object.fromEntries(ss.map(r => [r.restaurant_id, toSoup(r)]));
-    /* Past week, one soup per day per restaurant (multi-day posts fill each day they ran; newest post wins). */
+    if (!Array.isArray(rs)) throw new Error("The soup database sent back something unexpected.");
+    restaurants = rs; menus = {};
+    multi = Array.isArray(ms);
+    const rows = multi ? ms : await api("todays_soups?select=*");
+    for (const row of rows){
+      const m = menus[row.restaurant_id] = menus[row.restaurant_id] || {items:[], special:null, checks:0};
+      m.items.push(toItem(row));
+      if (!multi){ m.special = row.special || null; m.checks = row.checks || 0; }
+    }
+    for (const n of (Array.isArray(ns) ? ns : [])){
+      const m = menus[n.restaurant_id] = menus[n.restaurant_id] || {items:[], special:null, checks:0};
+      m.special = n.special; m.checks = n.checks || 0;
+    }
+    /* Past week: which soups were on each day (multi-day and every-day soups fill every day they ran). */
     history = {};
     const first = daysAgoKey(7), last = yesterdayKey();
-    (Array.isArray(ys) ? ys : []).forEach(row => {
-      const h = history[row.restaurant_id] = history[row.restaurant_id] || {};
-      for (let d = row.day < first ? first : row.day; d <= (row.until_day || row.day) && d <= last; d = nextDay(d)) h[d] = row;
-    });
+    for (const row of (Array.isArray(ys) ? ys : [])){
+      const stop = row.always ? last : (row.until_day || row.day);
+      for (let d = row.day < first ? first : row.day; d <= stop && d <= last; d = nextDay(d)){
+        if (row.ended_on && d >= row.ended_on) break;
+        const h = (history[row.restaurant_id] = history[row.restaurant_id] || {});
+        (h[d] = h[d] || []).includes(row.soup) || h[d].push(row.soup);
+      }
+    }
     yesterday = {};
     for (const rid in history) if (history[rid][last]) yesterday[rid] = history[rid][last];
     loaded = true; loadError = "";
@@ -600,35 +613,41 @@ async function refresh(){
 
 const store = {
   async addRestaurant(p){
-    if (REMOTE) return api("rpc/add_restaurant", {p_name:p.name, p_town:p.town || "", p_address:p.address || "", p_lat:p.lat ?? null, p_lon:p.lon ?? null});
-    let r = restaurants.find(x => x.name.toLowerCase() === p.name.toLowerCase() && (x.town||"") === (p.town||""));
-    return r || {id:"r" + Date.now().toString(36), name:p.name, town:p.town || "", address:p.address || "", lat:p.lat, lon:p.lon};
+    return api("rpc/add_restaurant", {p_name:p.name, p_town:p.town || "", p_address:p.address || "", p_lat:p.lat ?? null, p_lon:p.lon ?? null});
   },
-  async postSoup(rid, soup, special, days = 1){
-    const by = isOwnerOf(rid) ? "restaurant" : "customer";
-    if (REMOTE){
-      const body = {p_restaurant_id:rid, p_soup:soup, p_special:special};
-      if (by === "restaurant") body.p_key = owner.key;
-      if (days > 1) body.p_days = days;
-      return toSoup(await api("rpc/post_soup", body));
+  /* Post a restaurant's whole list: [{soup, days}] where days is 1-5 or "always". */
+  async postMenu(rid, list, special){
+    if (!multi){   // old setup: one soup a day
+      const first = list[0], rest = list.slice(1).map(x => x.soup).join(", ");
+      const body = {p_restaurant_id:rid, p_soup:first.soup, p_special:[rest, special].filter(Boolean).join(" · ").slice(0, 60) || null};
+      if (isOwnerOf(rid)) body.p_key = owner.key;
+      if (first.days !== "always" && +first.days > 1) body.p_days = +first.days;
+      await api("rpc/post_soup", body); return refresh();
     }
-    const old = soups[rid];
-    if (by === "customer" && old && old.by === "restaurant") throw new Error("The restaurant already posted today's soup");
-    return {id:"s" + Date.now().toString(36), soup, special, by, checks:0, ts:Date.now()};
+    const body = {p_restaurant_id:rid, p_soups:list, p_special:special || null};
+    if (isOwnerOf(rid)) body.p_key = owner.key;
+    const res = await api("rpc/post_menu", body);
+    const m = menus[rid] = menus[rid] || {items:[], special:null, checks:0};
+    m.items = (res.soups || []).map(toItem); m.special = res.special || null;
   },
-  async check(soupId, delta){
-    if (REMOTE) return api("rpc/check_soup", {p_soup_id:soupId, p_delta:delta});
-    return null;
+  async check(rid, delta){
+    if (!multi){ const it = menuOf(rid).items[0]; return it ? api("rpc/check_soup", {p_soup_id:it.id, p_delta:delta}) : null; }
+    return api("rpc/check_menu", {p_restaurant_id:rid, p_delta:delta});
   }
 };
+/* A restaurant's list as it stands, ready to post again with changes. */
+const currentList = rid => menuOf(rid).items.map(it => ({soup: it.soup,
+  days: it.always ? "always" : String(Math.max(1, Math.round((Date.parse(it.until) - Date.parse(todayKey())) / 864e5) + 1))}));
 
-let townFilter = "all", editing = null;
+let townFilter = "all";
 /* Restaurant mode: a phone that opened the restaurant's private link. */
 let owner = load("gb.owner", null);   // {key, id, name}
 const isOwnerOf = rid => !!(owner && owner.id === rid);
 
 /* ---------- soup list ---------- */
 const timeStr = ts => new Date(ts).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}).replace(" AM"," am").replace(" PM"," pm");
+const weekday = k => new Date(k + "T12:00:00").toLocaleDateString(undefined, {weekday:"long"});
+const andList = a => a.length < 2 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
 /* Daily rotation: everyone sees the same order all day, and it reshuffles each morning,
    so no restaurant is stuck at the top or the bottom. */
 const rank = id => { let h = 2166136261; for (const c of todayKey() + id){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -661,41 +680,40 @@ function renderSoups(){
     $("#soupList").innerHTML = `<div class="empty"><h3>No restaurants yet</h3><p>Add the first lunch spot, then post what's in the soup pot today.</p><button type="button" class="btn" data-act="add">Add a restaurant</button></div>`;
     return;
   }
-  const list = restaurants
-    .filter(r => townFilter==="all" || r.town===townFilter)
-    .map(r => ({r, s: soups[r.id]}))
-    .sort((a,b) => (!!b.s - !!a.s) || (!!b.r.always_soup - !!a.r.always_soup) || (a.s || a.r.always_soup ? rank(a.r.id) - rank(b.r.id) : a.r.name.localeCompare(b.r.name)));
-  const showCard = ({r,s}) => s || r.always_soup || yesterday[r.id] || editing === r.id;
-  const cards = list.filter(showCard);
-  $("#soupList").innerHTML = cards.map(({r,s}) => {
-    const mine = s && checked[s.id];
+  /* Restaurants with a soup posted today first, then ones with only every-day soups, then yesterday's. */
+  const fresh = r => menuOf(r.id).items.some(it => !it.always);
+  const list = restaurants.filter(r => townFilter==="all" || r.town===townFilter)
+    .filter(r => hasSoup(r.id) || yesterday[r.id])
+    .sort((a,b) => (fresh(b) - fresh(a)) || (hasSoup(b.id) - hasSoup(a.id)) || rank(a.id) - rank(b.id));
+  $("#soupList").innerHTML = list.map(r => {
+    const m = menuOf(r.id), items = m.items, mine = checked[checkKey(r.id)];
+    const daily = items.filter(it => !it.always), every = items.filter(it => it.always);
+    const ordered = [...daily, ...every];
+    const lastTs = Math.max(0, ...daily.map(it => it.ts));
+    const byRestaurant = items.some(it => it.by === "restaurant" && !it.always);
     return `
     <article class="soup">
       <div class="where"><span>${esc(r.name)}</span></div>
-      ${s ? `<h3>${esc(s.soup)}</h3>` : r.always_soup ? `<h3>${esc(r.always_soup)}</h3><span class="tag">On every day</span>` : `<h3 class="none">No soup posted yet today</h3>`}
-      ${s && r.always_soup ? `<div class="special"><b>Every day:</b> ${esc(r.always_soup)}</div>` : ""}
-      ${!s && yesterday[r.id] ? `<div class="yest">Yesterday: <b>${esc(yesterday[r.id].soup)}</b>${yesterday[r.id].special ? " · " + esc(yesterday[r.id].special) : ""}</div>` : ""}
-      ${s && s.special ? `<div class="special"><b>Also today:</b> ${esc(s.special)}</div>` : ""}
-      ${s && s.until && s.until > todayKey() ? `<div class="special">On through ${new Date(s.until + "T12:00:00").toLocaleDateString(undefined,{weekday:"long"})}</div>` : ""}
-      <div class="meta">${esc(r.town || "")}${s ? " · posted " + timeStr(s.ts) : ""} · <a href="${mapsUrl(r)}" target="_blank" rel="noopener">Map</a></div>
+      ${items.length ? `<ul class="soups${items.length > 2 ? " many" : ""}">${ordered.map(it => `<li><h3>${esc(it.soup)}</h3>${
+          it.always ? `<span class="len">every day</span>` : it.until > todayKey() ? `<span class="len">through ${weekday(it.until)}</span>` : ""}</li>`).join("")}</ul>`
+        : `<h3 class="none">No soup posted yet today</h3><div class="yest">Yesterday: <b>${esc(andList(yesterday[r.id]))}</b></div>`}
+      ${m.special && items.length ? `<div class="special"><b>Also today:</b> ${esc(m.special)}</div>` : ""}
+      <div class="meta">${esc(r.town || "")}${lastTs ? " · posted " + timeStr(lastTs) : ""} · <a href="${mapsUrl(r)}" target="_blank" rel="noopener">Map</a></div>
       <div class="verify">
-        ${s ? `${s.by==="restaurant" ? `<span class="who restaurant">Posted by the restaurant</span>` : ""}
-        <button type="button" class="check" data-act="check" data-id="${r.id}" aria-pressed="${!!mine}">✓ ${mine ? "You checked" : "That's right"}${s.checks ? " · " + s.checks : ""}</button>
-        ${isOwnerOf(r.id) ? `<button type="button" class="link" data-act="fix" data-id="${r.id}">Update our soup</button>` : s.by==="restaurant" ? "" : `<button type="button" class="link" data-act="fix" data-id="${r.id}">Different soup?</button>`}`
-        : `${yesterday[r.id] ? `<button type="button" class="check" data-act="same" data-id="${r.id}">✓ Same soup today</button>` : ""}<button type="button" class="link" data-act="fix" data-id="${r.id}">${yesterday[r.id] ? "Different soup?" : r.always_soup ? "Also a soup of the day?" : "Post the soup"}</button>`}
-        ${r.always_soup ? `<button type="button" class="link" data-act="unalways" data-id="${r.id}">Not every day anymore?</button>` : ""}
+        ${items.length ? `${byRestaurant ? `<span class="who restaurant">Posted by the restaurant</span>` : ""}
+        <button type="button" class="check" data-act="check" data-id="${r.id}" aria-pressed="${!!mine}">✓ ${mine ? "You checked" : "That's right"}${m.checks ? " · " + m.checks : ""}</button>
+        ${byRestaurant && !isOwnerOf(r.id) ? "" : `<button type="button" class="link" data-act="edit" data-id="${r.id}">${isOwnerOf(r.id) ? "Update our soups" : "Update soups"}</button>`}`
+        : `<button type="button" class="check" data-act="same" data-id="${r.id}">✓ Same ${yesterday[r.id].length > 1 ? "soups" : "soup"} today</button><button type="button" class="link" data-act="edit" data-id="${r.id}">Different soup?</button>`}
         ${history[r.id] && Object.keys(history[r.id]).length ? `<button type="button" class="link" data-act="hist" data-id="${r.id}" aria-expanded="${!!openHist[r.id]}">${openHist[r.id] ? "Hide past week" : "Past week"}</button>` : ""}
       </div>
-      ${editing===r.id ? `<form class="fix" data-id="${r.id}"><label for="fixIn" class="vh">Soup name</label><input id="fixIn" type="text" placeholder="Soup name only" maxlength="40" autocomplete="off"><button type="submit" class="btn">Update</button></form>` : ""}
       ${openHist[r.id] && history[r.id] ? `<ul class="hist">${Object.keys(history[r.id]).sort().reverse().map(d =>
-          `<li><span>${new Date(d + "T12:00:00").toLocaleDateString(undefined,{weekday:"short"})}</span> ${esc(history[r.id][d].soup)}</li>`).join("")}</ul>` : ""}
+          `<li><span>${new Date(d + "T12:00:00").toLocaleDateString(undefined,{weekday:"short"})}</span> ${esc(history[r.id][d].join(", "))}</li>`).join("")}</ul>` : ""}
     </article>`; }).join("")
-    + (!cards.length && townFilter !== "all" ? `<p class="waiting">Nothing posted in ${esc(townFilter)} yet today.</p>` : "")
-;
-  if (editing){ const f = $("#fixIn"); f && f.focus(); }
+    + (!list.length && townFilter !== "all" ? `<p class="waiting">Nothing posted in ${esc(townFilter)} yet today.</p>` : "");
 }
 
 $("#qRest").addEventListener("change", () => { if ($("#qRest").value === "__new"){ $("#qRest").value = ""; startAdd(); } });
+/* Quick post: adds one soup for today to whatever that restaurant already has on. */
 $("#quickForm").addEventListener("submit", async e => {
   e.preventDefault();
   const id = $("#qRest").value, soup = $("#qSoup").value.trim();
@@ -703,10 +721,11 @@ $("#quickForm").addEventListener("submit", async e => {
   if (!soup){ flash("Type the soup, then tap Post."); $("#qSoup").focus(); return; }
   const btn = e.target.querySelector("button"); btn.disabled = true;
   try {
-    soups[id] = await store.postSoup(id, soup, soups[id] ? soups[id].special : null);
-    saveLocal(); $("#qSoup").value = ""; $("#qRest").value = ""; renderSoups(); flash("Posted. Thanks!");
+    const list = currentList(id).filter(x => x.soup.toLowerCase() !== soup.toLowerCase());
+    await store.postMenu(id, [...list, {soup, days: "1"}].slice(-6), menuOf(id).special);
+    $("#qSoup").value = ""; $("#qRest").value = ""; renderSoups(); flash("Posted. Thanks!");
   } catch(err){
-    flash(/already posted/.test(err.message) ? "The restaurant already posted today's soup. Tap ✓ on it if it's right." : err.message);
+    flash(/already posted/.test(err.message) ? "The restaurant already posted today's soups. Tap ✓ if they're right." : err.message);
   }
   btn.disabled = false;
 });
@@ -716,47 +735,28 @@ $("#soupFilters").addEventListener("click", e => {
 });
 $("#soupList").addEventListener("click", async e => {
   const b = e.target.closest("button[data-act]"); if (!b) return;
-  const act = b.dataset.act;
+  const act = b.dataset.act, id = b.dataset.id;
   if (act === "add") return startAdd();
-  if (act === "hist"){ openHist[b.dataset.id] = !openHist[b.dataset.id]; return renderSoups(); }
-  if (act === "quick"){ $("#qRest").value = b.dataset.id; window.scrollTo({top: 0, behavior: "smooth"}); $("#qSoup").focus(); return; }
+  if (act === "hist"){ openHist[id] = !openHist[id]; return renderSoups(); }
   if (act === "retry"){ loadError = ""; renderSoups(); return refresh(); }
-  if (act === "unalways"){
-    const r = restaurants.find(x => x.id === b.dataset.id);
-    if (!r || !confirm(`Is ${r.always_soup} no longer on the menu every day at ${r.name}?`)) return;
-    try { await api("rpc/set_always_soup", {p_restaurant_id: r.id, p_soup: null}); r.always_soup = null; renderSoups(); flash("Thanks. Taken off."); }
-    catch(err){ flash(err.message + "."); }
-    return;
-  }
-  const id = b.dataset.id, s = soups[id];
-  if (act === "fix"){ editing = editing === id ? null : id; return renderSoups(); }
+  if (act === "edit"){ showView("post"); postWhat("soup"); renderPicker(id); loadRowsFor(id); $("#pRest").scrollIntoView({block: "center"}); return; }
   if (act === "same" && yesterday[id]){
     b.disabled = true;
     try {
-      const ns = await store.postSoup(id, yesterday[id].soup, yesterday[id].special);
-      soups[id] = ns; checked[ns.id] = 1; ns.checks = 1; saveLocal();
-      const n = await store.check(ns.id, 1); if (typeof n === "number") ns.checks = n;
-    }
-    catch(err){ flash(err.message + "."); refresh(); }
+      await store.postMenu(id, [...currentList(id), ...yesterday[id].map(soup => ({soup, days: "1"}))].slice(0, 6), null);
+      checked[checkKey(id)] = 1; saveLocal();
+      const n = await store.check(id, 1); if (typeof n === "number") menuOf(id).checks = n;
+    } catch(err){ flash(err.message + "."); refresh(); }
     return renderSoups();
   }
-  if (act === "check" && s){
-    const delta = checked[s.id] ? -1 : 1;
-    if (delta > 0) checked[s.id] = 1; else delete checked[s.id];
-    s.checks = Math.max(0, s.checks + delta);
+  if (act === "check" && hasSoup(id)){
+    const k = checkKey(id), delta = checked[k] ? -1 : 1, m = menus[id];
+    if (delta > 0) checked[k] = 1; else delete checked[k];
+    m.checks = Math.max(0, (m.checks || 0) + delta);
     saveLocal(); renderSoups();
-    try { const n = await store.check(s.id, delta); if (typeof n === "number"){ s.checks = n; renderSoups(); } }
+    try { const n = await store.check(id, delta); if (typeof n === "number"){ m.checks = n; renderSoups(); } }
     catch(err){ flash(err.message); }
   }
-});
-$("#soupList").addEventListener("submit", async e => {
-  e.preventDefault();
-  const v = $("#fixIn").value.trim(); if (!v) return;
-  const id = e.target.dataset.id, old = soups[id];
-  try {
-    soups[id] = await store.postSoup(id, v, old ? old.special : null);
-    editing = null; saveLocal(); renderSoups();
-  } catch(err){ editing = null; flash(err.message + "."); refresh(); renderSoups(); }
 });
 
 /* ---------- tunes ----------
@@ -981,12 +981,13 @@ $("#welcomeHome").addEventListener("click", () => { showView("howto"); $("#homes
 if (!("speechSynthesis" in window)) $("#speakBtn").hidden = true;
 /* Read it as short sentences with pauses, in the most natural voice this phone has. */
 function soupLines(){
-  const today = restaurants.filter(r => soups[r.id] || r.always_soup).map(r => ({r, s: soups[r.id]}))
-    .sort((a,b) => (!!b.s - !!a.s) || rank(a.r.id) - rank(b.r.id));
-  if (!today.length) return ["No soups have been posted yet today."];
-  return [`Here are today's soups.`].concat(today.map(({r,s}) => s
-    ? `${r.name}${r.town ? ", in " + r.town : ""}, has ${s.soup}.${s.special ? " Also, " + s.special + "." : ""}${r.always_soup ? " And every day, " + r.always_soup + "." : ""}`
-    : `${r.name}${r.town ? ", in " + r.town : ""}, always has ${r.always_soup}.`));
+  const on = restaurants.filter(r => hasSoup(r.id))
+    .sort((a,b) => (menuOf(b.id).items.some(i => !i.always) - menuOf(a.id).items.some(i => !i.always)) || rank(a.id) - rank(b.id));
+  if (!on.length) return ["No soups have been posted yet today."];
+  return [`Here are today's soups.`].concat(on.map(r => {
+    const m = menuOf(r.id), names = m.items.map(i => i.soup);
+    return `${r.name}${r.town ? ", in " + r.town : ""}, has ${andList(names)}.${m.special ? " Also, " + m.special + "." : ""}`;
+  }));
 }
 function tuneLines(){
   const tonight = upcoming().filter(x => x.day === todayKey());
@@ -1094,6 +1095,7 @@ function renderPicker(sel){
 }
 $("#pRest").addEventListener("change", () => {
   $("#pickedBox").hidden = true;
+  if ($("#pRest").value && $("#pRest").value !== "__new") loadRowsFor($("#pRest").value);
   $("#addBox").hidden = $("#pRest").value !== "__new";
   if ($("#pRest").value==="__new") $("#placeQ").focus();
 });
@@ -1157,7 +1159,8 @@ async function addRestaurant(p){
   $("#pickedBox").hidden = false;
   $("#pickedBox").innerHTML = `<div><b>${esc(r.name)}</b><small>${esc(r.address || r.town)}</small></div><a href="${mapsUrl(r)}" target="_blank" rel="noopener">Open in Google Maps</a>`;
   renderSoups();
-  $("#pSoup").focus();
+  loadRowsFor(r.id);
+  const first = $("#soupRows .sname"); first && first.focus();
 }
 
 /* ---------- posting ---------- */
@@ -1211,6 +1214,7 @@ function parseSoupText(raw, todayKey, restaurants){
   soups = [...new Set(soups.map(nice))].filter(s => s.length >= 3 && s.length <= 60);
   if (soups[0]) out.soup = soups[0].slice(0, 40);
   if (soups.length > 1) out.special = soups.slice(1).join(", ").slice(0, 60);
+  out.soups = soups.slice(0, 6).map(x => x.slice(0, 40));
 
   /* How long it's on. */
   if (/\b(every ?day|always on|always have|daily soup|year[- ]round)\b/i.test(text)) out.days = "always";
@@ -1230,52 +1234,71 @@ function parseSoupText(raw, todayKey, restaurants){
 function fillSoupFromPaste(){
   const raw = $("#pPaste").value.trim(); if (!raw) return;
   const r = parseSoupText(raw, todayKey(), restaurants), got = [], missing = [];
-  if (r.restaurant){ renderPicker(r.restaurant.id); $("#pRest").dispatchEvent(new Event("change")); got.push(esc(r.restaurant.name)); }
+  if (r.restaurant){ renderPicker(r.restaurant.id); $("#pickedBox").hidden = true; $("#addBox").hidden = true; got.push(esc(r.restaurant.name)); }
   else if (!$("#pRest").value || $("#pRest").value === "__new") missing.push("the restaurant");
-  if (r.soup){ $("#pSoup").value = r.soup; got.push(`<b>${esc(r.soup)}</b>`); } else missing.push("the soup");
-  if (r.special){ $("#pSpecial").value = r.special; got.push("also " + esc(r.special)); }
-  if (r.days){ $("#pDays").value = r.days; got.push(r.days === "always" ? "every day" : r.days + " days"); }
+  const id = $("#pRest").value;
+  if (r.soups && r.soups.length){
+    const keep = id && id !== "__new" ? currentList(id).filter(x => x.days === "always" && !r.soups.some(s => s.toLowerCase() === x.soup.toLowerCase())) : [];
+    setRows([...keep, ...r.soups.map(soup => ({soup, days: r.days || "1"}))].slice(0, 6));
+    got.push(r.soups.map(s => `<b>${esc(s)}</b>`).join(", "));
+    if (keep.length) got.push("kept every-day " + esc(keep.map(k => k.soup).join(", ")));
+    if (r.days) got.push(r.days === "always" ? "every day" : r.days + " days");
+  } else missing.push("the soup");
   $("#pFound").innerHTML = (got.length ? "Found: " + got.join(" · ") + ". " : "")
-    + (missing.length ? `Couldn't find ${missing.join(" or ")}, so pick or type it below. ` : "") + "Check it, then tap <b>Post soup</b>.";
+    + (missing.length ? `Couldn't find ${missing.join(" or ")}, so pick or type it below. ` : "") + "Check it, then tap <b>Post soups</b>.";
   $("#pFound").hidden = false;
 }
 $("#pFill").addEventListener("click", fillSoupFromPaste);
 $("#pPaste").addEventListener("paste", () => setTimeout(fillSoupFromPaste, 50));
 
+/* The soup list in the Post form: one row per soup, each with how long it's on. */
+const LENS = [["1","Today"],["2","2 days"],["3","3 days"],["4","4 days"],["5","5 days"],["always","Every day"]];
+function addRow(x = {soup: "", days: "1"}){
+  if ($("#soupRows").children.length >= 6) return;
+  const row = document.createElement("div"); row.className = "srow";
+  row.innerHTML = `<input class="sname" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Tomato bisque" aria-label="Soup">
+    <select class="slen" aria-label="How long it's on">${LENS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select>
+    <button type="button" class="sx" aria-label="Take this soup off">×</button>`;
+  row.querySelector(".sname").value = x.soup;
+  row.querySelector(".slen").value = LENS.some(l => l[0] === String(x.days)) ? String(x.days) : "1";
+  $("#soupRows").appendChild(row);
+  $("#addRow").hidden = $("#soupRows").children.length >= 6;
+  return row;
+}
+function setRows(list){ $("#soupRows").innerHTML = ""; (list.length ? list : [{soup: "", days: "1"}]).forEach(addRow); }
+function readRows(){ return [...document.querySelectorAll("#soupRows .srow")].map(r => ({soup: r.querySelector(".sname").value.trim(), days: r.querySelector(".slen").value})).filter(x => x.soup); }
+function loadRowsFor(id){
+  const list = id && hasSoup(id) ? currentList(id) : [];
+  setRows(list);
+  $("#pSpecial").value = id && hasSoup(id) ? (menuOf(id).special || "") : "";
+  $("#rowsNote").hidden = !list.length;
+  $("#rowsNote").textContent = "These are on now. Change, add or take off soups, then tap Post soups.";
+}
+$("#addRow").addEventListener("click", () => { const r = addRow(); r && r.querySelector(".sname").focus(); });
+$("#soupRows").addEventListener("click", e => {
+  const x = e.target.closest(".sx"); if (!x) return;
+  if ($("#soupRows").children.length > 1) x.closest(".srow").remove(); else x.closest(".srow").querySelector(".sname").value = "";
+  $("#addRow").hidden = $("#soupRows").children.length >= 6;
+});
+setRows([]);
+
 $("#postForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const id = $("#pRest").value, soup = $("#pSoup").value.trim();
+  const id = $("#pRest").value, list = readRows();
   if (!id || id === "__new"){ $("#toast").textContent = "Pick or add the restaurant first."; return; }
-  if (!soup){ $("#toast").textContent = "Add the soup name, then post."; $("#pSoup").focus(); return; }
+  if (!list.length){ $("#toast").textContent = "Add at least one soup, then post."; const f = $("#soupRows .sname"); f && f.focus(); return; }
   const btn = e.target.querySelector("button[type=submit]");
   btn.disabled = true; $("#toast").textContent = "Posting…";
-  if ($("#pDays").value === "always"){
-    try {
-      const v = await api("rpc/set_always_soup", {p_restaurant_id: id, p_soup: soup});
-      const r = restaurants.find(x => x.id === id); if (r) r.always_soup = v;
-    } catch(err){
-      btn.disabled = false;
-      $("#toast").textContent = /could not find|set_always_soup|always_soup/i.test(err.message) ? "Every-day soups turn on soon. Pick Today only for now." : err.message;
-      return;
-    }
-    btn.disabled = false; renderSoups();
-    $("#toast").textContent = "Saved. It'll show every day.";
-    $("#pSoup").value = ""; $("#pSpecial").value = ""; $("#pDays").value = "1"; $("#pPaste").value = ""; $("#pFound").hidden = true; $("#pickedBox").hidden = true; $("#whereNote").hidden = true;
-    setTimeout(() => { $("#toast").textContent = ""; showView("soup"); }, 900);
-    return;
-  }
-  try {
-    soups[id] = await store.postSoup(id, soup, $("#pSpecial").value.trim() || null, +$("#pDays").value);
-  } catch(err){
+  try { await store.postMenu(id, list, $("#pSpecial").value.trim() || null); }
+  catch(err){
     btn.disabled = false;
-    $("#toast").textContent = /already posted/.test(err.message) ? "The restaurant already posted today's soup. Tap ✓ on it if it's right." : err.message;
+    $("#toast").textContent = /already posted/.test(err.message) ? "The restaurant already posted today's soups. Tap ✓ on them if they're right." : err.message;
     return;
   }
-  btn.disabled = false;
-  saveLocal(); renderSoups();
+  btn.disabled = false; renderSoups();
   $("#toast").textContent = "Posted.";
-  $("#pSoup").value = ""; $("#pSpecial").value = ""; $("#pDays").value = "1"; $("#pPaste").value = ""; $("#pFound").hidden = true; $("#pickedBox").hidden = true;
-  $("#whereNote").hidden = true;
+  setRows([]); $("#pSpecial").value = ""; $("#rowsNote").hidden = true; $("#pPaste").value = ""; $("#pFound").hidden = true;
+  $("#pickedBox").hidden = true; $("#whereNote").hidden = true;
   setTimeout(() => { $("#toast").textContent = ""; showView("soup"); }, 800);
 });
 /* Use the phone's location to pick the restaurant you're standing in. */
@@ -1293,7 +1316,7 @@ function findWhereIAm(){
     const near = restaurants.filter(r => typeof r.lat === "number" && typeof r.lon === "number")
       .map(r => ({r, d: metersBetween(here, r)})).sort((a,b) => a.d - b.d)[0];
     if (near && near.d <= 150){
-      renderPicker(near.r.id); $("#pickedBox").hidden = true;
+      renderPicker(near.r.id); loadRowsFor(near.r.id); $("#pickedBox").hidden = true;
       $("#whereNote").textContent = `Looks like you're at ${near.r.name}. Change it below if not.`;
       return;
     }
@@ -1349,7 +1372,7 @@ function setDay(){
 }
 setDay();
 /* If the app is left open past midnight, roll over to the new day. */
-function checkNewDay(){ if (todayKey() !== shownDay){ setDay(); applySeason(); if (!REMOTE){ soups = {}; } refresh(); renderSoups(); } }
+function checkNewDay(){ if (todayKey() !== shownDay){ setDay(); applySeason(); refresh(); renderSoups(); } }
 $("#footNote").textContent = REMOTE ? "Early version. Everyone sees the same soups. Soups clear each night." : "Early version. Restaurants and soups you add are saved on this device only for now.";
 renderPicker(); renderSoups();
 if (location.hash === "#howto") showView("howto");
