@@ -819,7 +819,7 @@ function renderTunes(){
         <h3>${esc(x.act)}</h3>
         <div class="at">${esc(x.venue)}${x.town ? ", " + esc(x.town) : ""}${x.url ? ` · <a href="${esc(x.url)}" target="_blank" rel="noopener">Details</a>` : ""}</div>
         ${x.regular ? `<span class="tag">Every ${WEEKDAYS[x.weekday]}</span>` : ""}
-        ${x.id ? `<button type="button" class="link fixshow" data-act="fixshow" data-id="${esc(x.id)}">Fix details</button>` : ""}
+        ${x.id ? `<button type="button" class="link fixshow" data-act="fixshow" data-id="${esc(x.id)}">Edit details</button>` : ""}
       </div>
     </article>`).join("") : `<p class="waiting">Nothing posted for tonight${tuneTown !== "all" ? " in " + esc(tuneTown) : ""} yet. Know of a show? <button type="button" class="link" data-act="postshow">Post it</button>.</p>`);
   }).join("");
@@ -841,7 +841,7 @@ document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click"
 let fixingShow = null;
 function setShowMode(x){
   fixingShow = x ? x.id : null;
-  $("#showHead").textContent = x ? "Fix this show" : "Post a show";
+  $("#showHead").textContent = x ? "Edit this show" : "Post a show";
   $("#showLede").textContent = x ? "Change whatever's wrong or missing, then save. It updates for everyone."
     : "Live music anywhere around the Gorge. It drops off the list after the night it happens.";
   $("#sPasteBox").hidden = !!x; $("#sCancelFix").hidden = !x;
