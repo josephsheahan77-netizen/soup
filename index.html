@@ -1092,16 +1092,17 @@ $("#speakBtn").addEventListener("click", () => {
 /* ---------- share ---------- */
 const SHARE_URL = "https://soupsandtunes.com/gorge";
 function closeShare(){ $("#shareSheet").hidden = true; $("#openShare").focus(); }
-$("#openShare").addEventListener("click", () => { $("#shareMsg").textContent = ""; $("#shareSheet").hidden = false; $("#shareNative").focus(); });
+$("#openShare").addEventListener("click", () => { logShare("opened"); $("#shareMsg").textContent = ""; $("#shareSheet").hidden = false; $("#shareNative").focus(); });
 $("#shareClose").addEventListener("click", closeShare);
 $("#shareSheet").addEventListener("click", e => { if (e.target.id === "shareSheet") closeShare(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#shareSheet").hidden) closeShare(); });
 if (!navigator.share) $("#shareNative").hidden = true;   // no share menu on this device: Copy link + QR still work
 $("#shareNative").addEventListener("click", async () => {
-  try { await navigator.share({title: COMMUNITY.name, text: "What's the soup today? " + COMMUNITY.name + " shows today's soups around town.", url: SHARE_URL}); }
+  try { await navigator.share({title: COMMUNITY.name, text: "What's the soup today? " + COMMUNITY.name + " shows today's soups around town.", url: SHARE_URL}); logShare("shared"); }
   catch(e){ /* cancelled */ }
 });
 $("#shareCopy").addEventListener("click", async () => {
+  logShare("copied");
   try { await navigator.clipboard.writeText(SHARE_URL); $("#shareMsg").textContent = "Link copied."; }
   catch(e){
     const r = document.createRange(); r.selectNodeContents($("#shareUrl"));
@@ -1489,6 +1490,12 @@ function logVisit(){
   api("rpc/log_visit", {p_device: id}).catch(() => {});
 }
 logVisit();
+/* Share counts (share-counts.sql): same anonymous phone ID, totals only. */
+function logShare(kind){
+  const id = load("gb.device", null);
+  if (REMOTE && id) api("rpc/log_share", {p_device: id, p_kind: kind}).catch(() => {});
+}
+document.addEventListener("click", e => { if (e.target.closest("a.tix")) logShare("tickets"); });
 /* Today's totals at the bottom ("Today: 37 people looked · 52 views · 5 soups posted"). Totals only, from today-counts.sql. */
 function showToday(){
   if (!REMOTE) return;
