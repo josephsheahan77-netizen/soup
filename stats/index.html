@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gorge Bowl stats</title>
+<link rel="stylesheet" href="../brand/brand.css">
+<style>
+/* Charts: one color per topic. Visitors and time of day in soup orange, sharing in blue.
+   Both checked with the dataviz palette validator (lightness, chroma, contrast on the card). */
+:root{--visits:#c0612b;--share:#3b6ea5;--grid:#e8e2d6;--axis:#6b665c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.45 var(--font-body)}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 clamp(28px,8vw,38px)/1.05 var(--font-display);margin:4px 0 4px;letter-spacing:-.015em}
+.sub{color:var(--ink-soft);margin:0 0 18px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media (min-width:620px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.tile b{display:block;font:700 30px/1.1 var(--font-display)}
+.tile span{font-size:13px;color:var(--ink-soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 14px 12px;margin-bottom:14px}
+.card h2{font:600 21px/1.2 var(--font-display);margin:0 0 2px}
+.card p.cap{margin:0 0 10px;font-size:13px;color:var(--ink-soft)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--font-body);fill:var(--axis);font-size:11px}
+svg text.val{fill:var(--ink);font-weight:600;font-size:12px}
+svg .hit{fill:transparent;cursor:pointer}
+svg .bar{transition:opacity .15s}
+svg g.on .bar{opacity:.75}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--ink-soft);font-weight:600}
+table{border-collapse:collapse;width:100%;margin-top:6px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px 10px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.2);max-width:220px;z-index:9;display:none}
+#tip b{font-weight:600}
+.msg{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--a1);border-radius:4px;padding:14px 16px}
+.msg code{background:var(--ground);padding:2px 5px;border-radius:3px}
+.demo{display:inline-block;background:var(--ink);color:#fff;font:600 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:3px;margin-left:6px;vertical-align:middle}
+.foot{font-size:12px;color:var(--ink-soft);margin-top:18px}
+.foot a{color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Gorge Bowl stats<span class="demo" id="demoTag" hidden>Sample data</span></h1>
+  <p class="sub" id="sub">Private. Only totals, never who. Your own phone isn't counted.</p>
+  <div id="out"><p>Loading…</p></div>
+  <p class="foot">Times are Pacific. Counts come from a random ID kept on each phone, so one person on two phones counts twice, and clearing a browser counts as new. <a href="../">Back to the app</a></p>
+</div>
+<div id="tip" role="status" aria-live="polite"></div>
+<script src="../brand/season.js"></script>
+<script>
+(async () => {
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Number(n || 0).toLocaleString("en-US");
+try { if (window.SEASONS) SEASONS.apply(); } catch {}
+
+/* The key: from the link (#k=...) the first time, then remembered on this phone only. */
+let key = null, demo = location.hash === "#demo";
+const m = location.hash.match(/#k=([0-9a-f]{32,128})/i);
+try {
+  if (m){ localStorage.setItem("gb.statsKey", m[1]); history.replaceState(null, "", location.pathname); }
+  key = localStorage.getItem("gb.statsKey");
+} catch { key = m ? m[1] : null; }
+
+/* Same database and public key as the app (the public key is meant to be in web pages;
+   owner_stats itself checks your private stats key). */
+const DB_URL = "https://tejtuiucbhaszlxolkou.supabase.co";
+const DB_KEY = "sb_publishable_5TJ0qE7DynhKzA1Et5-VdQ__rbgAS_6";
+
+let data;
+if (demo || !key){
+  if (!demo){
+    $("#out").innerHTML = `<div class="msg"><b>Open your private stats link.</b><p>Make it in Supabase: SQL Editor → New query → <code>select make_stats_link();</code> → Run. Open the link it gives you on this phone, then bookmark this page. <a href="#demo" onclick="setTimeout(()=>location.reload())">See it with sample data</a>.</p></div>`;
+    return;
+  }
+  data = sample();
+  $("#demoTag").hidden = false;
+  $("#sub").textContent = "Sample data, to show what the page looks like. Your real numbers show once you open your private link.";
+} else {
+  try {
+    const res = await fetch(DB_URL + "/rest/v1/rpc/owner_stats", {method: "POST",
+      headers: {"apikey": DB_KEY, "Content-Type": "application/json"},
+      body: JSON.stringify({p_key: key})});
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.message || "Couldn't load the numbers");
+    data = body;
+  } catch (e){
+    $("#out").innerHTML = `<div class="msg"><b>Couldn't load your stats.</b><p>${esc(e.message)}. If you made a new link, open the new one. If the page says it can't find owner_stats, run <code>supabase/stats.sql</code> in the SQL Editor first.</p></div>`;
+    return;
+  }
+}
+
+/* ---------- numbers ---------- */
+const days = data.days || [], last = days[days.length - 1] || {};
+const sum = (a, f) => a.reduce((t, x) => t + Number(f(x) || 0), 0);
+const week = days.slice(-7), month = days;
+const shares = Object.fromEntries((data.shares || []).map(s => [s.kind, s]));
+const dayName = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"});
+const hourName = h => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;
+const WD = ["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+$("#out").innerHTML = `
+  <div class="tiles">
+    <div class="tile"><b>${fmt(last.people)}</b><span>people today</span></div>
+    <div class="tile"><b>${fmt(sum(week, x => x.people))}</b><span>visits, last 7 days</span></div>
+    <div class="tile"><b>${fmt(sum(month, x => x.new_people))}</b><span>new people, last 30 days</span></div>
+    <div class="tile"><b>${fmt((shares.shared?.times || 0) + (shares.copied?.times || 0))}</b><span>shares + link copies, 30 days</span></div>
+  </div>
+  <section class="card" id="cDays"><h2>People per day</h2><p class="cap">Phones that opened the app each day, last 30 days. Tap a bar for views, new people and soups posted.</p></section>
+  <section class="card" id="cHours"><h2>Time of day</h2><p class="cap">Times the app was opened in each hour, last 30 days.</p></section>
+  <section class="card" id="cWeek"><h2>Day of the week</h2><p class="cap">Times the app was opened on each weekday, last 30 days.</p></section>
+  <section class="card" id="cShare"><h2>Sharing</h2><p class="cap">People who did each, last 30 days. Tap a bar for how many times.</p></section>`;
+
+/* ---------- one column chart, drawn from the data ---------- */
+const tip = $("#tip");
+function showTip(html, x, y){ tip.innerHTML = html; tip.style.display = "block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + "px";
+  tip.style.top = Math.max(8, y - h - 12) + "px"; }
+function hideTip(){ tip.style.display = "none"; document.querySelectorAll("g.on").forEach(g => g.classList.remove("on")); }
+document.addEventListener("click", e => { if (!e.target.closest("svg g.m")) hideTip(); });
+addEventListener("scroll", hideTip, {passive: true});
+
+function niceMax(v){ if (v <= 4) return 4; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; }
+
+function columns(el, rows, {value, label, tick, tipHtml, color, labelEvery = 1, mark = []}){
+  const W = 340, H = 170, L = 28, R = 4, T = 18, B = 22, pw = W - L - R, ph = H - T - B;
+  const max = niceMax(Math.max(1, ...rows.map(value)));
+  const band = pw / rows.length, bw = Math.min(24, Math.max(3, band - 2));
+  const y = v => T + ph - (v / max) * ph;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(el.querySelector("h2").textContent)}">`;
+  for (const t of [0, max / 2, max]) s += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${fmt(t)}</text>`;
+  rows.forEach((r, i) => {
+    const v = value(r), x = L + i * band + (band - bw) / 2, top = y(v), h = T + ph - top, rad = Math.min(4, bw / 2, h);
+    const path = h <= 0 ? "" : `M${x},${T + ph} V${top + rad} Q${x},${top} ${x + rad},${top} H${x + bw - rad} Q${x + bw},${top} ${x + bw},${top + rad} V${T + ph} Z`;
+    s += `<g class="m" data-i="${i}"><rect class="hit" x="${L + i * band}" y="${T}" width="${band}" height="${ph + B}"/>${path ? `<path class="bar" d="${path}" fill="${color}"/>` : ""}`;
+    if (mark.includes(i) && v > 0) s += `<text class="val" x="${x + bw / 2}" y="${top - 5}" text-anchor="middle">${fmt(v)}</text>`;
+    s += `</g>`;
+    if (i % labelEvery === 0) s += `<text x="${L + i * band + band / 2}" y="${H - 6}" text-anchor="middle">${esc(tick(r, i))}</text>`;
+  });
+  s += `<line x1="${L}" x2="${W - R}" y1="${T + ph}" y2="${T + ph}" stroke="var(--axis)" stroke-width="1"/></svg>`;
+  el.insertAdjacentHTML("beforeend", s);
+  el.querySelectorAll("g.m").forEach(g => {
+    const on = e => { hideTip(); g.classList.add("on"); const b = g.getBoundingClientRect(); showTip(tipHtml(rows[+g.dataset.i]), b.left + b.width / 2, g.querySelector(".bar")?.getBoundingClientRect().top ?? b.top + b.height - 20); e.stopPropagation(); };
+    g.addEventListener("click", on); g.addEventListener("mouseenter", on); g.addEventListener("mouseleave", hideTip);
+  });
+}
+function table(el, head, rows){
+  el.insertAdjacentHTML("beforeend", `<details><summary>Show the numbers</summary><table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${
+    rows.map(r => `<tr>${r.map((c, i) => `<td>${i ? fmt(c) : esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></details>`);
+}
+const peakOf = (rows, f) => { let b = -1, bi = -1; rows.forEach((r, i) => { if (f(r) > b){ b = f(r); bi = i; } }); return bi; };
+
+/* People per day: label the busiest day and today. */
+columns($("#cDays"), days, {
+  value: r => r.people, color: "var(--visits)", labelEvery: 7, mark: [peakOf(days, r => r.people), days.length - 1],
+  tick: r => new Date(r.day + "T12:00:00").toLocaleDateString("en-US", {month: "short", day: "numeric"}),
+  tipHtml: r => `<b>${dayName(r.day)}</b><br>${fmt(r.people)} people · ${fmt(r.views)} views<br>${fmt(r.new_people)} new · ${fmt(r.soups)} soups posted`});
+table($("#cDays"), ["Day", "People", "New", "Views", "Soups"], days.slice().reverse().map(r => [dayName(r.day), r.people, r.new_people, r.views, r.soups]));
+
+/* Time of day: 5 am to midnight (earlier hours are almost always empty, and get folded in if not). */
+const hours = data.hours || [];
+const early = sum(hours.filter(h => h.hour < 5), h => h.opens);
+const hrs = hours.filter(h => h.hour >= 5);
+columns($("#cHours"), hrs, {
+  value: r => r.opens, color: "var(--visits)", labelEvery: 3, mark: [peakOf(hrs, r => r.opens)],
+  tick: r => hourName(r.hour).replace(" ", ""),
+  tipHtml: r => `<b>${hourName(r.hour)}–${hourName((r.hour + 1) % 24)}</b><br>${fmt(r.opens)} opens`});
+if (early) $("#cHours .cap").textContent += ` Plus ${fmt(early)} between midnight and 5 am.`;
+table($("#cHours"), ["Hour", "Opens"], hours.map(r => [hourName(r.hour), r.opens]));
+
+/* Day of the week. */
+const wk = data.weekdays || [];
+columns($("#cWeek"), wk, {
+  value: r => r.opens, color: "var(--visits)", mark: [peakOf(wk, r => r.opens)],
+  tick: r => WD[r.dow], tipHtml: r => `<b>${WD[r.dow]}</b><br>${fmt(r.opens)} opens`});
+table($("#cWeek"), ["Day", "Opens"], wk.map(r => [WD[r.dow], r.opens]));
+
+/* Sharing: horizontal bars, one number at each tip. */
+const SH = [["opened", "Opened the Share screen"], ["shared", "Shared it (text, Messages…)"], ["copied", "Copied the link"], ["tickets", "Tapped Tickets & info"]];
+(() => {
+  const el = $("#cShare"), rows = SH.map(([k, name]) => ({k, name, people: shares[k]?.people || 0, times: shares[k]?.times || 0}));
+  const W = 340, rowH = 46, H = rows.length * rowH, max = Math.max(1, ...rows.map(r => r.people)), pw = W - 40;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sharing">`;
+  rows.forEach((r, i) => {
+    const y0 = i * rowH, len = (r.people / max) * pw, bh = 14, by = y0 + 22, rad = Math.min(4, bh / 2, len);
+    const path = len <= 0 ? "" : `M0,${by} H${len - rad} Q${len},${by} ${len},${by + rad} V${by + bh - rad} Q${len},${by + bh} ${len - rad},${by + bh} H0 Z`;
+    s += `<g class="m" data-i="${i}"><rect class="hit" x="0" y="${y0}" width="${W}" height="${rowH}"/><text x="0" y="${y0 + 15}" style="fill:var(--ink);font-size:12.5px">${esc(r.name)}</text>`
+      + (path ? `<path class="bar" d="${path}" fill="var(--share)"/>` : `<line x1="0" x2="0" y1="${by}" y2="${by + bh}" stroke="var(--grid)" stroke-width="2"/>`)
+      + `<text class="val" x="${len + 6}" y="${by + 11}">${fmt(r.people)}</text></g>`;
+  });
+  el.insertAdjacentHTML("beforeend", s + `</svg>`);
+  el.querySelectorAll("g.m").forEach(g => {
+    const on = e => { hideTip(); g.classList.add("on"); const r = rows[+g.dataset.i], b = g.getBoundingClientRect();
+      showTip(`<b>${esc(r.name)}</b><br>${fmt(r.people)} people · ${fmt(r.times)} times`, b.left + 80, b.top + 18); e.stopPropagation(); };
+    g.addEventListener("click", on); g.addEventListener("mouseenter", on); g.addEventListener("mouseleave", hideTip);
+  });
+  table(el, ["", "People", "Times"], rows.map(r => [r.name, r.people, r.times]));
+})();
+
+/* Sample numbers for #demo: clearly labeled on the page, never mixed with real ones. */
+function sample(){
+  const t = new Date(); const iso = d => d.toLocaleDateString("en-CA", {timeZone: "America/Los_Angeles"});
+  const ds = []; for (let i = 29; i >= 0; i--){ const d = new Date(t); d.setDate(d.getDate() - i);
+    const wd = d.getDay(), base = 14 + Math.round(i < 10 ? 10 : 4) + (wd === 5 ? 9 : wd === 0 || wd === 6 ? -5 : 0) + ((i * 7) % 5);
+    ds.push({day: iso(d), people: base, new_people: Math.round(base * .25), views: Math.round(base * 1.6), soups: wd === 0 ? 1 : 3 + (i % 4)}); }
+  const curve = [0,0,0,0,0,1,2,6,9,8,14,31,38,22,9,6,7,9,14,12,8,5,2,1];
+  return {today: iso(t), days: ds, hours: curve.map((o, h) => ({hour: h, opens: o * 3})),
+    weekdays: [52, 61, 58, 66, 88, 44, 31].map((o, i) => ({dow: i + 1, opens: o})),
+    shares: [{kind: "opened", people: 24, times: 31}, {kind: "shared", people: 11, times: 14}, {kind: "copied", people: 7, times: 8}, {kind: "tickets", people: 5, times: 6}]};
+}
+})();
+</script>
+</body>
+</html>
