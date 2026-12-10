@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soups and tunes, equal</title>
+<link rel="stylesheet" href="../../brand/brand.css">
+<style>
+:root{--band:#2f4256;--band-ink:#f5f1e8;--ground:#f3f0e8;--card:#fffdf8;--line:#d8d4c8;--a1:#2e5a47;--a2:#33363a;--a3:#8fa7ba;--night:#18222e;--night-card:#223044;--night-ink:#eef2f6;--glow:#e8b84a}
+*{box-sizing:border-box}body{margin:0;background:#ddd;font-family:var(--font-body);color:var(--ink)}
+.row{display:flex;gap:28px;padding:24px;align-items:flex-start;flex-wrap:wrap}
+.lab{font:700 15px var(--font-body);margin:0 0 8px;letter-spacing:.02em}.lab small{display:block;font-weight:400;color:#555;max-width:390px;margin-top:3px;line-height:1.35}
+.phone{width:390px;height:844px;overflow:hidden;background:var(--ground);border-radius:28px;box-shadow:0 8px 30px rgba(0,0,0,.25);position:relative}
+header{background:linear-gradient(rgba(20,30,40,.35),rgba(20,30,40,.75)),url(../../photos/winter-ornaments.jpg) center/cover;color:var(--band-ink);padding:18px 18px 0}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:46px;height:46px}
+h1{font:700 32px var(--font-display);margin:0;line-height:1}.tag{margin:4px 0 0;font-size:14px;opacity:.9}
+nav{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.3);margin-top:14px}
+nav b{font:600 12.5px var(--font-body);letter-spacing:.04em;text-transform:uppercase;padding:13px 0 10px;opacity:.72;border-bottom:3px solid transparent}
+nav b.on{opacity:1;border-color:var(--a3)}
+.body{padding:16px 16px}
+h2{font:700 26px var(--font-display);margin:4px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 15px;margin-bottom:10px}
+.card h3{margin:0;font:600 19px var(--font-display)}.card .t{font-size:13px;color:var(--ink-soft);margin-top:1px}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:15.5px;line-height:1.45}
+.show{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}.show:last-child{border:0}
+.show .tm{font:600 14px var(--font-body);min-width:54px;padding-top:3px}
+.show h3{margin:0;font:600 19px var(--font-display);line-height:1.15}.show .at{font-size:13.5px;color:var(--ink-soft)}
+.more{display:block;font:600 13px var(--font-body);letter-spacing:.05em;text-transform:uppercase;margin:10px 0 0;color:inherit;text-decoration:none}
+.kick{font:600 12px var(--font-body);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+/* 1: two doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:16px -18px 0}
+.door{padding:14px 16px 13px;color:var(--band-ink);border-top:1px solid rgba(255,255,255,.25)}
+.door + .door{border-left:1px solid rgba(255,255,255,.25)}
+.door .big{font:700 25px var(--font-display);display:block;line-height:1.05}.door .n{font-size:13px;opacity:.85}
+.door.on{background:var(--ground);color:var(--ink)}.door.tn.on{background:var(--night);color:var(--night-ink)}
+.ic{margin-left:auto;display:flex;gap:8px}.ic span{width:38px;height:38px;border:1.5px solid rgba(255,255,255,.7);border-radius:50%;display:grid;place-items:center;font-size:17px}
+/* night */
+.night{background:var(--night);color:var(--night-ink)}
+.night .show{border-color:rgba(255,255,255,.12)}.night .show .at{color:#b9c5d2}.night .tm{color:var(--glow)}
+.night h2{color:#fff}
+/* 2: one page */
+.sec{padding:16px 16px 14px}
+.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}.sec h2 .kick{font-size:11px}
+.mini{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mini b{font:600 17px var(--font-display)}.mini span{color:var(--ink-soft);font-size:13px;text-align:right}
+/* 3: split title */
+.split{display:grid;grid-template-columns:1fr 1fr;margin:14px -18px 0}
+.split div{padding:16px 0 14px;text-align:center;font:700 30px var(--font-display);line-height:1}
+.split .s{background:var(--ground);color:var(--ink)}.split .u{color:var(--night-ink);opacity:.8}
+.split small{display:block;font:500 12px var(--font-body);letter-spacing:.08em;text-transform:uppercase;margin-top:5px;opacity:.75}
+.strip{display:flex;align-items:center;gap:10px;background:var(--night);color:var(--night-ink);border-radius:6px;padding:11px 13px;margin-bottom:14px;font-size:14px}
+.strip b{font:600 16px var(--font-display);color:#fff}.strip .go{margin-left:auto;color:var(--glow);font-weight:600;font-size:13px;white-space:nowrap}
+.note{position:absolute;left:0;right:0;bottom:0;padding:10px 16px;background:rgba(255,255,255,.92);font-size:12px;color:#444;border-top:1px solid #ccc}
+</style></head><body><div class="row">
+
+<!-- 0: now -->
+<div><p class="lab">Now<small>Tunes is one of four small tabs, so it reads like a side menu.</small></p>
+<div class="phone"><header><div class="brand"><img src="../../icons/mark.svg" alt=""><div><h1>Gorge Bowl</h1><p class="tag">Soups &amp; tunes around the Gorge</p></div></div>
+<nav><b class="on">Soup today</b><b>Tunes tonight</b><b>Post</b><b>How to</b></nav></header>
+<div class="body"><h2>Thursday</h2>
+<div class="card"><h3>Riverside</h3><div class="t">Hood River</div><ul><li>Tomato basil</li><li>Chicken tortilla</li><li>Clam chowder</li></ul></div>
+<div class="card"><h3>Everybody's Brewing</h3><div class="t">White Salmon</div><ul><li>Beer cheese</li><li>Green chile pork</li></ul></div>
+<div class="card"><h3>Rosauers Deli</h3><div class="t">Hood River</div><ul><li>Split pea &amp; ham</li><li>Broccoli cheddar</li></ul></div>
+</div></div></div>
+
+<!-- 1: two doors -->
+<div><p class="lab">A · Two big doors<small>Soup and Tunes become two equal halves right under the photo, each with a live count. Tunes switches the page to "night" colors. Post and How to move up to small icons.</small></p>
+<div class="phone"><header><div class="brand"><img src="../../icons/mark.svg" alt=""><div><h1>Gorge Bowl</h1><p class="tag">Soups &amp; tunes around the Gorge</p></div><div class="ic"><span>＋</span><span>?</span></div></div>
+<div class="doors"><div class="door"><span class="big">Soup today</span><span class="n">9 soups at 5 spots</span></div><div class="door tn on"><span class="big">Tunes tonight</span><span class="n">3 shows · 7 this week</span></div></div></header>
+<div class="body night" style="height:100%"><span class="kick">Tonight · Thursday</span>
+<div class="show"><div class="tm">5 pm</div><div><h3>Open Mic Night</h3><div class="at">Walking Man, Stevenson</div></div></div>
+<div class="show"><div class="tm">6 pm</div><div><h3>Bluegrass Jam</h3><div class="at">Rockford Grange, Hood River</div></div></div>
+<div class="show"><div class="tm">7 pm</div><div><h3>Sonny Hess</h3><div class="at">McMenamins Edgefield, Troutdale</div></div></div>
+<p class="kick" style="margin-top:18px">Tomorrow · Friday</p>
+<div class="show"><div class="tm">3:30 pm</div><div><h3>Moe Dixon</h3><div class="at">Hood Crest Winery, Hood River</div></div></div>
+<div class="show"><div class="tm">6 pm</div><div><h3>Two Runner / Trinity Jane</h3><div class="at">Trout Lake Hall, Trout Lake</div></div></div>
+</div></div></div>
+
+<!-- 2: one page, lunch then night -->
+<div><p class="lab">B · Today, top to bottom<small>The first screen shows both: lunch soups up top, then a dark "Tonight" band with the shows. Each half has a "see all" link. Reads like the day: noon, then night.</small></p>
+<div class="phone"><header><div class="brand"><img src="../../icons/mark.svg" alt=""><div><h1>Gorge Bowl</h1><p class="tag">Soup at lunch. Tunes at night.</p></div></div>
+<nav><b class="on">Today</b><b>All soups</b><b>All shows</b><b>Post</b></nav></header>
+<div class="sec"><h2>Lunch <span class="kick">Thursday soups</span></h2>
+<div class="mini"><b>Riverside</b><span>Tomato basil, chicken tortilla +1</span></div>
+<div class="mini"><b>Everybody's</b><span>Beer cheese, green chile pork</span></div>
+<div class="mini"><b>Rosauers Deli</b><span>Split pea &amp; ham +1</span></div>
+<a class="more" href="#">All 9 soups →</a></div>
+<div class="sec night" style="height:100%"><h2>Tonight <span class="kick">Live music</span></h2>
+<div class="show"><div class="tm">5 pm</div><div><h3>Open Mic Night</h3><div class="at">Walking Man, Stevenson</div></div></div>
+<div class="show"><div class="tm">6 pm</div><div><h3>Bluegrass Jam</h3><div class="at">Rockford Grange, Hood River</div></div></div>
+<div class="show"><div class="tm">7 pm</div><div><h3>Sonny Hess</h3><div class="at">Edgefield, Troutdale</div></div></div>
+<a class="more" href="#" style="color:var(--glow)">All shows this week →</a></div>
+</div></div>
+
+<!-- 3: split name + teaser -->
+<div><p class="lab">C · Name it both, and cross-promote<small>The header says "Soups / Tunes" in big type as two halves you tap. A dark strip on the soup page teases tonight's music (and the Tunes page teases tomorrow's soups). After 3 pm it opens on Tunes.</small></p>
+<div class="phone"><header><div class="brand"><img src="../../icons/mark.svg" alt=""><div><h1>Gorge Bowl</h1><p class="tag">Around the Gorge, every day</p></div><div class="ic"><span>＋</span><span>?</span></div></div>
+<div class="split"><div class="s">Soups<small>at lunch</small></div><div class="u">Tunes<small>tonight</small></div></div></header>
+<div class="body"><div class="strip">♪ <div><b>Tonight:</b> Bluegrass Jam, Sonny Hess +1</div><span class="go">3 shows →</span></div>
+<div class="card"><h3>Riverside</h3><div class="t">Hood River</div><ul><li>Tomato basil</li><li>Chicken tortilla</li><li>Clam chowder</li></ul></div>
+<div class="card"><h3>Everybody's Brewing</h3><div class="t">White Salmon</div><ul><li>Beer cheese</li><li>Green chile pork</li></ul></div>
+<div class="card"><h3>Rosauers Deli</h3><div class="t">Hood River</div><ul><li>Split pea &amp; ham</li></ul></div>
+</div></div></div>
+
+</div></body></html>
