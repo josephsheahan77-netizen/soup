@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-09T21:21:21.662Z",
+ "updated": "2026-12-10T04:07:16.631Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
-  "Trout Lake Hall": 36,
+  "Trout Lake Hall": 38,
   "McMenamins Edgefield": 54,
   "Everybody's Brewing": 5,
   "Hood Crest Winery": 30,
@@ -737,6 +737,14 @@
    "day": "2027-01-31",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/280762-sav"
+  },
+  {
+   "act": "SuperWave",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-02-05",
+   "time": "18:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-5-2027"
   },
   {
    "act": "Jeff Minick Duo",
