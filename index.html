@@ -595,7 +595,7 @@ const toItem = row => ({id:row.id, soup:row.soup, always:!!row.always, day:row.d
 const menuOf = rid => menus[rid] || {items:[], special:null, checks:0};
 const hasSoup = rid => menuOf(rid).items.length > 0;
 const checkKey = rid => rid + "|" + todayKey();
-/* Multi-soup setup (multi-soup.sql) not run yet? Read the old one-soup view instead, so the app keeps working. */
+/* Multi-soup setup (gorge-bowl.sql) not run yet? Read the old one-soup view instead, so the app keeps working. */
 let multi = true;
 
 async function refresh(){
@@ -1041,7 +1041,7 @@ $("#showForm").addEventListener("submit", async e => {
   try {
     const args = {p_act: act, p_venue: venue, p_town: town || "", p_day: day, p_time: time || null};
     if (link) args.p_url = link;
-    // Until show-links.sql is run, the database doesn't know p_url yet: post without the link.
+    // Until gorge-bowl.sql is run, the database doesn't know p_url yet: post without the link.
     let linkLater = false;
     const call = async (fn, a) => { try { return await api(fn, a); } catch(err){
       if (a.p_url && /could not find|p_url|does not exist/i.test(err.message)){ linkLater = true; const {p_url, ...rest} = a; return api(fn, rest); }
@@ -1531,13 +1531,13 @@ function logVisit(){
   api("rpc/log_visit", {p_device: id}).catch(() => {});
 }
 logVisit();
-/* Share counts (share-counts.sql): same anonymous phone ID, totals only. */
+/* Share counts (gorge-bowl.sql): same anonymous phone ID, totals only. */
 function logShare(kind){
   const id = load("gb.device", null);
   if (REMOTE && id) api("rpc/log_share", {p_device: id, p_kind: kind}).catch(() => {});
 }
 document.addEventListener("click", e => { if (e.target.closest("a.tix")) logShare("tickets"); });
-/* Today's totals at the bottom ("Today: 37 people looked · 52 views · 5 soups posted"). Totals only, from today-counts.sql. */
+/* Today's totals at the bottom ("Today: 37 people looked · 52 views · 5 soups posted"). Totals only, from gorge-bowl.sql. */
 function showToday(){
   if (!REMOTE) return;
   api("rpc/today_counts", {}).then(c => {

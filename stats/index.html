@@ -90,7 +90,7 @@ if (demo || !key){
     if (!res.ok) throw new Error(body.message || "Couldn't load the numbers");
     data = body;
   } catch (e){
-    $("#out").innerHTML = `<div class="msg"><b>Couldn't load your stats.</b><p>${esc(e.message)}. If you made a new link, open the new one. If the page says it can't find owner_stats, run <code>supabase/stats.sql</code> in the SQL Editor first.</p></div>`;
+    $("#out").innerHTML = `<div class="msg"><b>Couldn't load your stats.</b><p>${esc(e.message)}. If you made a new link, open the new one. If the page says it can't find owner_stats, run <code>supabase/gorge-bowl.sql</code> in the SQL Editor first.</p></div>`;
     return;
   }
 }

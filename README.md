@@ -53,7 +53,8 @@ served by GitHub Pages, with a Supabase (Postgres) database behind it.
 | Path | What it is |
 | --- | --- |
 | `index.html` | The whole app. The `COMMUNITY` block at the top of the script holds the town-specific settings and sponsors. |
-| `supabase/setup.sql` | Database tables, the `todays_soups` view, read-only access rules, and the three write functions (`add_restaurant`, `post_soup`, `check_soup`). Safe to re-run. |
+| `supabase/gorge-bowl.sql` | The whole database in one file: tables, views, read-only access rules, every write function, kindness filter, posting limit, counts and stats. Safe to re-run; never deletes data. |
+| `stats/` | Your private stats page (graphs). Opens with the link from `make_stats_link()`. |
 | `supabase/functions/read-soup-board/` | Optional photo reader (Claude vision). Built but switched off; not deployed. |
 | `manifest.webmanifest`, `icons/` | Home screen app setup and icons. |
 | `qr/`, `sponsors/` | QR codes, printable sign, sponsor banner template. |
@@ -69,7 +70,7 @@ It talks to the live database, so test posts are real (delete them in Supabase's
 To work offline, blank out `DB_URL`/`DB_KEY` and the app saves to the browser only.
 
 **Ship a change:** commit and push to `main`; GitHub Pages updates in a minute or two.
-Database changes: edit `supabase/setup.sql` and run it in Supabase's SQL Editor.
+Database changes: edit `supabase/gorge-bowl.sql` (the only database file) and run it in Supabase's SQL Editor.
 
 **Ground rules** (see MISSION.md): no ratings, reviews or comments; nobody pays for position; keep it simple.
 Next up is in ROADMAP.md (vandalism guards, restaurant sign-in, multi-town).
