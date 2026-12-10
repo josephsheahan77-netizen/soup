@@ -24,7 +24,7 @@
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;transition:background-color .8s ease;padding-bottom:env(safe-area-inset-bottom,0px)}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-header{position:relative;background-color:var(--band);background-image:var(--hdr-photo,none);background-size:cover;background-position:center 35%;color:var(--band-ink);transition:background-color .8s ease;padding-top:env(safe-area-inset-top,0px);border-bottom:3px solid var(--a1)}
+header{position:relative;overflow:hidden;background-color:var(--band);background-image:var(--hdr-photo,none);background-size:cover;background-position:center 35%;color:var(--band-ink);transition:background-color .8s ease;padding-top:env(safe-area-inset-top,0px)}
 .cover{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 12px);margin:0;font:600 10px var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.38);padding:3px 7px;border-radius:2px}
 header:not(.photo) .cover{display:none}
 header.photo .wrap{padding-top:clamp(80px,22vw,150px)}
@@ -76,10 +76,28 @@ ul.soups.many h3{font-size:21px;line-height:1.2}
 .today{margin:0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:500 14px var(--font-body);color:var(--ink)}
 .today b{font:700 18px var(--font-display)}
 
-nav.tabs{display:flex;justify-content:space-between;gap:8px;flex-wrap:nowrap;border-top:1px solid color-mix(in srgb,var(--band-ink) 30%,transparent);margin-top:4px}
-nav.tabs button{font:600 13px var(--font-body);letter-spacing:.03em;text-transform:uppercase;background:none;border:0;border-bottom:3px solid transparent;color:var(--band-ink);opacity:.72;padding:14px 0 11px;min-height:44px;white-space:nowrap;cursor:pointer}
-nav.tabs button i{display:none}
-nav.tabs button[aria-selected="true"]{opacity:1;border-bottom-color:var(--a3)}
+/* Two equal doors, Soups and Tunes, plus small Post and How to. The open door takes the page's color. */
+nav.doors{display:grid;grid-template-columns:1fr 1fr 58px 58px;margin:8px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;border-top:1px solid color-mix(in srgb,var(--band-ink) 35%,transparent)}
+@media (min-width:760px){nav.doors{margin-inline:0}}
+nav.doors button{font-family:var(--font-body);background:rgba(0,0,0,.22);border:0;border-left:1px solid color-mix(in srgb,var(--band-ink) 30%,transparent);color:var(--band-ink);cursor:pointer;text-align:left;min-height:64px;transition:background-color .3s ease,color .3s ease}
+nav.doors button:first-child{border-left:0}
+nav.doors .door{padding:11px 16px 12px;display:grid;align-content:center;gap:1px}
+nav.doors .door b{font:700 clamp(26px,7.4vw,32px)/1 var(--font-display);letter-spacing:-.015em}
+nav.doors .door small{font:500 12.5px var(--font-body);opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.doors .mini{display:grid;place-items:center;align-content:center;gap:2px;text-align:center;padding:8px 2px}
+nav.doors .mini span{font:600 19px/1 var(--font-body)}
+nav.doors .mini small{font:600 10px var(--font-body);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+nav.doors button[aria-selected="true"]{background:var(--ground);color:var(--ink)}
+nav.doors button[aria-selected="false"]:hover{background:rgba(0,0,0,.34)}
+@media (max-width:380px){nav.doors{grid-template-columns:1fr 1fr 50px 50px}nav.doors .door{padding-inline:12px}nav.doors .door small{font-size:12px;white-space:normal;line-height:1.25}}
+/* Tunes is the night side: the whole page goes dark while it's open. */
+body.night{background:#18222e}
+body.night main,body.night footer{--ground:#18222e;--card:#223044;--ink:#eef2f6;--ink-soft:#b9c5d2;--line:#34465c;color:var(--ink);color-scheme:dark}
+body.night nav.doors button[aria-selected="true"]{background:#18222e;color:#eef2f6}
+body.night .dayhead span,body.night .show .tm{color:#e8b84a}
+body.night .daybar h2{border-color:#e8b84a}
+body.night .show{box-shadow:none}
+body.night .chip[aria-pressed="true"]{background:#e8b84a;border-color:#e8b84a;color:#18222e}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--a1);outline-offset:2px}
 
 main .wrap{padding-block:22px 48px;display:grid;gap:22px}
@@ -231,11 +249,11 @@ body.has-sponsor{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
         <button type="button" class="icbtn" id="openShare" aria-label="Share Gorge Bowl" title="Share"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
       </div>
     </div>
-    <nav class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-view="soup"><i aria-hidden="true">🍲</i>Soup today</button>
-      <button role="tab" aria-selected="false" data-view="tunes"><i aria-hidden="true">🎵</i>Tunes tonight</button>
-      <button role="tab" aria-selected="false" data-view="post"><i aria-hidden="true">＋</i>Post</button>
-      <button role="tab" aria-selected="false" data-view="howto"><i aria-hidden="true">?</i>How to</button>
+    <nav class="tabs doors" role="tablist">
+      <button role="tab" aria-selected="true" data-view="soup" class="door"><b>Soups</b><small id="soupCount">today</small></button>
+      <button role="tab" aria-selected="false" data-view="tunes" class="door tn"><b>Tunes</b><small id="tuneCount">tonight</small></button>
+      <button role="tab" aria-selected="false" data-view="post" class="mini"><span aria-hidden="true">＋</span><small>Post</small></button>
+      <button role="tab" aria-selected="false" data-view="howto" class="mini"><span aria-hidden="true">?</span><small>How to</small></button>
     </nav>
   </div>
   <div class="stripes"><span></span><span></span><span></span></div>
@@ -617,7 +635,7 @@ async function refresh(){
     for (const rid in history) if (history[rid][last]) yesterday[rid] = history[rid][last];
     loaded = true; loadError = "";
   } catch(e){ loadError = e.message; }
-  renderSoups(); renderPicker(currentPick());
+  renderSoups(); renderPicker(currentPick()); doorCounts();
 }
 
 const store = {
@@ -788,7 +806,7 @@ async function loadShows(){
     .filter(x => x && x.act && x.venue && /^\d{4}-\d{2}-\d{2}$/.test(x.day || ""));
   regulars = (file.regulars || []).filter(x => x && x.act && x.venue && x.weekday >= 0);
   showsLoaded = true;
-  renderTunes();
+  renderTunes(); doorCounts();
 }
 function upcoming(){
   const today = todayKey(), last = addDays(today, 13), out = [], seen = new Set();
@@ -807,6 +825,18 @@ function dayLabel(day){
   if (day === today) return ["Tonight", d.toLocaleDateString(undefined, {weekday: "long"}) + ", " + date];
   if (day === addDays(today, 1)) return ["Tomorrow", d.toLocaleDateString(undefined, {weekday: "long"}) + ", " + date];
   return [WEEKDAYS[d.getDay()], date];
+}
+/* The little line under each door: "9 soups today", "3 shows tonight". */
+function doorCounts(){
+  if (loaded){
+    const n = restaurants.reduce((t, r) => t + (hasSoup(r.id) ? menuOf(r.id).items.length : 0), 0);
+    $("#soupCount").textContent = n ? `${n} ${n === 1 ? "soup" : "soups"} today` : "today";
+  }
+  if (showsLoaded){
+    const all = upcoming(), today = todayKey(), week = addDays(today, 6);
+    const tonight = all.filter(x => x.day === today).length, soon = all.filter(x => x.day <= week).length;
+    $("#tuneCount").textContent = tonight ? `${tonight} ${tonight === 1 ? "show" : "shows"} tonight` : soon ? `${soon} this week` : "tonight";
+  }
 }
 function renderTunes(){
   if (!showsLoaded){ $("#tuneList").innerHTML = `<div class="empty"><h3>Loading shows…</h3></div>`; return; }
@@ -1028,6 +1058,7 @@ let currentView = "soup";
 function showView(v){
   currentView = v;
   ["soup","tunes","post","howto"].forEach(n => { $("#view-"+n).hidden = n!==v; });
+  document.body.classList.toggle("night", v === "tunes");
   if (v === "tunes"){ renderTunes(); if (!showsLoaded) loadShows(); }
   document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view===v));
   window.scrollTo(0,0);
@@ -1512,6 +1543,7 @@ document.addEventListener("visibilitychange", () => {   // count a return visit 
   if (document.hidden){ logVisit.away = Date.now(); return; }
   if (logVisit.away && Date.now() - logVisit.away > 30 * 60000) logVisit();
 });
+if (!showsLoaded) loadShows();   // so the Tunes door can say how many shows are on tonight
 if (REMOTE){
   refresh();
   setInterval(() => { if (!document.hidden) refresh(); }, 60000);
