@@ -23,15 +23,31 @@ revoke all on public.devices, public.visits from anon, authenticated;
 --   update devices set hidden = true where device = (select device from visits group by device order by sum(views) desc limit 1);
 alter table public.devices add column if not exists hidden boolean not null default false;
 
--- The app calls this once each time it's opened.
+-- What time of day people open it (busy_hours / busy_weekdays in visit-hours.sql). Kept here too,
+-- so running this file again never switches the hourly count off.
+create table if not exists public.visit_hours (
+  day   date     not null,
+  hour  smallint not null check (hour between 0 and 23),
+  opens integer  not null default 1,
+  primary key (day, hour)
+);
+alter table public.visit_hours enable row level security;
+revoke all on public.visit_hours from anon, authenticated;
+
+-- The app calls this once each time it's opened. (Same as in visit-hours.sql: keep the two alike.)
 create or replace function public.log_visit(p_device text)
 returns void
 language plpgsql security definer set search_path = public as $$
+declare v_now timestamp := now() at time zone 'America/Los_Angeles';
 begin
   if p_device is null or char_length(p_device) not between 8 and 64 then return; end if;
   insert into devices (device) values (p_device) on conflict do nothing;
   insert into visits (device) values (p_device)
   on conflict (day, device) do update set views = visits.views + 1;
+  if not exists (select 1 from devices where device = p_device and hidden) then
+    insert into visit_hours (day, hour) values (v_now::date, extract(hour from v_now)::smallint)
+    on conflict (day, hour) do update set opens = visit_hours.opens + 1;
+  end if;
 end $$;
 revoke execute on function public.log_visit(text) from public;
 grant execute on function public.log_visit(text) to anon, authenticated;
