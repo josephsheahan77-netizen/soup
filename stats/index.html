@@ -39,6 +39,7 @@ th:first-child,td:first-child{text-align:left}
 .msg{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--a1);border-radius:4px;padding:14px 16px}
 .msg code{background:var(--ground);padding:2px 5px;border-radius:3px}
 .demo{display:inline-block;background:var(--ink);color:#fff;font:600 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:3px;margin-left:6px;vertical-align:middle}
+[hidden]{display:none!important}
 .foot{font-size:12px;color:var(--ink-soft);margin-top:18px}
 .foot a{color:var(--ink-soft)}
 </style>
@@ -59,13 +60,17 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const fmt = n => Number(n || 0).toLocaleString("en-US");
 try { if (window.SEASONS) SEASONS.apply(); } catch {}
 
-/* The key: from the link (#k=...) the first time, then remembered on this phone only. */
+/* The key lives in the link (#k=...) so a bookmark or home-screen icon keeps working.
+   It's also remembered on this phone, and put back in the address if it was left off.
+   (iPhones wipe saved site data after about a week without a visit, so the link is what counts.) */
 let key = null, demo = location.hash === "#demo";
 const m = location.hash.match(/#k=([0-9a-f]{32,128})/i);
+key = m ? m[1] : null;
 try {
-  if (m){ localStorage.setItem("gb.statsKey", m[1]); history.replaceState(null, "", location.pathname); }
-  key = localStorage.getItem("gb.statsKey");
-} catch { key = m ? m[1] : null; }
+  if (key) localStorage.setItem("gb.statsKey", key);
+  else if (!demo) key = localStorage.getItem("gb.statsKey");
+} catch {}
+if (key && !m) history.replaceState(null, "", location.pathname + "#k=" + key);
 
 /* Same database and public key as the app (the public key is meant to be in web pages;
    owner_stats itself checks your private stats key). */
@@ -75,7 +80,7 @@ const DB_KEY = "sb_publishable_5TJ0qE7DynhKzA1Et5-VdQ__rbgAS_6";
 let data;
 if (demo || !key){
   if (!demo){
-    $("#out").innerHTML = `<div class="msg"><b>Open your private stats link.</b><p>Make it in Supabase: SQL Editor → New query → <code>select make_stats_link();</code> → Run. Open the link it gives you on this phone, then bookmark this page. <a href="#demo" onclick="setTimeout(()=>location.reload())">See it with sample data</a>.</p></div>`;
+    $("#out").innerHTML = `<div class="msg"><b>Open your private stats link.</b><p>Make it in Supabase: SQL Editor → New query → <code>select make_stats_link();</code> → Run. Open the link it gives you, then bookmark it or add it to your home screen. The link is your key, so keep it to yourself. <a href="#demo" onclick="setTimeout(()=>location.reload())">See it with sample data</a>.</p></div>`;
     return;
   }
   data = sample();
