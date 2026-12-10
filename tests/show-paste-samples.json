@@ -1,0 +1,131 @@
+{
+ "today": "2026-12-10",
+ "samples": [
+  {
+   "text": "Live music tonight! The Variants at Walking Man, 6pm",
+   "want": {
+    "act": "The Variants",
+    "venue": "Walking Man",
+    "day": "2026-12-10",
+    "time": "18:00"
+   }
+  },
+  {
+   "text": "Join us for The Hill Benders this Friday 7-10pm at pFriem",
+   "want": {
+    "act": "The Hill Benders",
+    "venue": "pFriem",
+    "day": "2026-12-11",
+    "time": "19:00"
+   }
+  },
+  {
+   "text": "12/12 Moe Dixon plays Hood Crest Winery 3:30",
+   "want": {
+    "act": "Moe Dixon",
+    "venue": "Hood Crest Winery",
+    "day": "2026-12-12",
+    "time": "15:30"
+   }
+  },
+  {
+   "text": "Thursday: Open Mic Night at Double Mountain, sign up at 6, music at 6:30pm",
+   "want": {
+    "act": "Open Mic Night",
+    "venue": "Double Mountain",
+    "day": "2026-12-10",
+    "time": "18:30"
+   }
+  },
+  {
+   "text": "Double Mountain presents: Sicard Hollow w/ special guests. Doors 6pm, show 7pm. Saturday Dec 19",
+   "want": {
+    "act": "Sicard Hollow w/ special guests",
+    "venue": "Double Mountain",
+    "day": "2026-12-19",
+    "time": "19:00"
+   }
+  },
+  {
+   "text": "Come see Lady Eight at Dog River Coffee on Wednesday Dec 16 at 6pm!",
+   "want": {
+    "act": "Lady Eight",
+    "venue": "Dog River Coffee",
+    "day": "2026-12-16",
+    "time": "18:00"
+   }
+  },
+  {
+   "text": "Willi Carlisle will be playing Trout Lake Hall Saturday at 6",
+   "want": {
+    "act": "Willi Carlisle",
+    "venue": "Trout Lake Hall",
+    "day": "2026-12-12",
+    "time": "18:00"
+   }
+  },
+  {
+   "text": "Tonight 7pm\nBluegrass Jam\nRockford Grange",
+   "want": {
+    "act": "Bluegrass Jam",
+    "venue": "Rockford Grange",
+    "day": "2026-12-10",
+    "time": "19:00"
+   }
+  },
+  {
+   "text": "Catch The Cherry Sisters live at Everybody's Brewing this Sunday 5-7",
+   "want": {
+    "act": "The Cherry Sisters",
+    "venue": "Everybody's Brewing",
+    "day": "2026-12-13",
+    "time": "17:00"
+   }
+  },
+  {
+   "text": "Music by Tim Wilbur tomorrow at Thunder Island Brewing 6pm",
+   "want": {
+    "act": "Tim Wilbur",
+    "venue": "Thunder Island Brewing",
+    "day": "2026-12-11",
+    "time": "18:00"
+   }
+  },
+  {
+   "text": "FRIDAY NIGHT LIVE ✨ Bri Cherry at Ferment Brewing from 6-9pm 🎶",
+   "want": {
+    "act": "Bri Cherry",
+    "venue": "Ferment Brewing",
+    "day": "2026-12-11",
+    "time": "18:00"
+   }
+  },
+  {
+   "text": "Jan 22 Glitterfox at The Ruins. Doors at 5:30, show 6",
+   "want": {
+    "act": "Glitterfox",
+    "venue": "The Ruins",
+    "day": "2027-01-22",
+    "time": "18:00"
+   }
+  },
+  {
+   "text": "10:40\nfacebook\nGary Reed is interested.\n10 •\n+\nBE BRAVE.\nThis Sunday at 8 PM\nTylor & The Train Robbers at The Underground!\n512 Industrial St, Hood River, OR, United\nStates, Oregon 97031",
+   "want": {
+    "act": "Tylor & The Train Robbers",
+    "venue": "The Underground",
+    "day": "2026-12-13",
+    "time": "20:00"
+   }
+  },
+  {
+   "text": "9:41\nInstagram\nwalkingmanbeer\nLive music Saturday! Swamp Cats at Walking Man 6-9pm\nLiked by jdoe and 23 others",
+   "want": {
+    "act": "Swamp Cats",
+    "venue": "Walking Man",
+    "day": "2026-12-12",
+    "time": "18:00"
+   }
+  }
+ ]
+}

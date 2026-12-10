@@ -535,7 +535,7 @@ const COMMUNITY = {
   venues: [   // [name, town, other spellings people use...]
     ["The Ruins","Hood River"],["Hood River Brewing","Hood River","HRB"],["Ferment Brewing","Hood River","Ferment"],["Double Mountain","Hood River","Double Mountain Brewery"],
     ["64 Taphouse","Hood River"],["pFriem","Hood River","pFriem Family Brewers"],["The Pines 1852","Hood River","The Pines"],["Hood Crest Winery","Hood River","Hood Crest","Hoodcrest"],
-    ["Dog River Coffee","Hood River","Dog River"],["Rockford Grange","Hood River","Rockford"],["Everybody's Brewing","White Salmon","Everybody's","Everybodys"],["Bargeway Pub","The Dalles","Bargeway"],
+    ["Dog River Coffee","Hood River","Dog River"],["Rockford Grange","Hood River","Rockford"],["The Underground","Hood River","Underground"],["Everybody's Brewing","White Salmon","Everybody's","Everybodys"],["Bargeway Pub","The Dalles","Bargeway"],
     ["River City Saloon","The Dalles"],["Granada Theatre","The Dalles","Granada Theater","The Granada"],["Wines on Second","The Dalles"],["Sunshine Mill","The Dalles"],
     ["Walking Man","Stevenson","Walking Man Brewing"],["Clark & Lewie's","Stevenson","Clark and Lewie's"],["Thunder Island Brewing","Cascade Locks","Thunder Island"],["Solera Brewery","Parkdale","Solera"],
     ["Trout Lake Hall","Trout Lake"],["McMenamins Edgefield","Troutdale","Edgefield"]
@@ -913,7 +913,11 @@ $("#sDay").value = todayKey(); $("#sDay").min = todayKey(); $("#sDay").max = add
 function parseShowText(raw, todayKey, venues){
   const MONTHS = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
   const DAYS = ["sun","mon","tue","wed","thu","fri","sat"];
-  const text = String(raw || "")
+  /* Text copied from a screenshot drags along the phone's clock, the app's name and "So-and-so is interested": drop those lines. */
+  const junk = /^(?:\d{1,2}:\d{2}|facebook|instagram|messenger|threads|tiktok|twitter|x|events?|interested|going|share|invite|more|like|reply|follow|see more|see translation|[\d\s•·+|<>…←→.-]*)$|\b(?:is|are) (?:interested|going)\b|^(?:liked by|event by|hosted by|\d+ (?:people|others?) )|\band \d+ others?\b/i;
+  const lines = String(raw || "").split(/\r?\n/);
+  const clean = lines.filter((l, i) => { const t = l.trim(); return !(junk.test(t) && !(i > 2 && /^\d{1,2}:\d{2}$/.test(t))); }).join("\n");
+  const text = clean
     .replace(/https?:\/\/\S+/g, " ").replace(/#[\w]+/g, " ")
     .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, " ")
     .replace(/[ \t]+/g, " ").trim();
@@ -943,17 +947,21 @@ function parseShowText(raw, todayKey, venues){
 
   /* Time: skip "doors" times; a range like 6-8pm takes its am/pm from the end; no am/pm means afternoon or evening. */
   const timeRe = /(doors?\s*(?:open|at)?\s*:?\s*)?\b(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?\s*(?:(?:-|–|to|till|til|until)\s*(\d{1,2})(?::\d{2})?\s*(a\.?m\.?|p\.?m\.?)?)?/gi;
+  let guess = null;   // a time with am/pm wins over one without
   for (const t of text.matchAll(timeRe)) {
     const [, doors, h, mm, ap1, h2, ap2] = t;
     const ap = ap1 || ap2;
     const hasColon = mm !== undefined;
-    if (!ap && !hasColon && !h2) continue;                 // a bare number is not a time
+    const said = /\b(?:at|show|starts?|starting|music)\s*$/i.test(text.slice(Math.max(0, t.index - 12), t.index));
+    if (!ap && !hasColon && !h2 && !said) continue;        // a bare number is not a time, unless it's "at 6" or "show 6"
     if (+h < 1 || +h > 12) continue;
     if (doors) continue;
     const pm = ap ? /p/i.test(ap) : (+h >= 1 && +h <= 10);   // "6:30" with no am/pm: evening
-    out.time = `${String(+h % 12 + (pm ? 12 : 0)).padStart(2, "0")}:${mm || "00"}`;
-    break;
+    const at = `${String(+h % 12 + (pm ? 12 : 0)).padStart(2, "0")}:${mm || "00"}`;
+    if (ap){ out.time = at; break; }
+    if (!guess) guess = at;
   }
+  if (!out.time && guess) out.time = guess;
   if (!out.time && /\bnoon\b/.test(low)) out.time = "12:00";
 
   /* Venue: the longest known name (or alias) found in the text; else the words after "at" or "@". */
@@ -967,19 +975,21 @@ function parseShowText(raw, todayKey, venues){
 
   /* Who's playing. Trim dates, times, "this Saturday!" and punctuation off the front and back. */
   const tidyAct = a => a
-    .replace(/^(?:\s*(?:this|next|on)?\s*(?:sun|mon|tues?|wed|thur?s?|fri|sat)[a-z]*\.?|\s*\d{1,2}\/\d{1,2}(?:\/\d{2,4})?|\s*(?:tonight|today|tomorrow)|\s*(?:live music|live|music)\s*:?|\s*[!.:,–-])+\s*/i, "")
+    .replace(/^(?:\s*(?:this|next|on)?\s*(?:sun|mon|tues?|wed|thur?s?|fri|sat)[a-z]*\.?|\s*\d{1,2}\/\d{1,2}(?:\/\d{2,4})?|\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?\b|\s*(?:tonight|today|tomorrow)|\s*(?:night|afternoon|evening|morning)\b|\s*(?:live music|live|music)\s*:?|\s*[!.:,–-])+\s*/i, "")
     .replace(/^(?:night|afternoon|evening|morning)\b[\s!.:,–-]*/i, "")
-    .replace(/[\s!.:,–-]+$/, "").trim();
+    .replace(/[\s!.:,–-]+$/, "").replace(/\s+(?:will(?:\s+be)?|is|are)$/i, "").trim();
   const stop = "(?=\\s+(?:at|@|from|on|this|tonight|tomorrow|live|plays?|playing|will|is|are|for|in|\\d)\\b|[\\n.!,@(:–-]|$)";
   const pats = [
     new RegExp("\\b(?:with|w\\/|featuring|feat\\.?|ft\\.?|welcomes?|welcoming|presents?|join us for|come see|catch|music by|music from|tunes from|sounds of)[:\\s]+(?:the sounds? of\\s+)?([A-Z0-9][^\\n@#]*?)" + stop, "i"),
-    /^\s*([A-Z0-9][^\n@#:]{1,55}?)\s+(?:is\s+|are\s+)?(?:live\s+)?(?:at|@|plays?|playing|returns? to|back at)\s/m,
+    /^\s*(?:[A-Za-z0-9 ,\/]{1,20}:\s*)?([A-Z0-9][^\n@#:]{1,55}?)\s+(?:is\s+|are\s+)?(?:live\s+)?(?:at|@|plays?|playing|returns? to|back at)\s/m,
     /\b([A-Z][\w'’&.]*(?:\s+(?:and|&|the|of|[A-Z][\w'’&.]*)){0,6})\s+(?:will be playing|will play|is playing|are playing|takes the stage|take the stage|plays|perform)/
   ];
-  for (const p of pats) {
-    if ((m = text.match(p))) {
-      const a = tidyAct(m[1]);
-      if (a && a.length >= 2 && a.length <= 60 && !/^(us|you|the band|friends|doors?|show|music|tickets?|we|join|come|happy hour|everyone)$/i.test(a)) { out.act = a; break; }
+  /* Try every match, not just the first: "This Sunday at 8 PM" comes before "The Band at The Venue". */
+  const notAct = /^(us|you|the band|friends|doors?|show|music|tickets?|we|join|come|happy hour|everyone|this|next|every|(?:this |next )?(?:sun|mon|tues|wednes|thurs|fri|satur)day|tonight|today|tomorrow)$/i;
+  find: for (const p of pats) {
+    for (const mm of text.matchAll(new RegExp(p.source, p.flags.includes("g") ? p.flags : p.flags + "g"))) {
+      const a = tidyAct(mm[1]);
+      if (a && a.length >= 2 && a.length <= 60 && !notAct.test(a)) { out.act = a; break find; }
     }
   }
   if (!out.act) {
