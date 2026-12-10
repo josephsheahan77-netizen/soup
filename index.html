@@ -1048,11 +1048,11 @@ $("#showForm").addEventListener("submit", async e => {
       throw err; } };
     const wasFix = !!fixingShow;
     if (wasFix){
-      const row = await call("rpc/fix_show", {p_id: fixingShow, ...args});
+      const row = await call("rpc/fix_show", {p_id: fixingShow, ...args}); logPost("edit");
       if (row && row.act) [shows, postedHere].forEach(list => { const i = list.findIndex(s => s.id === row.id); if (i >= 0) list[i] = row; });
       setShowMode(null);
     } else {
-      const row = await call("rpc/post_show", args);
+      const row = await call("rpc/post_show", args); logPost("show");
       if (row && row.act){ shows.push(row); postedHere.push(row); }
     }
     $("#sAct").value = ""; $("#sTime").value = ""; $("#sUrl").value = ""; $("#sPaste").value = ""; $("#sFound").hidden = true; say((wasFix ? "Saved. Thanks!" : "Posted. Thanks!") + (linkLater ? " (Links turn on soon.)" : ""));
@@ -1066,6 +1066,7 @@ $("#showForm").addEventListener("submit", async e => {
 /* ---------- views ---------- */
 let currentView = "soup";
 function showView(v){
+  if (v !== currentView && (v === "soup" || v === "tunes")) logTab(v === "soup" ? "soups" : "tunes");
   currentView = v;
   ["soup","tunes","post","howto"].forEach(n => { $("#view-"+n).hidden = n!==v; });
   document.body.classList.toggle("night", v === "tunes");
@@ -1393,7 +1394,7 @@ $("#postForm").addEventListener("submit", async e => {
   if (!list.length){ $("#toast").textContent = "Add at least one soup, then post."; const f = $("#soupRows .sname"); f && f.focus(); return; }
   const btn = e.target.querySelector("button[type=submit]");
   btn.disabled = true; $("#toast").textContent = "Posting…";
-  try { await store.postMenu(id, list, $("#pSpecial").value.trim() || null); }
+  try { await store.postMenu(id, list, $("#pSpecial").value.trim() || null); logPost("soup", isOwnerOf(id)); }
   catch(err){
     btn.disabled = false;
     $("#toast").textContent = /already posted/.test(err.message) ? "The restaurant already posted today's soups. Tap ✓ on them if they're right." : err.message;
@@ -1521,16 +1522,26 @@ window.addEventListener("hashchange", () => {
 });
 if (!readLinkInHash() && owner) checkOwnerKey(owner.key, false);   // quietly re-check, in case Joe made a new link
 /* Anonymous visit count: a random ID kept only on this phone, no names, no tracking elsewhere. */
-function logVisit(){
-  if (!REMOTE || load("gb.noCount", false)) return;   // "Don't count this phone" (How to tab)
+function deviceId(){
   let id = load("gb.device", null);
   if (!id){
     id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
     save("gb.device", id);
   }
-  api("rpc/log_visit", {p_device: id}).catch(() => {});
+  return id;
+}
+function counting(){ return REMOTE && !load("gb.noCount", false); }   // "Don't count this phone"
+function logVisit(){
+  if (counting()) api("rpc/log_visit", {p_device: deviceId()}).catch(() => {});
 }
 logVisit();
+/* Which side people look at (Soups or Tunes), and posts made here (soup, show, edit; by a
+   restaurant's own link or by a person). Same anonymous phone ID, totals only. */
+function logTab(tab){ if (counting()) api("rpc/log_tab", {p_device: deviceId(), p_tab: tab}).catch(() => {}); }
+function logPost(what, byRestaurant){
+  if (counting()) api("rpc/log_post", {p_device: deviceId(), p_what: what, p_restaurant: !!byRestaurant}).catch(() => {});
+}
+if (currentView === "soup") logTab("soups");   // opening the app lands on Soups
 /* Share counts (gorge-bowl.sql): same anonymous phone ID, totals only. */
 function logShare(kind){
   const id = load("gb.device", null);

@@ -148,6 +148,24 @@ create table if not exists public.share_taps (
   taps   int  not null default 1,
   primary key (day, kind, device)
 );
+-- Which side people look at: Soups or Tunes. Same anonymous phone ID, totals only.
+create table if not exists public.tab_views (
+  day    date not null default (now() at time zone 'America/Los_Angeles')::date,
+  tab    text not null check (tab in ('soups', 'tunes')),
+  device text not null,
+  views  int  not null default 1,
+  primary key (day, tab, device)
+);
+-- Posts made in the app: soups, shows and show edits, by a restaurant (its private link) or a
+-- person. Your own posts are the ones from your phone (devices.hidden). Nothing about the post itself.
+create table if not exists public.post_taps (
+  day    date not null default (now() at time zone 'America/Los_Angeles')::date,
+  what   text not null check (what in ('soup', 'show', 'edit')),
+  who    text not null check (who in ('restaurant', 'person')),
+  device text not null,
+  posts  int  not null default 1,
+  primary key (day, what, who, device)
+);
 -- Your private stats link (just one, stored as a fingerprint).
 create table if not exists public.stats_keys (
   id         int  primary key default 1 check (id = 1),
@@ -169,6 +187,8 @@ alter table public.visits          enable row level security;
 alter table public.visit_hours     enable row level security;
 alter table public.share_taps      enable row level security;
 alter table public.stats_keys      enable row level security;
+alter table public.tab_views       enable row level security;
+alter table public.post_taps       enable row level security;
 drop policy if exists "anyone can read restaurants" on public.restaurants;
 create policy "anyone can read restaurants" on public.restaurants for select to anon, authenticated using (true);
 drop policy if exists "anyone can read soups" on public.soups;
@@ -181,7 +201,8 @@ drop policy if exists "anyone can read shows" on public.shows;
 create policy "anyone can read shows" on public.shows for select using (true);
 revoke all on public.restaurants, public.soups, public.specials, public.menu_checks, public.shows,
               public.restaurant_keys, public.post_salt, public.post_log, public.devices, public.visits,
-              public.visit_hours, public.share_taps, public.stats_keys from anon, authenticated;
+              public.visit_hours, public.share_taps, public.stats_keys, public.tab_views, public.post_taps
+              from anon, authenticated;
 grant select on public.restaurants, public.soups, public.specials, public.menu_checks, public.shows to anon, authenticated;
 
 
@@ -645,6 +666,26 @@ begin
   on conflict (day, kind, device) do update set taps = least(share_taps.taps + 1, 50);
 end $$;
 
+create or replace function public.log_tab(p_device text, p_tab text)
+returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if p_device is null or char_length(p_device) not between 8 and 64 then return; end if;
+  if p_tab not in ('soups', 'tunes') then return; end if;
+  insert into tab_views (tab, device) values (p_tab, p_device)
+  on conflict (day, tab, device) do update set views = least(tab_views.views + 1, 200);
+end $$;
+
+create or replace function public.log_post(p_device text, p_what text, p_restaurant boolean default false)
+returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if p_device is null or char_length(p_device) not between 8 and 64 then return; end if;
+  if p_what not in ('soup', 'show', 'edit') then return; end if;
+  insert into post_taps (what, who, device) values (p_what, case when p_restaurant then 'restaurant' else 'person' end, p_device)
+  on conflict (day, what, who, device) do update set posts = least(post_taps.posts + 1, 50);
+end $$;
+
 create or replace function public.make_stats_link(p_site text default 'https://soupsandtunes.com/stats/')
 returns text
 language plpgsql security definer set search_path = public as $$
@@ -694,6 +735,27 @@ begin
         left join share_taps s on s.kind = k.kind and s.day > v_today - 30
              and not exists (select 1 from devices d where d.device = s.device and d.hidden)
         group by k.kind) x), '[]'),
+    'tabs', coalesce((select json_agg(x) from (
+        select t.tab,
+               count(distinct v.device) filter (where v.device is not null) as people,
+               coalesce(sum(v.views), 0)                                    as views,
+               count(distinct v.device) filter (where v.day > v_today - 7)  as people_week
+        from unnest(array['soups', 'tunes']) t(tab)
+        left join tab_views v on v.tab = t.tab and v.day > v_today - 30
+             and not exists (select 1 from devices d where d.device = v.device and d.hidden)
+        group by t.tab) x), '[]'),
+    'posts', coalesce((select json_agg(x) from (
+        select w.what,
+               coalesce(sum(p.posts) filter (where p.who = 'restaurant'), 0)                 as restaurant,
+               coalesce(sum(p.posts) filter (where p.who = 'person' and d.hidden), 0)        as you,
+               coalesce(sum(p.posts) filter (where p.who = 'person' and d.hidden is not true), 0) as others,
+               count(distinct p.device) filter (where p.who = 'person' and d.hidden is not true)  as other_people
+        from unnest(array['soup', 'show', 'edit']) w(what)
+        left join post_taps p on p.what = w.what and p.day > v_today - 30
+        left join devices d on d.device = p.device
+        group by w.what) x), '[]'),
+    'shows_posted_ahead', (select count(*) from shows where day >= v_today),
+    'phone_marked', exists (select 1 from devices where hidden),
     'all_time', json_build_object(
         'people', (select count(*) from devices where not hidden),
         'views',  (select coalesce(sum(v.views), 0) from visits v join devices d on d.device = v.device where not d.hidden),
@@ -709,11 +771,12 @@ language sql stable set search_path = public as $$
   with want(piece, kind) as (values
     ('restaurants','table'),('soups','table'),('specials','table'),('menu_checks','table'),('restaurant_keys','table'),
     ('shows','table'),('post_salt','table'),('post_log','table'),('devices','table'),('visits','table'),
-    ('visit_hours','table'),('share_taps','table'),('stats_keys','table'),
+    ('visit_hours','table'),('share_taps','table'),('stats_keys','table'),('tab_views','table'),('post_taps','table'),
     ('todays_menu','view'),('todays_notes','view'),('todays_soups','view'),('upcoming_shows','view'),
     ('daily_stats','view'),('busy_hours','view'),('busy_weekdays','view'),('share_stats','view'),('share_totals','view'),
     ('post_menu','function'),('check_menu','function'),('post_soup','function'),('add_restaurant','function'),
     ('post_show','function'),('fix_show','function'),('log_visit','function'),('log_share','function'),
+    ('log_tab','function'),('log_post','function'),
     ('today_counts','function'),('owner_stats','function'),('make_stats_link','function'),('make_restaurant_link','function'))
   select w.kind || ' ' || w.piece,
          case when (w.kind = 'table'    and to_regclass('public.' || w.piece) is not null)
@@ -784,6 +847,10 @@ revoke execute on function public.today_counts() from public;
 grant  execute on function public.today_counts() to anon, authenticated;
 revoke execute on function public.log_share(text, text) from public;
 grant  execute on function public.log_share(text, text) to anon, authenticated;
+revoke execute on function public.log_tab(text, text) from public;
+grant  execute on function public.log_tab(text, text) to anon, authenticated;
+revoke execute on function public.log_post(text, text, boolean) from public;
+grant  execute on function public.log_post(text, text, boolean) to anon, authenticated;
 revoke execute on function public.owner_stats(text) from public;
 grant  execute on function public.owner_stats(text) to anon, authenticated;
 -- Only you, in the SQL Editor, can make private links:
