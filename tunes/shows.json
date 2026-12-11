@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-10T04:07:16.631Z",
+ "updated": "2026-12-11T06:35:04.412Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
-  "Trout Lake Hall": 38,
+  "Trout Lake Hall": 39,
   "McMenamins Edgefield": 54,
-  "Everybody's Brewing": 5,
+  "Everybody's Brewing": 3,
   "Hood Crest Winery": 30,
   "The Ruins": 9
  },
@@ -107,12 +107,12 @@
    "url": "https://www.mcmenamins.com/events/279763-robert-meade"
   },
   {
-   "act": "Erin Corzine",
+   "act": "F Thacher Carter",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
    "day": "2026-12-15",
    "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279764-erin-corzine"
+   "url": "https://www.mcmenamins.com/events/279764-f-thacher-carter"
   },
   {
    "act": "Andrew & Courtney's Mystery Box",
@@ -411,12 +411,12 @@
    "url": "https://www.mcmenamins.com/events/279778-tony-smiley"
   },
   {
-   "act": "New Year's Eve Party",
+   "act": "New Year's Eve in the Winery",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
    "day": "2026-12-31",
    "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279779-new-years-eve-party"
+   "url": "https://www.mcmenamins.com/events/279779-new-years-eve-in-the-winery"
   },
   {
    "act": "New Year's Eve with MPort DJ",
