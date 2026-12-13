@@ -1,31 +1,15 @@
 {
- "updated": "2026-12-12T06:32:02.132Z",
+ "updated": "2026-12-13T05:12:43.798Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
   "Trout Lake Hall": 38,
-  "McMenamins Edgefield": 53,
+  "McMenamins Edgefield": 52,
   "Everybody's Brewing": 3,
   "Hood Crest Winery": 31,
   "The Ruins": 9
  },
  "shows": [
-  {
-   "act": "Moe Dixon",
-   "venue": "Hood Crest Winery",
-   "town": "Hood River",
-   "day": "2026-12-11",
-   "time": "15:30",
-   "url": "https://www.hoodcrestwinery.com/music"
-  },
-  {
-   "act": "Seismic Standard",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-11",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279760-seismic-standard"
-  },
   {
    "act": "Patrik's Banjo Band",
    "venue": "Hood Crest Winery",
