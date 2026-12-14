@@ -1,39 +1,15 @@
 {
- "updated": "2026-12-13T05:12:43.798Z",
+ "updated": "2026-12-14T04:23:19.776Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
-  "Trout Lake Hall": 38,
-  "McMenamins Edgefield": 52,
+  "Trout Lake Hall": 37,
+  "McMenamins Edgefield": 51,
   "Everybody's Brewing": 3,
   "Hood Crest Winery": 31,
   "The Ruins": 9
  },
  "shows": [
-  {
-   "act": "Patrik's Banjo Band",
-   "venue": "Hood Crest Winery",
-   "town": "Hood River",
-   "day": "2026-12-12",
-   "time": "15:30",
-   "url": "https://www.hoodcrestwinery.com/music"
-  },
-  {
-   "act": "Willi Carlisle - The Universal Bubba Tour",
-   "venue": "Trout Lake Hall",
-   "town": "Trout Lake",
-   "day": "2026-12-12",
-   "time": "18:00",
-   "url": "https://troutlakehall.eventcalendarapp.com/december-12-2026"
-  },
-  {
-   "act": "Second Saturday Irish Night",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-12",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279761-second-saturday-irish-night"
-  },
   {
    "act": "Amber Skies",
    "venue": "Hood Crest Winery",
