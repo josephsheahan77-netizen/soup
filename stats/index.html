@@ -119,7 +119,10 @@ $("#out").innerHTML = `
   <section class="card" id="cDays"><h2>People per day</h2><p class="cap">Phones that opened the app each day, last 30 days. Tap a bar for views, new people and soups posted.</p></section>
   <section class="card" id="cHours"><h2>Time of day</h2><p class="cap">Times the app was opened in each hour, last 30 days.</p></section>
   <section class="card" id="cWeek"><h2>Day of the week</h2><p class="cap">Times the app was opened on each weekday, last 30 days.</p></section>
-  <section class="card" id="cShare"><h2>Sharing</h2><p class="cap">People who did each, last 30 days. Tap a bar for how many times.</p></section>`;
+  <section class="card" id="cShare"><h2>Sharing</h2><p class="cap">People who did each, last 30 days. Tap a bar for how many times.</p></section>
+  <section class="card" id="cTabs"><h2>Soups or Tunes</h2><p class="cap">People who looked at each side, last 30 days. Opening the app counts as Soups. Tap a bar for more.</p></section>
+  <section class="card" id="cPosts"><h2>Who posts</h2><p class="cap">Posts made in the app, last 30 days. Tap a bar for more.</p></section>
+  <section class="card" id="cSources"><h2>Where the shows come from</h2><p class="cap">Shows coming up on the Tunes side right now.</p></section>`;
 
 /* ---------- one column chart, drawn from the data ---------- */
 const tip = $("#tip");
@@ -186,26 +189,76 @@ columns($("#cWeek"), wk, {
   tick: r => WD[r.dow], tipHtml: r => `<b>${WD[r.dow]}</b><br>${fmt(r.opens)} opens`});
 table($("#cWeek"), ["Day", "Opens"], wk.map(r => [WD[r.dow], r.opens]));
 
-/* Sharing: horizontal bars, one number at each tip. */
-const SH = [["opened", "Opened the Share screen"], ["shared", "Shared it (text, Messages…)"], ["copied", "Copied the link"], ["tickets", "Tapped Tickets & info"]];
-(() => {
-  const el = $("#cShare"), rows = SH.map(([k, name]) => ({k, name, people: shares[k]?.people || 0, times: shares[k]?.times || 0}));
-  const W = 340, rowH = 46, H = rows.length * rowH, max = Math.max(1, ...rows.map(r => r.people)), pw = W - 40;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sharing">`;
+/* Horizontal bars: a name over each bar, one number at its tip. */
+function hbars(el, rows, {value, color, tipHtml, label = "chart"}){
+  const W = 340, rowH = 46, H = rows.length * rowH, max = Math.max(1, ...rows.map(value)), pw = W - 40;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">`;
   rows.forEach((r, i) => {
-    const y0 = i * rowH, len = (r.people / max) * pw, bh = 14, by = y0 + 22, rad = Math.min(4, bh / 2, len);
+    const y0 = i * rowH, len = (value(r) / max) * pw, bh = 14, by = y0 + 22, rad = Math.min(4, bh / 2, len);
     const path = len <= 0 ? "" : `M0,${by} H${len - rad} Q${len},${by} ${len},${by + rad} V${by + bh - rad} Q${len},${by + bh} ${len - rad},${by + bh} H0 Z`;
     s += `<g class="m" data-i="${i}"><rect class="hit" x="0" y="${y0}" width="${W}" height="${rowH}"/><text x="0" y="${y0 + 15}" style="fill:var(--ink);font-size:12.5px">${esc(r.name)}</text>`
-      + (path ? `<path class="bar" d="${path}" fill="var(--share)"/>` : `<line x1="0" x2="0" y1="${by}" y2="${by + bh}" stroke="var(--grid)" stroke-width="2"/>`)
-      + `<text class="val" x="${len + 6}" y="${by + 11}">${fmt(r.people)}</text></g>`;
+      + (path ? `<path class="bar" d="${path}" fill="${color}"/>` : `<line x1="0" x2="0" y1="${by}" y2="${by + bh}" stroke="var(--grid)" stroke-width="2"/>`)
+      + `<text class="val" x="${len + 6}" y="${by + 11}">${fmt(value(r))}</text></g>`;
   });
   el.insertAdjacentHTML("beforeend", s + `</svg>`);
   el.querySelectorAll("g.m").forEach(g => {
     const on = e => { hideTip(); g.classList.add("on"); const r = rows[+g.dataset.i], b = g.getBoundingClientRect();
-      showTip(`<b>${esc(r.name)}</b><br>${fmt(r.people)} people · ${fmt(r.times)} times`, b.left + 80, b.top + 18); e.stopPropagation(); };
+      showTip(tipHtml(r), b.left + 80, b.top + 18); e.stopPropagation(); };
     g.addEventListener("click", on); g.addEventListener("mouseenter", on); g.addEventListener("mouseleave", hideTip);
   });
+}
+const notYet = el => el.insertAdjacentHTML("beforeend", `<p class="cap"><b>Starts counting once you run <code>supabase/gorge-bowl.sql</code> again.</b></p>`);
+
+/* Sharing. */
+const SH = [["opened", "Opened the Share screen"], ["shared", "Shared it (text, Messages…)"], ["copied", "Copied the link"], ["tickets", "Tapped Tickets & info"]];
+(() => {
+  const el = $("#cShare"), rows = SH.map(([k, name]) => ({k, name, people: shares[k]?.people || 0, times: shares[k]?.times || 0}));
+  hbars(el, rows, {value: r => r.people, color: "var(--share)", label: "Sharing",
+    tipHtml: r => `<b>${esc(r.name)}</b><br>${fmt(r.people)} people · ${fmt(r.times)} times`});
   table(el, ["", "People", "Times"], rows.map(r => [r.name, r.people, r.times]));
+})();
+
+/* Soups or Tunes. */
+(() => {
+  const el = $("#cTabs");
+  if (!data.tabs) return notYet(el);
+  const t = Object.fromEntries(data.tabs.map(x => [x.tab, x]));
+  const rows = [["soups", "Soups"], ["tunes", "Tunes"]].map(([k, name]) => ({name, people: t[k]?.people || 0, views: t[k]?.views || 0, week: t[k]?.people_week || 0}));
+  hbars(el, rows, {value: r => r.people, color: "var(--visits)", label: "Soups or Tunes",
+    tipHtml: r => `<b>${esc(r.name)}</b><br>${fmt(r.people)} people · ${fmt(r.views)} looks<br>${fmt(r.week)} people in the last 7 days`});
+  table(el, ["", "People", "Looks", "People, 7 days"], rows.map(r => [r.name, r.people, r.views, r.week]));
+})();
+
+/* Who posts. */
+(() => {
+  const el = $("#cPosts");
+  if (!data.posts) return notYet(el);
+  const p = Object.fromEntries(data.posts.map(x => [x.what, x]));
+  const rows = [
+    {name: "Soups: restaurants (their own link)", n: p.soup?.restaurant || 0, tip: "Posted with the restaurant's private link"},
+    {name: "Soups: other people", n: p.soup?.others || 0, tip: `${fmt(p.soup?.other_people || 0)} different people`},
+    {name: "Soups: you", n: p.soup?.you || 0, tip: "From your phone"},
+    {name: "Shows: other people", n: (p.show?.others || 0), tip: `${fmt(p.show?.other_people || 0)} different people · plus ${fmt(p.edit?.others || 0)} edits`},
+    {name: "Shows: you", n: (p.show?.you || 0), tip: `From your phone · plus ${fmt(p.edit?.you || 0)} edits`}];
+  hbars(el, rows, {value: r => r.n, color: "var(--share)", label: "Who posts", tipHtml: r => `<b>${esc(r.name)}</b><br>${fmt(r.n)} posts<br>${esc(r.tip)}`});
+  if (!data.phone_marked) el.insertAdjacentHTML("beforeend", `<p class="cap">Your phone isn't marked yet, so your own posts count as other people. See "don't count a phone" at the top of <code>gorge-bowl.sql</code>.</p>`);
+  table(el, ["", "Posts"], rows.map(r => [r.name, r.n]));
+})();
+
+/* Where the shows come from: venue calendars (read every morning), added by hand, posted in the app. */
+(async () => {
+  const el = $("#cSources");
+  let file = {};
+  if (demo) file = sampleShows();
+  else try { file = await (await fetch("../tunes/shows.json", {cache: "no-cache"})).json(); } catch {}
+  const auto = new Set(Object.entries(file.sources || {}).filter(([, n]) => typeof n === "number").map(([v]) => v));
+  const list = file.shows || [], cal = list.filter(s => auto.has(s.venue)).length;
+  const rows = [
+    {name: "Venue calendars (read every morning)", n: cal, tip: `From ${fmt(auto.size)} venues`},
+    {name: "Added by hand (you)", n: list.length - cal, tip: `Plus ${fmt((file.regulars || []).length)} weekly nights`},
+    {name: "Posted in the app", n: data.shows_posted_ahead ?? 0, tip: "By you or anyone"}];
+  hbars(el, rows, {value: r => r.n, color: "var(--visits)", label: "Where the shows come from", tipHtml: r => `<b>${esc(r.name)}</b><br>${fmt(r.n)} shows<br>${esc(r.tip)}`});
+  table(el, ["", "Shows"], rows.map(r => [r.name, r.n]));
 })();
 
 /* Sample numbers for #demo: clearly labeled on the page, never mixed with real ones. */
@@ -217,7 +270,16 @@ function sample(){
   const curve = [0,0,0,0,0,1,2,6,9,8,14,31,38,22,9,6,7,9,14,12,8,5,2,1];
   return {today: iso(t), days: ds, hours: curve.map((o, h) => ({hour: h, opens: o * 3})),
     weekdays: [52, 61, 58, 66, 88, 44, 31].map((o, i) => ({dow: i + 1, opens: o})),
-    shares: [{kind: "opened", people: 24, times: 31}, {kind: "shared", people: 11, times: 14}, {kind: "copied", people: 7, times: 8}, {kind: "tickets", people: 5, times: 6}]};
+    shares: [{kind: "opened", people: 24, times: 31}, {kind: "shared", people: 11, times: 14}, {kind: "copied", people: 7, times: 8}, {kind: "tickets", people: 5, times: 6}],
+    tabs: [{tab: "soups", people: 212, views: 540, people_week: 71}, {tab: "tunes", people: 96, views: 180, people_week: 38}],
+    posts: [{what: "soup", restaurant: 18, you: 22, others: 31, other_people: 12}, {what: "show", restaurant: 0, you: 6, others: 9, other_people: 5},
+            {what: "edit", restaurant: 0, you: 1, others: 3, other_people: 3}],
+    shows_posted_ahead: 7, phone_marked: true};
+}
+function sampleShows(){
+  return {sources: {"Walking Man": 7, "Trout Lake Hall": 38, "Hood Crest Winery": 30},
+    shows: [...Array(60)].map((_, i) => ({venue: i < 52 ? ["Walking Man", "Trout Lake Hall", "Hood Crest Winery"][i % 3] : "Rockford Grange"})),
+    regulars: [{}, {}]};
 }
 })();
 </script>
