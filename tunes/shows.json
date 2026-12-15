@@ -1,63 +1,15 @@
 {
- "updated": "2026-12-14T04:23:19.776Z",
+ "updated": "2026-12-15T10:46:53.179Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
-  "Trout Lake Hall": 37,
-  "McMenamins Edgefield": 51,
+  "Trout Lake Hall": 36,
+  "McMenamins Edgefield": 49,
   "Everybody's Brewing": 3,
-  "Hood Crest Winery": 31,
+  "Hood Crest Winery": 10,
   "The Ruins": 9
  },
  "shows": [
-  {
-   "act": "Amber Skies",
-   "venue": "Hood Crest Winery",
-   "town": "Hood River",
-   "day": "2026-12-13",
-   "time": "15:30",
-   "url": "https://www.hoodcrestwinery.com/music"
-  },
-  {
-   "act": "A John Prine Christmas with the Jenner Fox Band",
-   "venue": "Trout Lake Hall",
-   "town": "Trout Lake",
-   "day": "2026-12-13",
-   "time": "17:00",
-   "url": "https://troutlakehall.eventcalendarapp.com/december-13-2026"
-  },
-  {
-   "act": "Lewi Longmire",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-13",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279762-lewi-longmire"
-  },
-  {
-   "act": "Patrik, Tess and Friends",
-   "venue": "Hood Crest Winery",
-   "town": "Hood River",
-   "day": "2026-12-14",
-   "time": "15:30",
-   "url": "https://www.hoodcrestwinery.com/music"
-  },
-  {
-   "act": "Jack Radsliff",
-   "venue": "Everybody's Brewing",
-   "town": "White Salmon",
-   "day": "2026-12-14",
-   "time": "18:00",
-   "url": "https://everybodysbrewing.com/pages/locations-white-salmon"
-  },
-  {
-   "act": "Robert Meade",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-14",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279763-robert-meade"
-  },
   {
    "act": "F Thacher Carter",
    "venue": "McMenamins Edgefield",
@@ -713,6 +665,30 @@
    "day": "2027-02-07",
    "time": "17:00",
    "url": "https://troutlakehall.eventcalendarapp.com/february-7-2027"
+  },
+  {
+   "act": "Mariee Siou / Tispur",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-02-12",
+   "time": "18:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-12-2027"
+  },
+  {
+   "act": "❤️ SIDEBOOB). Galentine’s ❤️",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-02-13",
+   "time": "18:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-13-2027"
+  },
+  {
+   "act": "Wild Rumors (Fleetwood Mac Experience)",
+   "venue": "Granada Theatre",
+   "town": "The Dalles",
+   "day": "2027-02-13",
+   "time": "19:00",
+   "url": "https://www.granadatheatrethedalles.com"
   }
  ],
  "regulars": []
