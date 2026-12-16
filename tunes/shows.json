@@ -1,23 +1,15 @@
 {
- "updated": "2026-12-16T06:32:25.748Z",
+ "updated": "2026-12-16T21:41:48.246Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
   "Trout Lake Hall": 36,
-  "McMenamins Edgefield": 49,
-  "Everybody's Brewing": 3,
+  "McMenamins Edgefield": 48,
+  "Everybody's Brewing": 2,
   "Hood Crest Winery": 10,
   "The Ruins": 9
  },
  "shows": [
-  {
-   "act": "F Thacher Carter",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-15",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279764-f-thacher-carter"
-  },
   {
    "act": "Andrew & Courtney's Mystery Box",
    "venue": "McMenamins Edgefield",
@@ -689,6 +681,14 @@
    "day": "2027-02-13",
    "time": "19:00",
    "url": "https://www.granadatheatrethedalles.com"
+  },
+  {
+   "act": "FREE! Super Bowl Party!",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-02-14",
+   "time": "15:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-14-2027"
   }
  ],
  "regulars": []
