@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T21:41:48.246Z",
+ "updated": "2026-12-17T18:24:23.780Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
@@ -7,17 +7,9 @@
   "McMenamins Edgefield": 48,
   "Everybody's Brewing": 2,
   "Hood Crest Winery": 10,
-  "The Ruins": 9
+  "The Ruins": 10
  },
  "shows": [
-  {
-   "act": "Andrew & Courtney's Mystery Box",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-16",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279765-andrew-courtneys-mystery-box"
-  },
   {
    "act": "Patrik, Tess and Friends",
    "venue": "Hood Crest Winery",
@@ -467,6 +459,14 @@
    "url": "https://www.mcmenamins.com/events/280750-batwater-trio"
   },
   {
+   "act": "2000's Video Dance Attack",
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "day": "2027-01-16",
+   "time": "19:00",
+   "url": "https://www.theruins.org/event-details/2000s-video-dance-attack"
+  },
+  {
    "act": "Mick Overman",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
@@ -611,6 +611,14 @@
    "url": "https://troutlakehall.eventcalendarapp.com/january-30-2027"
   },
   {
+   "act": "Cosmic Tripster Clubhouse",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-30",
+   "time": "18:00",
+   "url": "https://www.mcmenamins.com/events/281014-cosmic-tripster-clubhouse"
+  },
+  {
    "act": "The Mood Swings",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
@@ -635,7 +643,7 @@
    "url": "https://www.mcmenamins.com/events/280762-sav"
   },
   {
-   "act": "SuperWave",
+   "act": "BARN BURNER: SuperWave",
    "venue": "Trout Lake Hall",
    "town": "Trout Lake",
    "day": "2027-02-05",
