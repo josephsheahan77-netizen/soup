@@ -56,11 +56,8 @@ button,.chip{touch-action:manipulation}
 .stripes span:nth-child(3){background:var(--a3)}
 
 .foot{display:grid;gap:12px}
-@keyframes slideL{from{opacity:.4;transform:translateX(36px)}to{opacity:1;transform:none}}
-@keyframes slideR{from{opacity:.4;transform:translateX(-36px)}to{opacity:1;transform:none}}
-.slide-l{animation:slideL .22s ease-out}
-.slide-r{animation:slideR .22s ease-out}
-@media (prefers-reduced-motion: reduce){.slide-l,.slide-r{animation:none}}
+#view-soup,#view-tunes{touch-action:pan-y}
+main{overflow-x:clip}
 .rows{display:grid;gap:8px}
 .srow{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:6px;align-items:center}
 @media (max-width:480px){.srow{grid-template-columns:minmax(0,1fr) 44px;padding-bottom:8px;border-bottom:1px solid var(--line)}.srow .sname{grid-column:1/-1}}
@@ -1079,29 +1076,68 @@ function showView(v){
   window.scrollTo(0,0);
 }
 document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
-/* Swipe between Soups and Tunes: finger to the left goes to Tunes, to the right back to Soups.
-   Only a clear sideways swipe counts (not scrolling, not typing, not the phone's own edge-swipe). */
+/* Swipe between Soups and Tunes. The page follows your finger; let go past about a quarter
+   of the screen (or flick) and it slides over, otherwise it springs back. Finger to the left
+   goes to Tunes, to the right back to Soups. Scrolling, typing and the phone's own
+   edge-swipe (Back) are left alone. */
 (() => {
-  let x0 = null, y0 = 0, t0 = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let st = null;   // {x0, y0, el, to, mode: null | "h" | "v", dx, lastX, lastT, v}
+  const reset = el => { el.style.transition = el.style.transform = el.style.opacity = ""; };
   document.addEventListener("touchstart", e => {
-    x0 = null;
+    st = null;
     if (e.touches.length !== 1 || (currentView !== "soup" && currentView !== "tunes")) return;
-    if (e.target.closest("input, textarea, select, .sheetwrap, [data-noswipe]")) return;
+    if (e.target.closest("input, textarea, select, button.door, .sheetwrap, [data-noswipe]")) return;
     const t = e.touches[0];
-    if (t.clientX < 24 || t.clientX > innerWidth - 24) return;   // leave the edges to the phone (Back)
-    x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
+    if (t.clientX < 20 || t.clientX > innerWidth - 20) return;
+    const el = $("#view-" + currentView);
+    st = {x0: t.clientX, y0: t.clientY, el, mode: null, dx: 0, lastX: t.clientX, lastT: e.timeStamp, v: 0};
   }, {passive: true});
-  document.addEventListener("touchend", e => {
-    if (x0 === null) return;
-    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
-    x0 = null;
-    if (Date.now() - t0 > 700 || Math.abs(dx) < 70 || Math.abs(dx) < 2 * Math.abs(dy)) return;
-    const to = dx < 0 && currentView === "soup" ? "tunes" : dx > 0 && currentView === "tunes" ? "soup" : null;
-    if (!to) return;
-    showView(to);
-    const v = $("#view-" + to); v.classList.remove("slide-l", "slide-r"); void v.offsetWidth;
-    v.classList.add(dx < 0 ? "slide-l" : "slide-r");
-  }, {passive: true});
+  document.addEventListener("touchmove", e => {
+    if (!st || st.mode === "v") return;
+    const t = e.touches[0], dx = t.clientX - st.x0, dy = t.clientY - st.y0;
+    if (!st.mode){
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      st.mode = Math.abs(dx) > Math.abs(dy) * 1.2 ? "h" : "v";
+      if (st.mode === "v") return;
+      st.el.style.transition = "none";
+    }
+    if (e.cancelable) e.preventDefault();   // sideways: don't scroll the page too
+    const dt = Math.max(1, e.timeStamp - st.lastT);
+    st.v = 0.8 * ((t.clientX - st.lastX) / dt) + 0.2 * st.v; st.lastX = t.clientX; st.lastT = e.timeStamp;
+    st.to = dx < 0 && currentView === "soup" ? "tunes" : dx > 0 && currentView === "tunes" ? "soup" : null;
+    st.dx = st.to ? dx : dx * 0.25;   // nothing that way: a little give, then stop
+    st.el.style.transform = `translateX(${st.dx}px)`;
+    st.el.style.opacity = st.to ? String(1 - Math.min(0.5, Math.abs(dx) / innerWidth)) : "";
+  }, {passive: false});
+  const end = () => {
+    if (!st || st.mode !== "h"){ st = null; return; }
+    const {el, dx, to, v} = st, W = innerWidth, dir = dx < 0 ? -1 : 1;
+    st = null;
+    const go = to && (Math.abs(dx) > W * 0.22 || (Math.abs(dx) > 30 && Math.abs(v) > 0.35 && Math.sign(v) === dir));
+    if (!go){   // spring back
+      el.style.transition = "transform .2s ease-out, opacity .2s";
+      el.style.transform = "translateX(0)"; el.style.opacity = "1";
+      setTimeout(() => reset(el), 220);
+      return;
+    }
+    const out = reduce ? 0 : 150;
+    el.style.transition = `transform ${out}ms ease-in, opacity ${out}ms`;
+    el.style.transform = `translateX(${dir * W}px)`; el.style.opacity = "0.2";
+    setTimeout(() => {
+      reset(el);
+      showView(to);
+      const n = $("#view-" + to);
+      if (reduce) return;
+      n.style.transition = "none"; n.style.transform = `translateX(${-dir * W * 0.5}px)`; n.style.opacity = "0.3";
+      void n.offsetWidth;
+      n.style.transition = "transform .22s ease-out, opacity .22s";
+      n.style.transform = "translateX(0)"; n.style.opacity = "1";
+      setTimeout(() => reset(n), 240);
+    }, out);
+  };
+  document.addEventListener("touchend", end, {passive: true});
+  document.addEventListener("touchcancel", end, {passive: true});
 })();
 /* One-time welcome banner: hidden once opened from the home screen, or after ×. */
 const installed = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
