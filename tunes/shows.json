@@ -1,39 +1,15 @@
 {
- "updated": "2026-12-17T18:24:23.780Z",
+ "updated": "2026-12-18T18:05:03.051Z",
  "sources": {
   "Double Mountain": 2,
   "Walking Man": 7,
   "Trout Lake Hall": 36,
-  "McMenamins Edgefield": 48,
+  "McMenamins Edgefield": 50,
   "Everybody's Brewing": 2,
   "Hood Crest Winery": 10,
   "The Ruins": 10
  },
  "shows": [
-  {
-   "act": "Patrik, Tess and Friends",
-   "venue": "Hood Crest Winery",
-   "town": "Hood River",
-   "day": "2026-12-17",
-   "time": "15:30",
-   "url": "https://www.hoodcrestwinery.com/music"
-  },
-  {
-   "act": "The Old Yellers",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-17",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279766-the-old-yellers"
-  },
-  {
-   "act": "Kerry Williams",
-   "venue": "pFriem",
-   "town": "Hood River",
-   "day": "2026-12-17",
-   "time": "",
-   "url": "https://www.pfriembeer.com/about/events/"
-  },
   {
    "act": "Moe Dixon",
    "venue": "Hood Crest Winery",
@@ -363,6 +339,14 @@
    "url": "https://www.walkingmanbeer.com/music/2027/1/2/parlour-mouth"
   },
   {
+   "act": "Acoustic Minds",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-02",
+   "time": "18:00",
+   "url": "https://www.mcmenamins.com/events/281030-acoustic-minds"
+  },
+  {
    "act": "Mark Seymour",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
@@ -395,12 +379,28 @@
    "url": "https://www.mcmenamins.com/events/280744-kendall-lujan"
   },
   {
+   "act": "Uncle Mary & The Juke Joint Revival",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-08",
+   "time": "18:00",
+   "url": "https://www.mcmenamins.com/events/281033-uncle-mary-the-juke-joint-revival"
+  },
+  {
    "act": "Lucid Fusion",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
    "day": "2027-01-08",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/280865-lucid-fusion"
+  },
+  {
+   "act": "Baz Moto",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-08",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/281032-baz-moto"
   },
   {
    "act": "Second Saturday Irish Night",
