@@ -31,3 +31,10 @@ The private page has an **Add** tab. People paste a band's or venue's website, o
 
 ## Regions
 The page groups shows by region: Northwest, California & Nevada, Mountain West, Midwest, South, Northeast, Elsewhere. Each person picks their own home base, and that choice stays on their phone.
+
+## Venue calendars
+`venue-shows.mjs` reads the calendar of every venue in `venues-northwest.json` that has a `feed`, and writes `venue-shows.json`. It runs in the Monday scan.
+- Calendar types: Etix pages, standard event data (Tixr), WordPress events calendar, McMenamins pages, plus the iCal, Squarespace, Wix and event-calendar-app readers from Tunes.
+- It drops trivia, talks, closures and the like, but always keeps a show in a style you like. Run it with `SHOW_DROPPED=1` to see what was dropped.
+- Shows by your bands are marked, and the page adds them to Shows. Bands like Fruition and Boot Juice, whose own sites can't be read, still turn up that way.
+- Styles (bluegrass, Americana, jam) come from words in the show's name or the venue's own tags, so many shows have none.

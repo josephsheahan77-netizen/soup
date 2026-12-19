@@ -27,7 +27,14 @@ nav{display:flex;gap:6px;margin:10px 0 12px;position:sticky;top:0;background:var
 nav button{flex:1;font:600 14px "Work Sans",sans-serif;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 2px;cursor:pointer}
 nav button[aria-pressed=true]{color:var(--ground);background:var(--ink);border-color:var(--ink)}
 select,input[type=url],input[type=text]{font:600 15px "Work Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;max-width:100%}
-#view{width:100%;margin-bottom:6px}
+#view,#venuePick{width:100%;margin-bottom:8px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chip{font:600 14px "Work Sans",sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--home);border-color:var(--home);color:var(--ground)}
+.badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:1px 7px;margin:3px 4px 0 0;border:1px solid var(--home);color:var(--home)}
+.badge.yours{background:var(--accent);border-color:var(--accent);color:var(--ground)}
+.show a{color:inherit;text-decoration:none}
+h2.split{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
 h2{font:700 20px "Fraunces",Georgia,serif;margin:20px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 h2 small{font:400 13px "Work Sans",sans-serif;color:var(--soft)}
 h3{font:600 13px "Work Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:14px 0 6px}
@@ -81,7 +88,7 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
 <main>
   <span class="tag">Private preview</span>
   <h1>Next Show</h1>
-  <p class="sub">Shows from your favorite bands, read from the bands' own websites.</p>
+  <p class="sub">Shows from your favorite bands and Northwest venues, read from their own websites.</p>
   <label class="home">Home base <select id="home" aria-label="Home base"></select></label>
 
   <nav>
@@ -97,7 +104,16 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
   </section>
 
   <section id="venues" hidden>
-    <p class="sub">Every place your bands are playing, by region. Home first.</p>
+    <p class="sub">What's on at Northwest venues, read from their own calendars.</p>
+    <select id="venuePick" aria-label="Which venue"></select>
+    <div class="bar" id="styleBar" role="group" aria-label="Style">
+      <button class="chip" data-style="" aria-pressed="true">Everything</button>
+      <button class="chip" data-style="bluegrass" aria-pressed="false">Bluegrass</button>
+      <button class="chip" data-style="americana" aria-pressed="false">Americana</button>
+      <button class="chip" data-style="jam" aria-pressed="false">Jam</button>
+    </div>
+    <div id="venueShows"></div>
+    <h2 class="split">Where your bands are playing</h2>
     <div id="venueList"></div>
   </section>
 
@@ -173,8 +189,8 @@ const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-let tours = [], bands = [], hidden = new Set(load("tf.hidden", []));
-let home = load("tf.home", "Northwest"), view = "home";   // view: home | all | r:<region> | s:<state>
+let tours = [], venueShows = [], bands = [], hidden = new Set(load("tf.hidden", []));
+let home = load("tf.home", "Northwest"), view = "home", venuePick = load("tf.venue", ""), style = "";   // view: home | all | r:<region> | s:<state>
 
 const day = iso => new Date(iso + "T12:00:00");
 const today = new Date().toLocaleDateString("en-CA", {timeZone: "America/Los_Angeles"});
@@ -239,6 +255,34 @@ function renderVenues(){
   $("#venueList").innerHTML = html || `<div class="empty">No venues yet.</div>`;
 }
 
+const STYLE_NAMES = {bluegrass: "Bluegrass", americana: "Americana", jam: "Jam"};
+function venueCard(s){
+  const d = day(s.day);
+  const badges = (s.band && !hidden.has(s.band) ? `<span class="badge yours">Your band</span>` : "") + (s.styles || []).map(x => `<span class="badge">${STYLE_NAMES[x] || x}</span>`).join("");
+  return `<div class="show near"><div class="date"><small>${d.toLocaleDateString("en-US",{month:"short"})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small></div>
+    <div><div class="band">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.act)}</a>` : esc(s.act)}</div>
+    <div class="where">${esc(s.venue)} · ${esc(s.town)}${s.time ? " · " + esc(fmtTime(s.time)) : ""}</div>${badges ? `<div>${badges}</div>` : ""}</div></div>`;
+}
+const fmtTime = t => { const [h, m] = t.split(":").map(Number); return `${h % 12 || 12}${m ? ":" + String(m).padStart(2, "0") : ""}${h < 12 ? "am" : "pm"}`; };
+
+function renderVenueShows(){
+  const names = [...new Set(venueShows.map(s => s.venue))].sort();
+  if (venuePick && !names.includes(venuePick)) venuePick = "";
+  const upcoming = venueShows.filter(s => s.day >= today);
+  $("#venuePick").innerHTML = `<option value="">All venues (${upcoming.length})</option>` +
+    names.map(n => `<option value="${esc(n)}"${n === venuePick ? " selected" : ""}>${esc(n)} — ${esc(upcoming.find(s => s.venue === n)?.town || "")} (${upcoming.filter(s => s.venue === n).length})</option>`).join("");
+  document.querySelectorAll("#styleBar .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.style === style)));
+  let list = upcoming.filter(s => !venuePick || s.venue === venuePick);
+  if (style) list = list.filter(s => (s.styles || []).includes(style) || (s.band && !hidden.has(s.band)));
+  let html = "", month = "";
+  for (const s of list){
+    const m = day(s.day).toLocaleDateString("en-US", {month: "long", year: "numeric"});
+    if (m !== month){ html += `<h3>${m}</h3>`; month = m; }
+    html += venueCard(s);
+  }
+  $("#venueShows").innerHTML = html || `<div class="empty">${style ? "Nothing marked " + STYLE_NAMES[style] + " yet. Shows only get a style when the venue's listing says so." : "No shows listed."}</div>`;
+}
+
 function renderBands(){
   const count = b => tours.filter(s => s.band === b && s.day >= today).length;
   $("#bandList").innerHTML = bands.map(b => `<label class="pick"><input type="checkbox" data-band="${esc(b)}" ${hidden.has(b) ? "" : "checked"}>
@@ -260,7 +304,7 @@ function fillMenus(){
   $("#view").value = view;
 }
 
-function all(){ fillMenus(); renderShows(); renderVenues(); }
+function all(){ fillMenus(); renderShows(); renderVenues(); renderVenueShows(); }
 
 function tab(name){
   document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.tab === name)));
@@ -269,6 +313,8 @@ function tab(name){
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => { tab(b.dataset.tab); scrollTo({top: 0}); });
 $("#home").onchange = e => { home = e.target.value; save("tf.home", home); view = "home"; all(); };
 $("#view").onchange = e => { view = e.target.value; renderShows(); };
+$("#venuePick").onchange = e => { venuePick = e.target.value; save("tf.venue", venuePick); renderVenueShows(); };
+$("#styleBar").onclick = e => { const c = e.target.closest(".chip"); if (!c) return; style = c.dataset.style; renderVenueShows(); };
 $("#bandList").onchange = e => {
   const b = e.target.dataset.band; if (!b) return;
   e.target.checked ? hidden.delete(b) : hidden.add(b);
@@ -309,9 +355,15 @@ $("#addForm").onsubmit = async e => {
 
 Promise.all([
   fetch("../tourfinder/tours.json", {cache: "no-cache"}).then(r => r.json()),
-  fetch("../tourfinder/bands.json", {cache: "no-cache"}).then(r => r.json())
-]).then(([t, b]) => {
-  tours = t.tours || [];
+  fetch("../tourfinder/bands.json", {cache: "no-cache"}).then(r => r.json()),
+  fetch("../tourfinder/venue-shows.json", {cache: "no-cache"}).then(r => r.json()).catch(() => ({shows: []}))
+]).then(([t, b, vs]) => {
+  venueShows = vs.shows || [];
+  // Venue calendars also catch your bands whose own sites can't be read (Fruition, Boot Juice...).
+  const have = new Set((t.tours || []).map(s => s.band + "|" + s.day));
+  const fromVenues = venueShows.filter(s => s.band && !have.has(s.band + "|" + s.day))
+    .map(s => ({band: s.band, day: s.day, venue: s.venue, city: s.town, state: s.state, with: [], event: s.act.toLowerCase().replace(/[^a-z]/g, "") === s.band.toLowerCase().replace(/[^a-z]/g, "") ? "" : s.act}));
+  tours = [...(t.tours || []), ...fromVenues].sort((a, b) => a.day.localeCompare(b.day));
   bands = (b.bands || []).map(x => x.name);
   $("#updated").textContent = "Last checked " + new Date(t.updated).toLocaleDateString("en-US", {weekday: "long", month: "short", day: "numeric"}) + ".";
   renderBands(); all();

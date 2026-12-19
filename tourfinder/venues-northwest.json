@@ -1,28 +1,247 @@
 {
  "_how": "Joe's Northwest venues. calendar = how the venue's own site lists shows. status: readable = we can read it; blocked = the site refuses automated reads; check = not looked at yet.",
  "venues": [
-  {"name": "The Get Down", "town": "Portland, OR", "site": "https://www.thegetdownpdx.com", "calendar": "Tixr (event data in the page)", "status": "readable"},
-  {"name": "Revolution Hall", "town": "Portland, OR", "site": "https://www.revolutionhall.com", "calendar": "Etix list in the page", "status": "readable"},
-  {"name": "Mississippi Studios", "town": "Portland, OR", "site": "https://www.mississippistudios.com", "calendar": "Etix list in the page", "status": "readable"},
-  {"name": "Aladdin Theater", "town": "Portland, OR", "site": "https://www.aladdin-theater.com", "calendar": "Etix list in the page", "status": "readable"},
-  {"name": "Wonder Ballroom", "town": "Portland, OR", "site": "https://www.wonderballroom.com", "calendar": "Etix (Rockhouse site)", "status": "readable"},
-  {"name": "Laurelthirst Public House", "town": "Portland, OR", "site": "https://www.laurelthirst.com", "calendar": "", "status": "check", "note": "Site didn't answer; try without www."},
-  {"name": "The Goodfoot", "town": "Portland, OR", "site": "https://www.thegoodfoot.com", "calendar": "", "status": "blocked", "note": "Site refuses automated reads; use a poster screenshot."},
-  {"name": "Stumptown Music Hall", "town": "Portland, OR", "site": "https://www.stumptownmusichall.com", "calendar": "", "status": "check", "note": "New hall; Joe said 'Stumptown' - confirm this is the one."},
-  {"name": "Crystal Ballroom", "town": "Portland, OR", "site": "https://www.mcmenamins.com/crystal-ballroom", "calendar": "McMenamins events", "status": "readable"},
-  {"name": "Mission Theater", "town": "Portland, OR", "site": "https://www.mcmenamins.com/mission-theater", "calendar": "McMenamins events", "status": "readable"},
-  {"name": "Edgefield", "town": "Troutdale, OR", "site": "https://www.mcmenamins.com/edgefield", "calendar": "McMenamins events", "status": "readable"},
-  {"name": "Grand Lodge", "town": "Forest Grove, OR", "site": "https://www.mcmenamins.com/grand-lodge", "calendar": "McMenamins events", "status": "readable"},
-  {"name": "The Ruins", "town": "Hood River, OR", "site": "https://www.theruins.org", "calendar": "Wix events (some Eventbrite)", "status": "readable"},
-  {"name": "Double Mountain", "town": "Hood River, OR", "site": "https://www.doublemountainbrewery.com", "calendar": "WordPress events calendar", "status": "readable"},
-  {"name": "Trout Lake Hall", "town": "Trout Lake, WA", "site": "https://www.troutlakehall.com", "calendar": "Event calendar app on Squarespace", "status": "readable"},
-  {"name": "Hayden Homes Amphitheater", "town": "Bend, OR", "site": "https://www.bendconcerts.com", "calendar": "Webflow page, Ticketmaster links", "status": "readable"},
-  {"name": "Volcanic Theatre Pub", "town": "Bend, OR", "site": "https://www.volcanictheatrepub.com", "calendar": "Tixr (event data in the page)", "status": "readable"},
-  {"name": "The Belfry", "town": "Sisters, OR", "site": "https://www.belfryevents.com", "calendar": "WordPress events calendar", "status": "readable"},
-  {"name": "WOW Hall", "town": "Eugene, OR", "site": "https://www.wowhall.org", "calendar": "WordPress events calendar, with style tags", "status": "readable"},
-  {"name": "McDonald Theatre", "town": "Eugene, OR", "site": "https://www.mcdonaldtheatre.com", "calendar": "", "status": "check"},
-  {"name": "Cuthbert Amphitheater", "town": "Eugene, OR", "site": "https://www.thecuthbert.com", "calendar": "", "status": "check", "note": "Page loads; calendar type not found yet (summer season)."},
-  {"name": "Britt Pavilion", "town": "Jacksonville, OR", "site": "https://www.britt.org", "calendar": "", "status": "check", "note": "Real site is britt.org; not allowed yet (summer season)."},
-  {"name": "Skyway Bar & Grill", "town": "Welches, OR", "site": "https://www.skywaybarandgrill.com", "calendar": "Google Calendar link", "status": "check"}
+  {
+   "name": "The Get Down",
+   "town": "Portland, OR",
+   "site": "https://www.thegetdownpdx.com",
+   "calendar": "Tixr (event data in the page)",
+   "status": "readable",
+   "feed": {
+    "type": "jsonld",
+    "url": "https://www.thegetdownpdx.com/"
+   }
+  },
+  {
+   "name": "Revolution Hall",
+   "town": "Portland, OR",
+   "site": "https://www.revolutionhall.com",
+   "calendar": "Etix list in the page",
+   "status": "readable",
+   "feed": {
+    "type": "etix",
+    "pages": [
+     "https://www.revolutionhall.com/",
+     "https://www.revolutionhall.com/page/2/",
+     "https://www.revolutionhall.com/page/3/",
+     "https://www.revolutionhall.com/page/4/",
+     "https://www.revolutionhall.com/page/5/",
+     "https://www.revolutionhall.com/page/6/"
+    ]
+   }
+  },
+  {
+   "name": "Mississippi Studios",
+   "town": "Portland, OR",
+   "site": "https://www.mississippistudios.com",
+   "calendar": "Etix list in the page",
+   "status": "readable",
+   "feed": {
+    "type": "etix",
+    "pages": [
+     "https://www.mississippistudios.com/"
+    ]
+   }
+  },
+  {
+   "name": "Aladdin Theater",
+   "town": "Portland, OR",
+   "site": "https://www.aladdin-theater.com",
+   "calendar": "Etix list in the page",
+   "status": "readable",
+   "feed": {
+    "type": "etix",
+    "pages": [
+     "https://www.aladdin-theater.com/"
+    ]
+   }
+  },
+  {
+   "name": "Wonder Ballroom",
+   "town": "Portland, OR",
+   "site": "https://www.wonderballroom.com",
+   "calendar": "Etix (Rockhouse site)",
+   "status": "readable",
+   "feed": {
+    "type": "etix",
+    "pages": [
+     "https://www.wonderballroom.com/events/"
+    ]
+   }
+  },
+  {
+   "name": "Laurelthirst Public House",
+   "town": "Portland, OR",
+   "site": "https://www.laurelthirst.com",
+   "calendar": "",
+   "status": "check",
+   "note": "Site didn't answer; try without www."
+  },
+  {
+   "name": "The Goodfoot",
+   "town": "Portland, OR",
+   "site": "https://www.thegoodfoot.com",
+   "calendar": "",
+   "status": "blocked",
+   "note": "Site refuses automated reads; use a poster screenshot."
+  },
+  {
+   "name": "Stumptown Music Hall",
+   "town": "Portland, OR",
+   "site": "https://www.stumptownmusichall.com",
+   "calendar": "",
+   "status": "check",
+   "note": "New hall; Joe said 'Stumptown' - confirm this is the one."
+  },
+  {
+   "name": "Crystal Ballroom",
+   "town": "Portland, OR",
+   "site": "https://www.crystalballroompdx.com",
+   "calendar": "McMenamins events",
+   "status": "readable",
+   "feed": {
+    "type": "etix",
+    "pages": [
+     "https://www.crystalballroompdx.com/events"
+    ]
+   }
+  },
+  {
+   "name": "Mission Theater",
+   "town": "Portland, OR",
+   "site": "https://www.mcmenamins.com/mission-theater",
+   "calendar": "McMenamins events",
+   "status": "readable",
+   "feed": {
+    "type": "mcmenamins",
+    "page": "https://www.mcmenamins.com/mission-theater"
+   }
+  },
+  {
+   "name": "Edgefield",
+   "town": "Troutdale, OR",
+   "site": "https://www.mcmenamins.com/edgefield",
+   "calendar": "McMenamins events",
+   "status": "readable",
+   "feed": {
+    "type": "mcmenamins",
+    "page": "https://www.mcmenamins.com/edgefield"
+   }
+  },
+  {
+   "name": "Grand Lodge",
+   "town": "Forest Grove, OR",
+   "site": "https://www.mcmenamins.com/grand-lodge",
+   "calendar": "McMenamins events",
+   "status": "readable",
+   "feed": {
+    "type": "mcmenamins",
+    "page": "https://www.mcmenamins.com/grand-lodge"
+   }
+  },
+  {
+   "name": "The Ruins",
+   "town": "Hood River, OR",
+   "site": "https://www.theruins.org",
+   "calendar": "Wix events (some Eventbrite)",
+   "status": "readable",
+   "feed": {
+    "type": "wixevents",
+    "page": "https://www.theruins.org/music-calendar"
+   }
+  },
+  {
+   "name": "Double Mountain",
+   "town": "Hood River, OR",
+   "site": "https://www.doublemountainbrewery.com",
+   "calendar": "WordPress events calendar",
+   "status": "readable",
+   "feed": {
+    "type": "ical",
+    "url": "https://doublemountainbrewery.com/events/hood-river/?ical=1"
+   }
+  },
+  {
+   "name": "Trout Lake Hall",
+   "town": "Trout Lake, WA",
+   "site": "https://www.troutlakehall.com",
+   "calendar": "Event calendar app on Squarespace",
+   "status": "readable",
+   "feed": {
+    "type": "eventcalendarapp",
+    "id": 10864,
+    "uuid": "26d7de9e-195e-41c3-abfc-0a17e6a79124"
+   }
+  },
+  {
+   "name": "Hayden Homes Amphitheater",
+   "town": "Bend, OR",
+   "site": "https://www.bendconcerts.com",
+   "calendar": "Webflow page, Ticketmaster links",
+   "status": "readable"
+  },
+  {
+   "name": "Volcanic Theatre Pub",
+   "town": "Bend, OR",
+   "site": "https://volcanictheatre.com",
+   "calendar": "Tixr (event data in the page)",
+   "status": "readable",
+   "feed": {
+    "type": "jsonld",
+    "url": "https://volcanictheatre.com/"
+   }
+  },
+  {
+   "name": "The Belfry",
+   "town": "Sisters, OR",
+   "site": "https://www.belfryevents.com",
+   "calendar": "WordPress events calendar",
+   "status": "readable",
+   "feed": {
+    "type": "tribe",
+    "site": "https://www.belfryevents.com"
+   }
+  },
+  {
+   "name": "WOW Hall",
+   "town": "Eugene, OR",
+   "site": "https://www.wowhall.org",
+   "calendar": "WordPress events calendar, with style tags",
+   "status": "readable",
+   "feed": {
+    "type": "tribe",
+    "site": "https://www.wowhall.org"
+   }
+  },
+  {
+   "name": "McDonald Theatre",
+   "town": "Eugene, OR",
+   "site": "https://www.mcdonaldtheatre.com",
+   "calendar": "",
+   "status": "check"
+  },
+  {
+   "name": "Cuthbert Amphitheater",
+   "town": "Eugene, OR",
+   "site": "https://www.thecuthbert.com",
+   "calendar": "",
+   "status": "check",
+   "note": "Page loads; calendar type not found yet (summer season)."
+  },
+  {
+   "name": "Britt Pavilion",
+   "town": "Jacksonville, OR",
+   "site": "https://www.britt.org",
+   "calendar": "",
+   "status": "check",
+   "note": "Real site is britt.org; not allowed yet (summer season)."
+  },
+  {
+   "name": "Skyway Bar & Grill",
+   "town": "Welches, OR",
+   "site": "https://www.skywaybarandgrill.com",
+   "calendar": "Google Calendar link",
+   "status": "check"
+  }
  ]
 }

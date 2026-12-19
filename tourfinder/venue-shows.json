@@ -1,0 +1,4212 @@
+{
+ "updated": "2026-12-19T23:52:54.470Z",
+ "report": {
+  "The Get Down": 24,
+  "Revolution Hall": 28,
+  "Mississippi Studios": 104,
+  "Aladdin Theater": 75,
+  "Wonder Ballroom": 28,
+  "Crystal Ballroom": 7,
+  "Mission Theater": 18,
+  "Edgefield": 45,
+  "Grand Lodge": 27,
+  "The Ruins": 10,
+  "Double Mountain": 1,
+  "Trout Lake Hall": 38,
+  "Volcanic Theatre Pub": 22,
+  "The Belfry": 10,
+  "WOW Hall": 25
+ },
+ "shows": [
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-19",
+   "time": "",
+   "act": "True Loves",
+   "url": "https://www.etix.com/ticket/p/38815767/true-loves-portland-aladdin-theater"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-19",
+   "time": "19:00",
+   "act": "Dickens Carolers",
+   "url": "https://www.mcmenamins.com/events/279143-dickens-carolers"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-19",
+   "time": "19:00",
+   "act": "Batwater Trio",
+   "url": "https://www.mcmenamins.com/events/279768-batwater-trio"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-19",
+   "time": "20:00",
+   "act": "The Talbott Brothers",
+   "url": "https://www.mcmenamins.com/events/279655-the-talbott-brothers"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2026-12-19",
+   "time": "19:00",
+   "act": "Dickens Carolers",
+   "url": "https://www.mcmenamins.com/events/279142-dickens-carolers"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2026-12-19",
+   "time": "19:30",
+   "act": "Arthur C. Lee",
+   "url": "https://www.mcmenamins.com/events/279791-arthur-c-lee"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-19",
+   "time": "",
+   "act": "Grass with Class featuring Band of Comerados",
+   "url": "https://www.etix.com/ticket/p/49320816/grass-with-class-featuring-band-of-comerados-portland-polaris-hall",
+   "styles": [
+    "bluegrass"
+   ]
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-19",
+   "time": "",
+   "act": "A Holiday Spectacular with Mitch & His Merry Melody Makers",
+   "url": "https://www.etix.com/ticket/p/59949944/a-holiday-spectacular-with-mitch-his-merry-melody-makers-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-19",
+   "time": "",
+   "act": "Snow Bar Chorale",
+   "url": "https://www.etix.com/ticket/p/57263739/sold-outsnow-bar-chorale-portland-revolution-hall"
+  },
+  {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2026-12-19",
+   "time": "19:00",
+   "act": "Never Come Down w/ Skillethead, NIGHT 2 (Standing) – Solstice Celebration!",
+   "url": "https://belfryevents.com/event/never-come-down-w-skillethead-night-2-standing-solstice-celebration/"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2026-12-19",
+   "time": "18:00",
+   "act": "Chicken $#!t Gamblers",
+   "url": "https://troutlakehall.eventcalendarapp.com/december-19-2026-10yr"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2026-12-19",
+   "time": "19:00",
+   "act": "Gizzy Nights - A Gizzmas Celebration",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/gizzy-nights-a-gizzmas-celebration-215796"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-20",
+   "time": "19:00",
+   "act": "Mark MacMinn",
+   "url": "https://www.mcmenamins.com/events/279769-mark-macminn"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-20",
+   "time": "",
+   "act": "The Shivas",
+   "url": "https://www.etix.com/ticket/p/91055154/the-shivas-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-20",
+   "time": "",
+   "act": "An Evening with Patterson Hood (of Drive-By Truckers)",
+   "url": "https://www.etix.com/ticket/p/30431441/an-evening-with-patterson-hood-of-driveby-truckers-portland-show-bar-at-revolution-hall"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2026-12-20",
+   "time": "19:00",
+   "act": "School of Rock: Rockin' Around the Holidays",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/school-of-rock-rockin-around-the-holidays-216080"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-21",
+   "time": "19:00",
+   "act": "Kris Deelane Full Moon Celebration Series",
+   "url": "https://www.mcmenamins.com/events/279770-kris-deelane-full-moon-celebration-series"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-21",
+   "time": "",
+   "act": "MAE.SUN 6th Annual Winter Solstice Party",
+   "url": "https://www.etix.com/ticket/p/78436853/maesun-6th-annual-winter-solstice-party-portland-mississippi-studios"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-22",
+   "time": "19:00",
+   "act": "Arbielle",
+   "url": "https://www.mcmenamins.com/events/279771-arbielle"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-23",
+   "time": "19:00",
+   "act": "Lexie",
+   "url": "https://www.mcmenamins.com/events/279772-lexie"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2026-12-23",
+   "time": "19:00",
+   "act": "Dickens Carolers",
+   "url": "https://www.mcmenamins.com/events/279141-dickens-carolers"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-24",
+   "time": "19:00",
+   "act": "Maurice Spencer",
+   "url": "https://www.mcmenamins.com/events/279773-maurice-spencer"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2026-12-24",
+   "time": "19:30",
+   "act": "Jet Black Pearl",
+   "url": "https://www.mcmenamins.com/events/279792-jet-black-pearl"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2026-12-25",
+   "time": "19:30",
+   "act": "Tracy Kim Duo",
+   "url": "https://www.mcmenamins.com/events/279793-tracy-kim-duo"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-26",
+   "time": "19:00",
+   "act": "Nicholas James & The Giant Peach",
+   "url": "https://www.mcmenamins.com/events/279774-nicholas-james-the-giant-peach"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2026-12-26",
+   "time": "19:30",
+   "act": "Kenny Lavitz",
+   "url": "https://www.mcmenamins.com/events/279794-kenny-lavitz"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2026-12-26",
+   "time": "16:30",
+   "act": "FREE! BARN BURNER: Contra Dance",
+   "url": "https://troutlakehall.eventcalendarapp.com/december-26-2026-dance"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-27",
+   "time": "19:00",
+   "act": "Darci Phoenix",
+   "url": "https://www.mcmenamins.com/events/279775-darci-phoenix"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-28",
+   "time": "19:00",
+   "act": "Steve Hale",
+   "url": "https://www.mcmenamins.com/events/279776-steve-hale"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2026-12-28",
+   "time": "17:00",
+   "act": "Riley Downing / Jess Clemons",
+   "url": "https://troutlakehall.eventcalendarapp.com/december-28-2026"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-29",
+   "time": "19:00",
+   "act": "Jet Black Pearl",
+   "url": "https://www.mcmenamins.com/events/279777-jet-black-pearl"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2026-12-29",
+   "time": "18:00",
+   "act": "Wintervention",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/wintervention-217003"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-30",
+   "time": "19:00",
+   "act": "Tony Smiley",
+   "url": "https://www.mcmenamins.com/events/279778-tony-smiley"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "",
+   "act": "Jenny Dont And The Spurs Cowboy Prom Nye 2026",
+   "url": "https://www.etix.com/ticket/p/40559385/jenny-dont-and-the-spurs-cowboy-prom-nye-2026-portland-aladdin-theater"
+  },
+  {
+   "venue": "Double Mountain",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "21:00",
+   "act": "Ring in 2027 with The West Coast Superstars!",
+   "url": "https://doublemountainbrewery.com/event/ring-in-2027-with-the-west-coast-superstars/"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "19:00",
+   "act": "New Year's Eve in the Winery",
+   "url": "https://www.mcmenamins.com/events/279779-new-years-eve-in-the-winery"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "20:00",
+   "act": "New Year’s Eve with My Siamese Twin",
+   "url": "https://www.mcmenamins.com/events/279432-new-years-eve-with-my-siamese-twin"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "19:00",
+   "act": "New Year's Eve with Garcia Birthday Band",
+   "url": "https://www.mcmenamins.com/events/278879-new-years-eve-with-garcia-birthday-band"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "",
+   "act": "The Macks",
+   "url": "https://www.etix.com/ticket/p/80232497/the-macks-portland-mississippi-studios"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "",
+   "act": "New Year's Eve with DJ Anjali and The Incredible Kid",
+   "url": "https://www.etix.com/ticket/p/49920507/new-years-eve-with-dj-anjali-and-the-incredible-kid-portland-polaris-hall"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "",
+   "act": "the Disco Biscuits Nye",
+   "url": "https://www.etix.com/ticket/p/95972752/sold-outthe-disco-biscuits-nye-portland-revolution-hall"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "",
+   "act": "NONBINARY GIRLFRIEND",
+   "url": "https://www.etix.com/ticket/p/38743141/nonbinary-girlfriend-portland-show-bar-at-revolution-hall"
+  },
+  {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "20:00",
+   "act": "New Years Eve with Kota Dosa",
+   "url": "https://belfryevents.com/event/new-years-eve-with-kota-dosa/"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "20:30",
+   "act": "The Motet: New Year's Eve",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/the-motet-new-year-s-eve-208944"
+  },
+  {
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "21:00",
+   "act": "NYE Party with Scott Pemberton O Theory",
+   "url": "https://www.theruins.org/event-details/nye-party-with-scott-pemberton-o-theory"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2026-12-31",
+   "time": "20:00",
+   "act": "Drag in the New Year with Never Come Down, Tradwife Stringband, Silk & Steel",
+   "url": "https://troutlakehall.eventcalendarapp.com/december-31-2026",
+   "styles": [
+    "bluegrass"
+   ]
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "21:00",
+   "act": "New Years Eve w/ MiMOSA and Goopsteppa",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/new-years-eve-w-mimosa-and-goopsteppa-213317"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2026-12-31",
+   "time": "20:00",
+   "act": "Dyke NYE 2027",
+   "url": "https://wowhall.org/event/dyke-night/"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-01",
+   "time": "19:00",
+   "act": "Reb Conner",
+   "url": "https://www.mcmenamins.com/events/280740-reb-conner"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-01",
+   "time": "19:30",
+   "act": "The McAllister Four All-Star Band",
+   "url": "https://www.mcmenamins.com/events/280724-the-mcallister-four-all-star-band"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-01",
+   "time": "",
+   "act": "Tezeta Band",
+   "url": "https://www.etix.com/ticket/p/50265931/tezeta-band-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-01",
+   "time": "",
+   "act": "The Disco Biscuits",
+   "url": "https://www.etix.com/ticket/p/55578509/the-disco-biscuits-portland-revolution-hall"
+  },
+  {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2027-01-01",
+   "time": "13:00",
+   "act": "The Beatles Mystical Experience- Live Beatles New Year’s Experience",
+   "url": "https://belfryevents.com/event/the-beatles-mystical-experience-live-beatles-new-years-experience/"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-01",
+   "time": "23:00",
+   "act": "DJ Brownie (of The Disco Biscuits)",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/dj-brownie-of-the-disco-biscuits--215105"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-01-01",
+   "time": "18:00",
+   "act": "New Years Party with the Sober Social Club",
+   "url": "https://wowhall.org/event/new-years-party-with-the-sober-social-club/"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-02",
+   "time": "19:00",
+   "act": "Mark Seymour",
+   "url": "https://www.mcmenamins.com/events/280741-mark-seymour"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-02",
+   "time": "18:00",
+   "act": "Acoustic Minds",
+   "url": "https://www.mcmenamins.com/events/281030-acoustic-minds"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-02",
+   "time": "19:30",
+   "act": "Mark MacMinn",
+   "url": "https://www.mcmenamins.com/events/280725-mark-macminn"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-02",
+   "time": "",
+   "act": "50 First Jokes",
+   "url": "https://www.etix.com/ticket/p/73176207/50-first-jokes-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-02",
+   "time": "",
+   "act": "The Disco Biscuits",
+   "url": "https://www.etix.com/ticket/p/30191515/the-disco-biscuits-portland-revolution-hall"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-03",
+   "time": "19:00",
+   "act": "Tracy Kim",
+   "url": "https://www.mcmenamins.com/events/280742-tracy-kim"
+  },
+  {
+   "venue": "Crystal Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-05",
+   "time": "",
+   "act": "Ninajirachis I Love My Computer And It Loves Me Tour",
+   "url": "https://www.etix.com/ticket/p/79209096/ninajirachis-i-love-my-computer-and-it-loves-me-tour-portland-mcmenamins-crystal-ballroom"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-06",
+   "time": "19:00",
+   "act": "Ben Larsen",
+   "url": "https://www.mcmenamins.com/events/280743-ben-larsen"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-06",
+   "time": "",
+   "act": "Info",
+   "url": "https://www.etix.com/ticket/p/47460859/join-or-diea-screening-and-conversation-about-democratic-participation-portland-revolution-hall"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-07",
+   "time": "19:00",
+   "act": "Kendall Lujan",
+   "url": "https://www.mcmenamins.com/events/280744-kendall-lujan"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-07",
+   "time": "19:30",
+   "act": "Mick Overman",
+   "url": "https://www.mcmenamins.com/events/280726-mick-overman"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-07",
+   "time": "",
+   "act": "Jacqueline Hyde (EP Release)",
+   "url": "https://www.etix.com/ticket/p/59417770/jacqueline-hyde-ep-release-portland-mississippi-studios"
+  },
+  {
+   "venue": "Crystal Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-08",
+   "time": "",
+   "act": "Battle Of The Mcmenamins Bands",
+   "url": "https://www.etix.com/ticket/p/55721675/battle-of-the-mcmenamins-bands-portland-mcmenamins-crystal-ballroom"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-08",
+   "time": "19:00",
+   "act": "Lucid Fusion",
+   "url": "https://www.mcmenamins.com/events/280865-lucid-fusion"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-08",
+   "time": "18:00",
+   "act": "Uncle Mary & The Juke Joint Revival",
+   "url": "https://www.mcmenamins.com/events/281033-uncle-mary-the-juke-joint-revival"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-08",
+   "time": "19:00",
+   "act": "Baz Moto",
+   "url": "https://www.mcmenamins.com/events/281032-baz-moto"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-08",
+   "time": "19:30",
+   "act": "Three for Silver",
+   "url": "https://www.mcmenamins.com/events/280727-three-for-silver"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-08",
+   "time": "",
+   "act": "Family Worship Center & White Lightning Co. (Album Release)",
+   "url": "https://www.etix.com/ticket/p/65563353/family-worship-center-white-lightning-coalbum-release-portland-mississippi-studios"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-01-08",
+   "time": "21:30",
+   "act": "Kawaii Rave",
+   "url": "https://wowhall.org/event/kawaii-rave/"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-09",
+   "time": "19:00",
+   "act": "Second Saturday Irish Night",
+   "url": "https://www.mcmenamins.com/events/280745-second-saturday-irish-night"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-09",
+   "time": "19:30",
+   "act": "RB and the Midnight Travelers",
+   "url": "https://www.mcmenamins.com/events/280728-rb-and-the-midnight-travelers"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-09",
+   "time": "",
+   "act": "Stomptown",
+   "url": "https://www.etix.com/ticket/p/92800626/stomptown-portland-polaris-hall"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-09",
+   "time": "",
+   "act": "Lil' Lilith Fair",
+   "url": "https://www.etix.com/ticket/p/69296420/lillilith-fair-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-09",
+   "time": "",
+   "act": "Dogs in a Pile",
+   "url": "https://www.etix.com/ticket/p/99668038/dogs-in-a-pile-portland-revolution-hall",
+   "band": "Dogs In A Pile"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-09",
+   "time": "",
+   "act": "80s Video Dance Attack: VJ Kittyrox Birthday Bash!",
+   "url": "https://www.etix.com/ticket/p/42412650/80s-video-dance-attackvj-kittyrox-birthday-bash-portland-show-bar-at-revolution-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-09",
+   "time": "20:00",
+   "act": "Eldridge Gravy & the Court Supreme",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/eldridge-gravy-the-court-supreme-214195"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-09",
+   "time": "",
+   "act": "Earlybirds Club &#8211; Hip-Hop &#038; R&#038;B Night",
+   "url": "https://www.etix.com/ticket/p/67299691/earlybirds-club-hiphop-rb-night-portland-wonder-ballroom"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-01-09",
+   "time": "18:30",
+   "act": "Metal 4 Meals III",
+   "url": "https://wowhall.org/event/metal-4-meals-iii/"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-10",
+   "time": "19:00",
+   "act": "Lewi Longmire",
+   "url": "https://www.mcmenamins.com/events/280746-lewi-longmire"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-10",
+   "time": "19:00",
+   "act": "Second Sunday Irish Session at Grand Lodge",
+   "url": "https://www.mcmenamins.com/events/280729-second-sunday-irish-session-at-grand-lodge"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-11",
+   "time": "",
+   "act": "Anna von Hausswolff: Iconoclasts Tour",
+   "url": "https://www.etix.com/ticket/p/32782327/annavonhausswolfficonoclasts-tour-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-12",
+   "time": "",
+   "act": "Low Bar Chorale",
+   "url": "https://www.etix.com/ticket/p/34599930/low-bar-chorale-portland-mississippi-studios"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-12",
+   "time": "",
+   "act": "Swirlies",
+   "url": "https://www.etix.com/ticket/p/68494828/swirlies-portland-polaris-hall"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-13",
+   "time": "",
+   "act": "Local Love Letter #32: Unspeakable Carnage",
+   "url": "https://www.etix.com/ticket/p/79948629/local-love-letter-32unspeakable-carnage-portland-mississippi-studios"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-01-13",
+   "time": "19:00",
+   "act": "RPA Academy Battle of the Bands",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/rpa-academy-battle-of-the-bands-217847"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-14",
+   "time": "",
+   "act": "Five For Fighting With String Quartet",
+   "url": "https://www.etix.com/ticket/p/93170768/five-for-fighting-with-string-quartet-portland-aladdin-theater"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-14",
+   "time": "19:00",
+   "act": "Sonny Hess",
+   "url": "https://www.mcmenamins.com/events/280748-sonny-hess"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-14",
+   "time": "19:30",
+   "act": "Pig Foot",
+   "url": "https://www.mcmenamins.com/events/280730-pig-foot"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-14",
+   "time": "",
+   "act": "Ismael Loutfi",
+   "url": "https://www.etix.com/ticket/p/75830664/ismael-loutfi-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-14",
+   "time": "18:00",
+   "act": "Zane Thomas Records a Special",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/zane-thomas-records-a-special-217846"
+  },
+  {
+   "venue": "Crystal Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-15",
+   "time": "",
+   "act": "Dj Meredith Marks Youcandancetour",
+   "url": "https://www.etix.com/ticket/p/73160997/dj-meredith-marks-youcandancetour-portland-mcmenamins-crystal-ballroom"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-15",
+   "time": "19:00",
+   "act": "A Town Called Home",
+   "url": "https://www.mcmenamins.com/events/280749-a-town-called-home"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-15",
+   "time": "18:00",
+   "act": "KJ Moore",
+   "url": "https://www.mcmenamins.com/events/280812-kj-moore"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-15",
+   "time": "19:30",
+   "act": "Andrew & Courtney's Mystery Box",
+   "url": "https://www.mcmenamins.com/events/280731-andrew-courtneys-mystery-box"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-15",
+   "time": "19:00",
+   "act": "Tanael Joachim",
+   "url": "https://www.mcmenamins.com/events/278563-tanael-joachim"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-15",
+   "time": "",
+   "act": "The Builders and the Butchers - 20th Anniversary of Debut Album",
+   "url": "https://www.etix.com/ticket/p/32301403/the-builders-and-the-butchers-20th-anniversary-of-debut-album-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-15",
+   "time": "20:00",
+   "act": "One Way Out",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/one-way-out-218422"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-16",
+   "time": "",
+   "act": "Alpha B Presents Doc Meets World",
+   "url": "https://www.etix.com/ticket/p/70445236/alpha-b-presents-doc-meets-world-portland-aladdin-theater"
+  },
+  {
+   "venue": "Crystal Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-16",
+   "time": "",
+   "act": "Decadent 80s Dance Party",
+   "url": "https://www.etix.com/ticket/p/66367677/decadent-80s-dance-party-portland-mcmenamins-crystal-ballroom"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-16",
+   "time": "19:00",
+   "act": "Batwater Trio",
+   "url": "https://www.mcmenamins.com/events/280750-batwater-trio"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-16",
+   "time": "19:30",
+   "act": "Lucid Fusion",
+   "url": "https://www.mcmenamins.com/events/280732-lucid-fusion"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-16",
+   "time": "",
+   "act": "Immersion",
+   "url": "https://www.etix.com/ticket/p/43710339/immersion-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-16",
+   "time": "",
+   "act": "Garcia Birthday Band",
+   "url": "https://www.etix.com/ticket/p/69058105/garcia-birthday-band-portland-revolution-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-16",
+   "time": "21:00",
+   "act": "D A N N Y",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/d-a-n-n-y-214760"
+  },
+  {
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2027-01-16",
+   "time": "19:00",
+   "act": "2000's Video Dance Attack",
+   "url": "https://www.theruins.org/event-details/2000s-video-dance-attack"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-01-16",
+   "time": "18:00",
+   "act": "Megan Alder & the Woods",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-16-2027"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-17",
+   "time": "",
+   "act": "True Widow",
+   "url": "https://www.etix.com/ticket/p/45431061/true-widow-portland-aladdin-theater"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-17",
+   "time": "19:00",
+   "act": "Mick Overman",
+   "url": "https://www.mcmenamins.com/events/280751-mick-overman"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-01-18",
+   "time": "17:00",
+   "act": "FREE! NFL Wild Card Game",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-18-2027"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-19",
+   "time": "",
+   "act": "The Magic Of 7",
+   "url": "https://www.etix.com/ticket/p/83449465/the-magic-of-7-portland-polaris-hall"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-19",
+   "time": "",
+   "act": "George Saunders With Keith Rosson",
+   "url": "https://www.etix.com/ticket/p/79543094/george-saunders-with-keith-rosson-portland-revolution-hall"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-20",
+   "time": "19:00",
+   "act": "Blair Borax",
+   "url": "https://www.mcmenamins.com/events/280752-blair-borax"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-20",
+   "time": "",
+   "act": "Carmen Christopher",
+   "url": "https://www.etix.com/ticket/p/89316186/carmen-christopher-portland-mississippi-studios"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-21",
+   "time": "19:00",
+   "act": "The Old Yellers",
+   "url": "https://www.mcmenamins.com/events/280753-the-old-yellers"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-21",
+   "time": "19:30",
+   "act": "Galen Clark",
+   "url": "https://www.mcmenamins.com/events/280733-galen-clark"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-21",
+   "time": "19:00",
+   "act": "44phantom",
+   "url": "https://www.mcmenamins.com/events/279388-44phantom"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-21",
+   "time": "",
+   "act": "Satsang",
+   "url": "https://www.etix.com/ticket/p/45761095/satsang-portland-mississippi-studios"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-21",
+   "time": "",
+   "act": "Tara Clerkin Trio",
+   "url": "https://www.etix.com/ticket/p/35763427/tara-clerkin-trio-portland-polaris-hall"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-22",
+   "time": "19:00",
+   "act": "Mad Love",
+   "url": "https://www.mcmenamins.com/events/280754-mad-love"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-22",
+   "time": "18:00",
+   "act": "Tony Smiley",
+   "url": "https://www.mcmenamins.com/events/280814-tony-smiley"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-22",
+   "time": "19:30",
+   "act": "Tracy Kim Duo",
+   "url": "https://www.mcmenamins.com/events/280734-tracy-kim-duo"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-22",
+   "time": "",
+   "act": "Angela Autumn",
+   "url": "https://www.etix.com/ticket/p/79070971/angela-autumn-portland-polaris-hall"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-22",
+   "time": "",
+   "act": "Taper's Choice",
+   "url": "https://www.etix.com/ticket/p/71666833/tapers-choice-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-22",
+   "time": "20:00",
+   "act": "Free Whenever & Midpak",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/free-whenever-midpak-218464"
+  },
+  {
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2027-01-22",
+   "time": "18:00",
+   "act": "Glitterfox",
+   "url": "https://www.theruins.org/event-details/glitterfox-3"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-23",
+   "time": "",
+   "act": "Brian Posehn",
+   "url": "https://www.etix.com/ticket/p/68708051/brian-posehn-portland-aladdin-theater"
+  },
+  {
+   "venue": "Crystal Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-23",
+   "time": "",
+   "act": "Super Diamond The San Francisco Neil Diamond Tribute",
+   "url": "https://www.etix.com/ticket/p/72741868/super-diamond-the-san-francisco-neil-diamond-tribute-portland-mcmenamins-crystal-ballroom"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-23",
+   "time": "19:00",
+   "act": "Andrew & Courtney's Mystery Box",
+   "url": "https://www.mcmenamins.com/events/280755-andrew-courtneys-mystery-box"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-23",
+   "time": "19:30",
+   "act": "Bottleneck Blues Band",
+   "url": "https://www.mcmenamins.com/events/280735-bottleneck-blues-band"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-23",
+   "time": "19:00",
+   "act": "Jakki and The Pink Smudge with Fatal Femmes",
+   "url": "https://www.mcmenamins.com/events/280984-jakki-and-the-pink-smudge-with-fatal-femmes"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-23",
+   "time": "",
+   "act": "80s New Wave Video Dance Attack: ALL REQUESTS!",
+   "url": "https://www.etix.com/ticket/p/44805600/80s-new-wave-video-dance-attackall-requests-portland-polaris-hall"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-23",
+   "time": "",
+   "act": "Youth Fountain",
+   "url": "https://www.etix.com/ticket/p/89518340/youth-fountain-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-23",
+   "time": "",
+   "act": "Pigs on the Wing: Beyond Pompeii",
+   "url": "https://www.etix.com/ticket/p/30492694/pigs-on-the-wingbeyond-pompeii-portland-revolution-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-23",
+   "time": "20:30",
+   "act": "Come Back To Earth: Mac Miller Live Band Tribute",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/come-back-to-earth-mac-miller-live-band-tribute-211846"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-01-23",
+   "time": "18:00",
+   "act": "BARN BURNER: Moon Music / Far Out West",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-23-2027"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-01-23",
+   "time": "20:00",
+   "act": "Satsang",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/satsang-205995"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-24",
+   "time": "19:00",
+   "act": "Galen Clark",
+   "url": "https://www.mcmenamins.com/events/280756-galen-clark"
+  },
+  {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2027-01-24",
+   "time": "19:00",
+   "act": "Max Gomez",
+   "url": "https://belfryevents.com/event/max-gomez/"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-01-24",
+   "time": "16:00",
+   "act": "FREE! Ben Larsen Sunday Residency",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-24-2027"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-01-24",
+   "time": "19:00",
+   "act": "Merkules",
+   "url": "https://wowhall.org/event/merkules/"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-25",
+   "time": "19:00",
+   "act": "Kris Deelane Full Moon Celebration Series",
+   "url": "https://www.mcmenamins.com/events/280757-kris-deelane-full-moon-celebration-series"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-01-25",
+   "time": "16:30",
+   "act": "FREE! NCAA Championship Game",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-25-2027"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-26",
+   "time": "",
+   "act": "Sam Burton",
+   "url": "https://www.etix.com/ticket/p/39215187/sam-burton-portland-mississippi-studios"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-27",
+   "time": "19:00",
+   "act": "Henry Ivie-Gardner",
+   "url": "https://www.mcmenamins.com/events/280758-henry-ivie-gardner"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-27",
+   "time": "",
+   "act": "Pocket",
+   "url": "https://www.etix.com/ticket/p/93703921/pocket-portland-mississippi-studios"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-01-27",
+   "time": "20:00",
+   "act": "FRUITION - SOMETHING MORE - THE FINAL TOUR w/ THE RAINBOW GIRLS",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/fruition-something-more-the-final-tour-w-the-rainbow-girls-205078",
+   "band": "Fruition"
+  },
+  {
+   "venue": "Crystal Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-28",
+   "time": "",
+   "act": "Fruition Something More",
+   "url": "https://www.etix.com/ticket/p/64136373/fruition-something-more-portland-mcmenamins-crystal-ballroom",
+   "band": "Fruition"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-28",
+   "time": "19:00",
+   "act": "Erin Corzine",
+   "url": "https://www.mcmenamins.com/events/280759-erin-corzine"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-28",
+   "time": "19:30",
+   "act": "Tony Smiley",
+   "url": "https://www.mcmenamins.com/events/280736-tony-smiley"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-28",
+   "time": "",
+   "act": "Death Valley Girls",
+   "url": "https://www.etix.com/ticket/p/75518166/death-valley-girls-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-28",
+   "time": "",
+   "act": "Zach Seabaugh",
+   "url": "https://www.etix.com/ticket/p/89263448/zach-seabaugh-portland-show-bar-at-revolution-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-28",
+   "time": "20:00",
+   "act": "Champagne Bubblebath",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/champagne-bubblebath-213475"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-01-28",
+   "time": "18:00",
+   "act": "Ben Parker Campfire Sessions",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-28-2027"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-01-28",
+   "time": "20:00",
+   "act": "Greylan James - Wedding Season",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/greylan-james-wedding-season-218825"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-01-28",
+   "time": "20:00",
+   "act": "Effin",
+   "url": "https://wowhall.org/event/effin/"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-29",
+   "time": "",
+   "act": "Dina Martina",
+   "url": "https://www.etix.com/ticket/p/83189114/dina-martina-portland-aladdin-theater"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-29",
+   "time": "19:00",
+   "act": "The Pete Krebs Trio",
+   "url": "https://www.mcmenamins.com/events/280760-the-pete-krebs-trio"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-29",
+   "time": "19:00",
+   "act": "The Fourth Friday Square Dance",
+   "url": "https://www.mcmenamins.com/events/281043-the-fourth-friday-square-dance"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-29",
+   "time": "19:30",
+   "act": "Ships to Roam",
+   "url": "https://www.mcmenamins.com/events/280737-ships-to-roam"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-29",
+   "time": "",
+   "act": "Port Velvet",
+   "url": "https://www.etix.com/ticket/p/59021946/port-velvet-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-29",
+   "time": "",
+   "act": "Willamette Week's Funniest Five",
+   "url": "https://www.etix.com/ticket/p/68958539/willamette-weeks-funniest-five-portland-revolution-hall"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-29",
+   "time": "",
+   "act": "locked On Blazers Live Podcast",
+   "url": "https://www.etix.com/ticket/p/86641653/sold-outlocked-on-blazers-live-podcast-portland-show-bar-at-revolution-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-29",
+   "time": "21:00",
+   "act": "The Sponges & SkiiTour",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/the-sponges-skiitour-217305"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-01-29",
+   "time": "16:00",
+   "act": "Date Night with special guest Chef Bird Creek Provisions",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-29-2027"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-30",
+   "time": "",
+   "act": "Bonnie Princebilly Night 1",
+   "url": "https://www.etix.com/ticket/p/68309465/bonnie-princebilly-night-1-portland-aladdin-theater"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-30",
+   "time": "18:00",
+   "act": "Cosmic Tripster Clubhouse",
+   "url": "https://www.mcmenamins.com/events/281014-cosmic-tripster-clubhouse"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-30",
+   "time": "19:00",
+   "act": "The Mood Swings",
+   "url": "https://www.mcmenamins.com/events/280761-the-mood-swings"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-30",
+   "time": "19:30",
+   "act": "Malderine & Chester's Revival",
+   "url": "https://www.mcmenamins.com/events/280738-malderine-chesters-revival"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-30",
+   "time": "",
+   "act": "Bachapalooza 2027",
+   "url": "https://www.mcmenamins.com/events/280985-bachapalooza-2027"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-30",
+   "time": "",
+   "act": "Cytrus",
+   "url": "https://www.etix.com/ticket/p/34248095/cytrus-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-30",
+   "time": "",
+   "act": "Bad Suns - Disappear Here: A Ten Year Celebration",
+   "url": "https://www.etix.com/ticket/p/33087462/bad-suns-disappear-herea-ten-year-celebration-portland-revolution-hall"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-01-30",
+   "time": "18:00",
+   "act": "Dolly & Friends with Honey Jays",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-30-2027"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-01-30",
+   "time": "20:00",
+   "act": "Lotus w/ Michael Wilbur (of Moon Hooch)",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/lotus-w-michael-wilbur-of-moon-hooch--210615"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-31",
+   "time": "",
+   "act": "Bonnie Princebilly Night 2",
+   "url": "https://www.etix.com/ticket/p/66870556/bonnie-princebilly-night-2-portland-aladdin-theater"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-31",
+   "time": "19:00",
+   "act": "Sav",
+   "url": "https://www.mcmenamins.com/events/280762-sav"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-31",
+   "time": "",
+   "act": "Sama Dams",
+   "url": "https://www.etix.com/ticket/p/77003683/sama-dams-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-31",
+   "time": "",
+   "act": "Lotus",
+   "url": "https://www.etix.com/ticket/p/30403873/lotus-portland-revolution-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-31",
+   "time": "20:00",
+   "act": "Talib Kweli",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/talib-kweli-218341"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-01-31",
+   "time": "16:00",
+   "act": "FREE! AFC Championship Game",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-31-2027"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-01-31",
+   "time": "20:00",
+   "act": "Twin Fin",
+   "url": "https://wowhall.org/event/twin-fin/"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-02-01",
+   "time": "19:30",
+   "act": "Alien Ant Farm",
+   "url": "https://wowhall.org/event/alien-ant-farm/"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-02",
+   "time": "",
+   "act": "Science On Tapthe Counting Of Crows",
+   "url": "https://www.etix.com/ticket/p/55592168/science-on-tapthe-counting-of-crows-portland-aladdin-theater"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-03",
+   "time": "",
+   "act": "Falco Book Play Jerry Garcia",
+   "url": "https://www.etix.com/ticket/p/84384147/falco-book-play-jerry-garcia-portland-aladdin-theater",
+   "styles": [
+    "jam"
+   ]
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-03",
+   "time": "",
+   "act": "Elephant Stone",
+   "url": "https://www.etix.com/ticket/p/92795681/elephant-stone-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-03",
+   "time": "",
+   "act": "Celebrating the 100th Birthday of Stan Getz and Antonio Carlos Jobim",
+   "url": "https://www.etix.com/ticket/p/54210181/celebrating-the-100th-birthday-of-stan-getz-and-antonio-carlos-jobim-portland-revolution-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-03",
+   "time": "20:00",
+   "act": "Honeybear",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/honeybear-216223"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-03",
+   "time": "",
+   "act": "Rare Americans – Welcome to Crooked City Tour",
+   "url": "https://www.etix.com/ticket/p/74129427/rare-americans-welcome-to-crooked-city-tour-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-04",
+   "time": "",
+   "act": "The Piano Guys",
+   "url": "https://www.etix.com/ticket/p/48937056/the-piano-guys-portland-keller-auditorium-"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-04",
+   "time": "",
+   "act": "Winona Fighter Is Brutal Extremely Underratedthe Tour",
+   "url": "https://www.etix.com/ticket/p/94290671/winona-fighter-is-brutal-extremely-underratedthe-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-04",
+   "time": "",
+   "act": "Pratt & Moody - 2027 Tour",
+   "url": "https://www.etix.com/ticket/p/68264366/pratt-moody-2027-tour-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-04",
+   "time": "",
+   "act": "Brandy Clark: Take Flight World Tour",
+   "url": "https://www.etix.com/ticket/p/88534334/brandy-clarktake-flight-world-tour-portland-revolution-hall"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-02-04",
+   "time": "20:00",
+   "act": "Falco & Book Play Jerry",
+   "url": "https://wowhall.org/event/travis-book-andy-falco-play-jerry/",
+   "styles": [
+    "jam"
+   ]
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-05",
+   "time": "",
+   "act": "Legendskeola Beamer Henry Kaponowith Moanalani Beamerhula",
+   "url": "https://www.etix.com/ticket/p/97553913/legendskeola-beamer-henry-kaponowith-moanalani-beamerhula-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-05",
+   "time": "",
+   "act": "Peter Bradley Adams",
+   "url": "https://www.etix.com/ticket/p/61929359/peter-bradley-adams-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-05",
+   "time": "",
+   "act": "Michael Shannon & Jason Narducy and Friends play R.E.M.’s Document",
+   "url": "https://www.etix.com/ticket/p/81350965/michael-shannon-jason-narducy-and-friends-play-rems-document-portland-revolution-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-05",
+   "time": "20:00",
+   "act": "North Mississippi Allstars",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/north-mississippi-allstars-213635"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-02-05",
+   "time": "18:00",
+   "act": "BARN BURNER: SuperWave",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-5-2027"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-02-05",
+   "time": "20:00",
+   "act": "Riot Ten",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/riot-ten-216094"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-05",
+   "time": "",
+   "act": "Whitey Morgan and the 78s",
+   "url": "https://www.etix.com/ticket/p/66286427/whiteymorgan-and-the-78s-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-06",
+   "time": "",
+   "act": "Taken By The Sky Fleetwood Mac Tributerumours 50th Anniversary",
+   "url": "https://www.etix.com/ticket/p/54642823/taken-by-the-sky-fleetwood-mac-tributerumours-50th-anniversary-portland-aladdin-theater"
+  },
+  {
+   "venue": "Crystal Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-06",
+   "time": "",
+   "act": "Garcia Birthday Band 4th Annual Celebration Of The Grateful Dead 1968 Concerts",
+   "url": "https://www.etix.com/ticket/p/65510837/garcia-birthday-band-4th-annual-celebration-of-the-grateful-dead-1968-concerts-portland-mcmenamins-crystal-ballroom",
+   "styles": [
+    "jam"
+   ]
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-06",
+   "time": "19:30",
+   "act": "Blaize Jenkins Grolixes Wills Van Doorn Twistur",
+   "url": "https://www.mcmenamins.com/events/280680-indie-rock-night-a-fundraiser-for-pirc"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-06",
+   "time": "",
+   "act": "The Sheepdogs - Out All Night Tour",
+   "url": "https://www.etix.com/ticket/p/73766197/the-sheepdogs-out-all-night-tour-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-06",
+   "time": "",
+   "act": "Michael Shannon & Jason Narducy and Friends play R.E.M.’s Document",
+   "url": "https://www.etix.com/ticket/p/56319253/michael-shannon-jason-narducy-and-friends-play-rems-document-portland-revolution-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-06",
+   "time": "22:00",
+   "act": "\"Dumb\" Nathan Fielder Rave",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/-dumb-nathan-fielder-rave-218042"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-06",
+   "time": "",
+   "act": "The 2027 Portland Mardi Gras Ball",
+   "url": "https://www.etix.com/ticket/p/51400986/the-2027-portland-mardi-gras-ball-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-07",
+   "time": "",
+   "act": "Watch What Crappensin The Mix Tour",
+   "url": "https://www.etix.com/ticket/p/70423694/watch-what-crappensin-the-mix-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-07",
+   "time": "",
+   "act": "Jeremiah Coughlan’s Super Cool Sunday Live Special Taping",
+   "url": "https://www.etix.com/ticket/p/69253819/jeremiah-coughlans-super-cool-sunday-live-special-taping-portland-mississippi-studios"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-02-07",
+   "time": "17:00",
+   "act": "FREE! Open Mic Night",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-7-2027"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-02-07",
+   "time": "20:00",
+   "act": "Moontricks",
+   "url": "https://wowhall.org/event/moontricks/"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-09",
+   "time": "",
+   "act": "Broken Compass",
+   "url": "https://www.etix.com/ticket/p/62354724/broken-compass-portland-mississippi-studios",
+   "band": "Broken Compass Bluegrass"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-09",
+   "time": "",
+   "act": "Wolves In The Throne Room",
+   "url": "https://www.etix.com/ticket/p/55643425/wolves-in-the-throne-room-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-10",
+   "time": "",
+   "act": "Jess Williamson",
+   "url": "https://www.etix.com/ticket/p/96546512/jess-williamson-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-10",
+   "time": "",
+   "act": "Brainstory",
+   "url": "https://www.etix.com/ticket/p/75180596/brainstory-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-10",
+   "time": "",
+   "act": "Richard Thompson & Band",
+   "url": "https://www.etix.com/ticket/p/47815560/richard-thompson-band-portland-revolution-hall"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-02-10",
+   "time": "20:00",
+   "act": "Broken Compass",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/broken-compass-218176",
+   "band": "Broken Compass Bluegrass"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-11",
+   "time": "",
+   "act": "Robbie Fulks, Rhett Miller & Tift Merritt: \"True Songs and Tall Tales\" Tour",
+   "url": "https://www.etix.com/ticket/p/36147491/robbie-fulksrhett-miller-tift-merritttrue-songs-and-tall-talestour-portland-revolution-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-11",
+   "time": "19:00",
+   "act": "Sideboob (Night 1 - All Ages)",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/sideboob-night-1-all-ages--217970"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-12",
+   "time": "",
+   "act": "Los Lobos",
+   "url": "https://www.etix.com/ticket/p/70698019/los-lobos-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-12",
+   "time": "19:00",
+   "act": "Wanted! The Outlaws",
+   "url": "https://www.mcmenamins.com/events/281042-wanted-the-outlaws",
+   "styles": [
+    "americana"
+   ]
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-12",
+   "time": "",
+   "act": "Ages and Ages",
+   "url": "https://www.etix.com/ticket/p/59294158/ages-and-ages-portland-polaris-hall"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-12",
+   "time": "",
+   "act": "Aaron Chen",
+   "url": "https://www.etix.com/ticket/p/63983917/aaron-chen-portland-revolution-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-12",
+   "time": "21:00",
+   "act": "Sideboob (Night 2 - 21+)",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/sideboob-night-2-21--217975"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-02-12",
+   "time": "18:00",
+   "act": "Mariee Siou / Tispur",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-12-2027"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-02-12",
+   "time": "20:00",
+   "act": "Robbie Fulks, Tift Merritt & Rhett Miller",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/robbie-fulks-tift-merritt-rhett-miller-217755"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-02-12",
+   "time": "20:00",
+   "act": "Broken Compass",
+   "url": "https://wowhall.org/event/broken-compass/",
+   "band": "Broken Compass Bluegrass",
+   "styles": [
+    "bluegrass"
+   ]
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-13",
+   "time": "",
+   "act": "Los Lobos",
+   "url": "https://www.etix.com/ticket/p/36455150/los-lobos-portland-aladdin-theater"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-02-13",
+   "time": "14:00",
+   "act": "Grand Lodge Wine Social",
+   "url": "https://www.mcmenamins.com/events/280785-grand-lodge-wine-social"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-13",
+   "time": "",
+   "act": "Generacion Suicida",
+   "url": "https://www.etix.com/ticket/p/41286494/generacion-suicida-portland-polaris-hall"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-13",
+   "time": "",
+   "act": "Frankie Quiñones - Good Vibes Only Tour",
+   "url": "https://www.etix.com/ticket/p/47279703/frankie-qui"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-02-13",
+   "time": "18:00",
+   "act": "❤️ SIDEBOOB). Galentine’s ❤️",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-13-2027"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-14",
+   "time": "",
+   "act": "Colin Mochrie Friends Valentines Day Show",
+   "url": "https://www.etix.com/ticket/p/73375478/colin-mochrie-friends-valentines-day-show-portland-aladdin-theater"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-02-14",
+   "time": "19:00",
+   "act": "Second Sunday Irish Session at Grand Lodge",
+   "url": "https://www.mcmenamins.com/events/280132-second-sunday-irish-session-at-grand-lodge"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-02-14",
+   "time": "15:00",
+   "act": "FREE! Super Bowl Party!",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-14-2027"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-15",
+   "time": "",
+   "act": "Aubory Bugg",
+   "url": "https://www.etix.com/ticket/p/80560698/aubory-bugg-portland-polaris-hall"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-15",
+   "time": "",
+   "act": "Andrea Gibson’s Love Letter from the Afterlife",
+   "url": "https://www.etix.com/ticket/p/41119896/andrea-gibsons-love-letter-from-the-afterlife-portland-revolution-hall"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-16",
+   "time": "",
+   "act": "Maniathe Abba Tribute",
+   "url": "https://www.etix.com/ticket/p/64714422/maniathe-abba-tribute-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-16",
+   "time": "",
+   "act": "Bold Voices: Alberga & Beethoven",
+   "url": "https://www.etix.com/ticket/p/72924617/bold-voicesalberga-beethoven-portland-polaris-hall"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-16",
+   "time": "",
+   "act": "Andrea Gibson’s Love Letter from the Afterlife",
+   "url": "https://www.etix.com/ticket/p/87407069/andrea-gibsons-love-letter-from-the-afterlife-portland-revolution-hall"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-17",
+   "time": "",
+   "act": "Joan Osborne Relish Live",
+   "url": "https://www.etix.com/ticket/p/65530668/joan-osborne-relish-live-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-17",
+   "time": "",
+   "act": "Local Love Letter #33: Queen Rodeo",
+   "url": "https://www.etix.com/ticket/p/66081032/local-love-letter-33queen-rodeo-portland-mississippi-studios"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-02-17",
+   "time": "20:00",
+   "act": "Reverend Horton Heat",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/reverend-horton-heat-210194"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-18",
+   "time": "",
+   "act": "Kendall Lujan (Album Release)",
+   "url": "https://www.etix.com/ticket/p/87872087/kendall-lujan-album-release-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2027-02-18",
+   "time": "18:00",
+   "act": "Eddie 9V",
+   "url": "https://www.theruins.org/event-details/eddie-9v-2"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-19",
+   "time": "",
+   "act": "Ladysmith Black Mambazo",
+   "url": "https://www.etix.com/ticket/p/80770165/ladysmith-black-mambazo-portland-aladdin-theater"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-19",
+   "time": "",
+   "act": "Trampled By Turtles",
+   "url": "https://www.etix.com/ticket/p/33865479/trampled-by-turtles-portland-crystal-ballroom-"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-19",
+   "time": "",
+   "act": "Kami Kehoe - Love Is A Weapon Tour 2027",
+   "url": "https://www.etix.com/ticket/p/89187849/kami-kehoe-love-is-a-weapon-tour-2027-portland-polaris-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-19",
+   "time": "21:00",
+   "act": "Super Future (Night 1)",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/super-future-2-nights-2-19-2-20--217100"
+  },
+  {
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2027-02-19",
+   "time": "18:00",
+   "act": "Garcia Birthday Band (Night One of Two)",
+   "url": "https://www.theruins.org/event-details/garcia-birthday-band-night-one-of-two"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-02-19",
+   "time": "18:00",
+   "act": "FREE! Abrazo with Nick Jaina",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-19-2027"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-19",
+   "time": "",
+   "act": "THE MOVEMENT TOUR: WINTER 2027",
+   "url": "https://www.etix.com/ticket/p/52972807/the-movement-tourwinter-2027-portland-wonder-ballroom"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-02-19",
+   "time": "20:00",
+   "act": "Sons of Cream",
+   "url": "https://wowhall.org/event/sons-of-cream/"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-20",
+   "time": "",
+   "act": "Jason Cheny",
+   "url": "https://www.etix.com/ticket/p/78645905/jason-cheny-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-20",
+   "time": "19:00",
+   "act": "Alt Bloom",
+   "url": "https://www.mcmenamins.com/events/279440-alt-bloom"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-20",
+   "time": "",
+   "act": "Ryan Conner",
+   "url": "https://www.etix.com/ticket/p/47998328/ryan-conner-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2027-02-20",
+   "time": "19:00",
+   "act": "Oregon Fryer with The Smoke Drifters",
+   "url": "https://belfryevents.com/event/oregon-fryer-with-smoke-drifters-2/"
+  },
+  {
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2027-02-20",
+   "time": "18:00",
+   "act": "Garcia Birthday Band (Night Two of Two)",
+   "url": "https://www.theruins.org/event-details/garcia-birthday-band-night-two-of-two"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-02-20",
+   "time": "20:00",
+   "act": "N2N + DJ Soup",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/n2n-dj-soup-217845"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-21",
+   "time": "",
+   "act": "Rescheduled To 21927ladysmith Black Mambazo",
+   "url": "https://www.etix.com/ticket/p/75251922/rescheduled-to-21927ladysmith-black-mambazo-portland-aladdin-theater"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-21",
+   "time": "",
+   "act": "Mike Gordon",
+   "url": "https://www.etix.com/ticket/p/88596530/mike-gordon-portland-crystal-ballroom-"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-21",
+   "time": "",
+   "act": "Blu & Khrysis / R.A.P. Ferreira",
+   "url": "https://www.etix.com/ticket/p/41302365/blu-khrysis-rapferreira-portland-mississippi-studios"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-23",
+   "time": "",
+   "act": "Powerplant",
+   "url": "https://www.etix.com/ticket/p/49245439/powerplant-portland-polaris-hall"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-24",
+   "time": "",
+   "act": "An Evening with Low Cut Connie (SOLO)",
+   "url": "https://www.etix.com/ticket/p/76985740/an-evening-with-low-cut-connie-solo-portland-mississippi-studios"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-25",
+   "time": "",
+   "act": "Leroy From the North",
+   "url": "https://www.etix.com/ticket/p/73485614/leroy-from-the-north-portland-mississippi-studios"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-26",
+   "time": "",
+   "act": "Marian Hill Act Twothe Tour",
+   "url": "https://www.etix.com/ticket/p/57112182/marian-hill-act-twothe-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-26",
+   "time": "19:00",
+   "act": "Grieves",
+   "url": "https://www.mcmenamins.com/events/279997-grieves"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-26",
+   "time": "",
+   "act": "Sparklmami",
+   "url": "https://www.etix.com/ticket/p/64371383/sparklmami-portland-mississippi-studios"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-26",
+   "time": "",
+   "act": "HOT FREAKS - SOFT BODY TOUR",
+   "url": "https://www.etix.com/ticket/p/79230493/hot-freaks-soft-body-tour-portland-polaris-hall"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-02-26",
+   "time": "18:00",
+   "act": "Damien Jurado and Alela Diane",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-26-2027"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-02-26",
+   "time": "20:00",
+   "act": "CODEFENDANTS + Jakob Nowell and THE CASTLE",
+   "url": "https://wowhall.org/event/codefendants-nowell-castle/"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-27",
+   "time": "",
+   "act": "Glove Special Sauce Yeahits That Easy 30th Anniversary Tour",
+   "url": "https://www.etix.com/ticket/p/36069643/glove-special-sauce-yeahits-that-easy-30th-anniversary-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-27",
+   "time": "",
+   "act": "Cut Worms",
+   "url": "https://www.etix.com/ticket/p/72747116/cut-worms-portland-polaris-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-27",
+   "time": "21:00",
+   "act": "ONHELL + Friends Throw a Party",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/onhell-friends-throw-a-party-217849"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-02-27",
+   "time": "18:00",
+   "act": "Damien Jurado and Alela Diane",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-27-2027"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-02-27",
+   "time": "20:00",
+   "act": "CODEFENDANTS + Jakob Nowell and THE CASTLE",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/codefendants-jakob-nowell-and-the-castle-212551"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-27",
+   "time": "",
+   "act": "VALLEY &#8211; Do You Need to Be Entertained Tour",
+   "url": "https://www.etix.com/ticket/p/43112266/valley-do-you-need-to-be-entertained-tour-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-02-28",
+   "time": "16:00",
+   "act": "FREE! Ben Larsen Sunday Residency",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-28-2027"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-28",
+   "time": "",
+   "act": "Jack Kays &#8211; Jack Kays And His Band",
+   "url": "https://www.etix.com/ticket/p/98634606/jackkaysjackkaysand-his-band-portland-wonder-ballroom"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-02-28",
+   "time": "12:00",
+   "act": "Golden: A K-Pop Kids Party",
+   "url": "https://wowhall.org/event/golden-kids-rave/"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-01",
+   "time": "",
+   "act": "Tommy Lefroy",
+   "url": "https://www.etix.com/ticket/p/59594240/tommy-lefroy-portland-mississippi-studios"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-02",
+   "time": "",
+   "act": "UPDATING",
+   "url": "https://www.etix.com/ticket/p/51088531/updating-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-02",
+   "time": "",
+   "act": "Claud and the Live Music",
+   "url": "https://www.etix.com/ticket/p/47231395/claud-and-the-live-music-portland-polaris-hall"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-02",
+   "time": "",
+   "act": "CAROLINE ROSE",
+   "url": "https://www.etix.com/ticket/p/88452422/caroline-rose-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-03",
+   "time": "",
+   "act": "Bonny Doon",
+   "url": "https://www.etix.com/ticket/p/84410515/bonny-doon-portland-mississippi-studios"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-04",
+   "time": "",
+   "act": "Lilly Hiatt & Trever M. Keith",
+   "url": "https://www.etix.com/ticket/p/92461949/lilly-hiatt-trever-mkeith-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2027-03-04",
+   "time": "19:00",
+   "act": "Boot Juice",
+   "url": "https://belfryevents.com/event/boot-juice/",
+   "band": "Boot Juice"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-05",
+   "time": "",
+   "act": "Vincent Lima",
+   "url": "https://www.etix.com/ticket/p/39308269/vincent-lima-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-05",
+   "time": "19:00",
+   "act": "Reality Gays Podcast",
+   "url": "https://www.mcmenamins.com/events/280219-reality-gays-podcast"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-05",
+   "time": "",
+   "act": "Darlingside",
+   "url": "https://www.etix.com/ticket/p/99773010/darlingside-portland-polaris-hall"
+  },
+  {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2027-03-05",
+   "time": "19:00",
+   "act": "The Brothers Reed",
+   "url": "https://belfryevents.com/event/the-brothers-reed/"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-03-05",
+   "time": "18:00",
+   "act": "The Lowest Pair",
+   "url": "https://troutlakehall.eventcalendarapp.com/march-5-2027"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-03-05",
+   "time": "08:00",
+   "act": "Beach Weather",
+   "url": "https://wowhall.org/event/beach-weather/"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-06",
+   "time": "",
+   "act": "Michael Kosta",
+   "url": "https://www.etix.com/ticket/p/41256109/michael-kosta-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-06",
+   "time": "",
+   "act": "Bobby Rush: An Intimate Night of Stories & Songs",
+   "url": "https://www.etix.com/ticket/p/86110925/bobby-rushan-intimate-night-of-stories-songs-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2027-03-06",
+   "time": "18:00",
+   "act": "Hood River Winter Pride Concert, feat. Boot Juice",
+   "url": "https://www.theruins.org/event-details/hood-river-winter-pride-concert-feat-boot-juice",
+   "band": "Boot Juice"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-03-06",
+   "time": "18:00",
+   "act": "Sparrow Smith & the Resonant Rogues",
+   "url": "https://troutlakehall.eventcalendarapp.com/march-6-2027"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-06",
+   "time": "",
+   "act": "strongboi headline tour 2027",
+   "url": "https://www.etix.com/ticket/p/75589203/strongboi-headline-tour-2027-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-07",
+   "time": "",
+   "act": "Colemine Revue feat. Parlor Greens, Kendra Morris, & Taylor Williams",
+   "url": "https://www.etix.com/ticket/p/33320640/colemine-revue-featparlor-greenskendra-morristaylor-williams-portland-mississippi-studios"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-03-07",
+   "time": "17:00",
+   "act": "FREE! Open Mic Night",
+   "url": "https://troutlakehall.eventcalendarapp.com/march-7-2027"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-08",
+   "time": "19:00",
+   "act": "Biamp Portland Jazz Festival Presented by PDX Jazz Stumptown Sirens Jazz Orchestra",
+   "url": "https://www.mcmenamins.com/events/279176-biamp-portland-jazz-festival-presented-by-pdx-jazz-stumptown-sirens-jazz-orchestra"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-09",
+   "time": "",
+   "act": "Noah Gundersenrites Of Spring Tour Spring 2027",
+   "url": "https://www.etix.com/ticket/p/50293620/noah-gundersenrites-of-spring-tour-spring-2027-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-09",
+   "time": "",
+   "act": "Danielle Ponder - Everything Has Changed: The Tour",
+   "url": "https://www.etix.com/ticket/p/52316729/sold-outdanielle-ponder-everything-has-changedthe-tour-portland-mississippi-studios"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-10",
+   "time": "",
+   "act": "Holy Fawn",
+   "url": "https://www.etix.com/ticket/p/67958557/holy-fawn-portland-mississippi-studios"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-11",
+   "time": "",
+   "act": "Trish Toledo With The Charities",
+   "url": "https://www.etix.com/ticket/p/41230690/trish-toledo-with-the-charities-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-11",
+   "time": "",
+   "act": "The Body & Cel Genesis",
+   "url": "https://www.etix.com/ticket/p/59855681/the-body-cel-genesis-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-11",
+   "time": "20:00",
+   "act": "Surfer Girl - The Midnight Tour",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/surfer-girl-the-midnight-tour-209108"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-03-11",
+   "time": "18:00",
+   "act": "HARD PROMISES: The Songs of Tom Petty",
+   "url": "https://troutlakehall.eventcalendarapp.com/march-11-2027"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-12",
+   "time": "",
+   "act": "David Nihilltaking Tangents Tour",
+   "url": "https://www.etix.com/ticket/p/51834096/david-nihilltaking-tangents-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-12",
+   "time": "",
+   "act": "Christian Kuria: EAST TOUR",
+   "url": "https://www.etix.com/ticket/p/89304668/christian-kuriaeast-tour-portland-polaris-hall"
+  },
+  {
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2027-03-12",
+   "time": "19:00",
+   "act": "Shelby Means",
+   "url": "https://www.theruins.org/event-details/shelby-means"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-12",
+   "time": "",
+   "act": "Noah Rinker",
+   "url": "https://www.etix.com/ticket/p/44391279/noah-rinker-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-13",
+   "time": "",
+   "act": "Larry Carlton",
+   "url": "https://www.etix.com/ticket/p/97238538/larry-carlton-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-13",
+   "time": "",
+   "act": "COMBAT",
+   "url": "https://www.etix.com/ticket/p/99014938/combat-portland-polaris-hall"
+  },
+  {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2027-03-13",
+   "time": "19:00",
+   "act": "Five Pint Mary",
+   "url": "https://belfryevents.com/event/five-pint-mary/"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-03-13",
+   "time": "18:00",
+   "act": "The Last Revel",
+   "url": "https://troutlakehall.eventcalendarapp.com/march-13-2027"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-14",
+   "time": "",
+   "act": "40 Fingers",
+   "url": "https://www.etix.com/ticket/p/60927424/40-fingers-portland-aladdin-theater"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-03-14",
+   "time": "19:00",
+   "act": "Second Sunday Irish Session at Grand Lodge",
+   "url": "https://www.mcmenamins.com/events/280131-second-sunday-irish-session-at-grand-lodge"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-14",
+   "time": "",
+   "act": "REBOUNDER - The \"Downtown People\" Tour",
+   "url": "https://www.etix.com/ticket/p/63168005/rebounder-the-downtown-peopletour-portland-polaris-hall"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-03-14",
+   "time": "20:00",
+   "act": "Brant Bjork Trio - Westcoast Boogie",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/brant-bjork-trio-westcoast-boogie-218618"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-15",
+   "time": "",
+   "act": "Rio Romeo Personal Slot Machine Tour",
+   "url": "https://www.etix.com/ticket/p/98854992/rio-romeo-personal-slot-machine-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-15",
+   "time": "",
+   "act": "Ruby Waters - Suppre$$ions North America Tour",
+   "url": "https://www.etix.com/ticket/p/81374758/moved-to-revolution-hallruby-waters-suppreions-north-america-tour-portland-mississippi-studios"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-16",
+   "time": "",
+   "act": "Snail Mail Solo",
+   "url": "https://www.etix.com/ticket/p/43948318/snail-mail-solo-portland-aladdin-theater"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-03-16",
+   "time": "18:30",
+   "act": "Escape the Fate - The Last Goodbye Tour",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/escape-the-fate-the-last-goodbye-tour-216672"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-17",
+   "time": "",
+   "act": "The Music Of Tom Verlaine",
+   "url": "https://www.etix.com/ticket/p/48920297/the-music-of-tom-verlaine-portland-mississippi-studios"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-18",
+   "time": "",
+   "act": "S. Carey",
+   "url": "https://www.etix.com/ticket/p/35075352/scarey-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2027-03-18",
+   "time": "19:00",
+   "act": "The Mother Hips",
+   "url": "https://www.theruins.org/event-details/the-mother-hips"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-18",
+   "time": "",
+   "act": "sophia stel: the greatest tour of all time",
+   "url": "https://www.etix.com/ticket/p/48278541/sophia-stelthe-greatest-tour-of-all-time-portland-wonder-ballroom"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-03-18",
+   "time": "20:00",
+   "act": "The Garcia Project – Night 1",
+   "url": "https://wowhall.org/event/the-garcia-project-night-1/"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-19",
+   "time": "",
+   "act": "The Mother Hips",
+   "url": "https://www.etix.com/ticket/p/54584960/the-mother-hips-portland-mississippi-studios"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-03-19",
+   "time": "18:00",
+   "act": "Will Hoge",
+   "url": "https://troutlakehall.eventcalendarapp.com/march-19-2027"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-03-19",
+   "time": "20:00",
+   "act": "The Garcia Project – Night 2",
+   "url": "https://wowhall.org/event/the-garcia-project-night-2/"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-20",
+   "time": "",
+   "act": "rising Appalachia Trade My Troubles Tour Early Show",
+   "url": "https://www.etix.com/ticket/p/71350484/sold-outrising-appalachia-trade-my-troubles-tour-early-show-portland-aladdin-theater"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-20",
+   "time": "",
+   "act": "Rising Appalachia Trade My Troubles Tour Late Show",
+   "url": "https://www.etix.com/ticket/p/36885413/rising-appalachia-trade-my-troubles-tour-late-show-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-20",
+   "time": "19:00",
+   "act": "The Garcia Project",
+   "url": "https://www.mcmenamins.com/events/280476-the-garcia-project"
+  },
+  {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2027-03-20",
+   "time": "19:00",
+   "act": "Griffin House",
+   "url": "https://belfryevents.com/event/griffin-house/"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-03-20",
+   "time": "20:30",
+   "act": "'80s Apres Ski Party w/ Left on Tenth & Company Grand",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/-80s-apres-ski-party-w-left-on-tenth-company-grand-218851"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-21",
+   "time": "",
+   "act": "Nish Kumarangry Humour From A Really Nice Guy",
+   "url": "https://www.etix.com/ticket/p/47437764/nish-kumarangry-humour-from-a-really-nice-guy-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-21",
+   "time": "",
+   "act": "All My Friends Tour with Pivot Gang",
+   "url": "https://www.etix.com/ticket/p/93050804/all-my-friends-tour-with-pivot-gang-portland-mississippi-studios"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-03-21",
+   "time": "16:00",
+   "act": "FREE! Ben Larsen Band Sunday Residency",
+   "url": "https://troutlakehall.eventcalendarapp.com/march-21-2027"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-22",
+   "time": "",
+   "act": "Rickshaw Billies Burger Patrol Cah Grab Tour",
+   "url": "https://www.etix.com/ticket/p/64597375/rickshaw-billies-burger-patrol-cah-grab-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-22",
+   "time": "",
+   "act": "Bay Ledges",
+   "url": "https://www.etix.com/ticket/p/65192261/bay-ledges-portland-mississippi-studios"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-23",
+   "time": "",
+   "act": "Yoke Lore &#8211; Kisses + Fists Tour",
+   "url": "https://www.etix.com/ticket/p/80501574/yoke-lore-kisses-fists-tour-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-24",
+   "time": "",
+   "act": "Islandman",
+   "url": "https://www.etix.com/ticket/p/54820713/islandman-portland-mississippi-studios"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-25",
+   "time": "",
+   "act": "Benjamin Tod - Live & Alone 2027 Solo Tour",
+   "url": "https://www.etix.com/ticket/p/42299689/benjamin-tod-live-alone-2027-solo-tour-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-25",
+   "time": "20:00",
+   "act": "Dogpark",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/dogpark-215372"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-03-25",
+   "time": "20:00",
+   "act": "Gabriel Rutledge - Invincible So Far",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/gabriel-rutledge-invincible-so-far-217368"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-03-25",
+   "time": "19:00",
+   "act": "Bella White",
+   "url": "https://wowhall.org/event/bella-white/"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-26",
+   "time": "",
+   "act": "Will Burkart",
+   "url": "https://www.etix.com/ticket/p/31464870/will-burkart-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-26",
+   "time": "19:00",
+   "act": "The Backfires",
+   "url": "https://www.mcmenamins.com/events/280042-the-backfires"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-26",
+   "time": "",
+   "act": "Charlotte Adigéry & Bolis Pupul - Mainland Madinina",
+   "url": "https://www.etix.com/ticket/p/44819323/charlotte-adig"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-03-26",
+   "time": "18:00",
+   "act": "Bella White with special guest Max Bien Kahn",
+   "url": "https://troutlakehall.eventcalendarapp.com/march-26-2027"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-03-26",
+   "time": "20:00",
+   "act": "Kash’d Out",
+   "url": "https://wowhall.org/event/kashd-out/"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-27",
+   "time": "",
+   "act": "Liza Treyger",
+   "url": "https://www.etix.com/ticket/p/43939462/liza-treyger-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-27",
+   "time": "",
+   "act": "Fenne Lily",
+   "url": "https://www.etix.com/ticket/p/30921138/fenne-lily-portland-mississippi-studios"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-03-27",
+   "time": "18:00",
+   "act": "Benjamin Tod: Live & Alone Tour",
+   "url": "https://troutlakehall.eventcalendarapp.com/march-27-2027"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-28",
+   "time": "",
+   "act": "Karen y Los Remedios",
+   "url": "https://www.etix.com/ticket/p/44145418/karen-y-los-remedios-portland-mississippi-studios"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-29",
+   "time": "",
+   "act": "Rikas North America 2027",
+   "url": "https://www.etix.com/ticket/p/46754874/rikas-north-america-2027-portland-polaris-hall"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-03-29",
+   "time": "18:00",
+   "act": "Delicate Steve",
+   "url": "https://troutlakehall.eventcalendarapp.com/march-29-2027"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-30",
+   "time": "19:00",
+   "act": "Sarah Julia",
+   "url": "https://www.mcmenamins.com/events/279408-sarah-julia"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-30",
+   "time": "",
+   "act": "Wild Pink",
+   "url": "https://www.etix.com/ticket/p/55888947/wild-pink-portland-polaris-hall"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-30",
+   "time": "",
+   "act": "Hudson Freeman - This Tour Is Doomed",
+   "url": "https://www.etix.com/ticket/p/58604952/hudson-freeman-this-tour-is-doomed-portland-mississippi-studios"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-03-30",
+   "time": "18:00",
+   "act": "Lily Seabird w/ special guest James Eichman",
+   "url": "https://troutlakehall.eventcalendarapp.com/march-30-2027"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-31",
+   "time": "",
+   "act": "Susannah Joffe The Dust Settles Tour",
+   "url": "https://www.etix.com/ticket/p/44752985/susannah-joffe-the-dust-settles-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-31",
+   "time": "",
+   "act": "The Braymores",
+   "url": "https://www.etix.com/ticket/p/31536223/the-braymores-portland-mississippi-studios"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-01",
+   "time": "",
+   "act": "Black Belt Eagle Scout",
+   "url": "https://www.etix.com/ticket/p/73062450/black-belt-eagle-scout-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-01",
+   "time": "19:00",
+   "act": "Victoryland",
+   "url": "https://www.mcmenamins.com/events/279396-victoryland"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-01",
+   "time": "",
+   "act": "Oscar Lindsey - Sunshine Tour",
+   "url": "https://www.etix.com/ticket/p/69780875/oscar-lindsey-sunshine-tour-portland-polaris-hall"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-04-01",
+   "time": "18:00",
+   "act": "Jeffrey Lewis & The Voltage",
+   "url": "https://troutlakehall.eventcalendarapp.com/april-1-2027"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-04-01",
+   "time": "20:00",
+   "act": "Monophonics",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/monophonics-218856"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-02",
+   "time": "",
+   "act": "Thao Show Metour",
+   "url": "https://www.etix.com/ticket/p/55140873/thao-show-metour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-02",
+   "time": "",
+   "act": "Midrift",
+   "url": "https://www.etix.com/ticket/p/33938580/midrift-portland-polaris-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-02",
+   "time": "20:00",
+   "act": "Babes In Canyon - Whispers & Echoes Tour",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/babes-in-canyon-whispers-echoes-tour-213958"
+  },
+  {
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2027-04-02",
+   "time": "18:00",
+   "act": "Sicard Hollow",
+   "url": "https://www.theruins.org/event-details/sicard-hollow"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-04-02",
+   "time": "18:00",
+   "act": "Wild Pink / Truth Club",
+   "url": "https://troutlakehall.eventcalendarapp.com/april-2-2027"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-03",
+   "time": "",
+   "act": "Iceage",
+   "url": "https://www.etix.com/ticket/p/74384514/iceage-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-03",
+   "time": "",
+   "act": "Nicole Atkins Drama 2027 Tour",
+   "url": "https://www.etix.com/ticket/p/45815316/nicole-atkins-drama-2027-tour-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2027-04-03",
+   "time": "19:00",
+   "act": "Glen Phillips (of Toad and the Wet Sprocket)",
+   "url": "https://belfryevents.com/event/glen-phillips/"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-03",
+   "time": "",
+   "act": "Gang of Youths",
+   "url": "https://www.etix.com/ticket/p/57091682/gang-of-youths-portland-wonder-ballroom"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-04-03",
+   "time": "20:00",
+   "act": "Babes In Canyon",
+   "url": "https://wowhall.org/event/babes-in-canyon/"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-05",
+   "time": "",
+   "act": "Bruce Cockburn With Jeff Pevar And Inger Nova",
+   "url": "https://www.etix.com/ticket/p/57495192/bruce-cockburn-with-jeff-pevar-and-inger-nova-portland-aladdin-theater"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-05",
+   "time": "",
+   "act": "Boy Throb&#8217;s Real Tour",
+   "url": "https://www.etix.com/ticket/p/46356512/boy-throbs-real-tour-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-06",
+   "time": "",
+   "act": "Sleaford Mods",
+   "url": "https://www.etix.com/ticket/p/41494787/sleaford-mods-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-07",
+   "time": "",
+   "act": "Robert Lester Folsom - Music and Dreams 50th Anniversary Tour",
+   "url": "https://www.etix.com/ticket/p/69432459/robert-lester-folsom-music-and-dreams-50th-anniversary-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-07",
+   "time": "",
+   "act": "Love Letter",
+   "url": "https://www.etix.com/ticket/p/45876528/love-letter-portland-polaris-hall"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-08",
+   "time": "",
+   "act": "Giggly Squadthe Gehls Gehl Tour",
+   "url": "https://www.etix.com/ticket/p/91614562/giggly-squadthe-gehls-gehl-tour-portland-keller-auditorium-"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-08",
+   "time": "",
+   "act": "Moved To Revolution Hallpiss",
+   "url": "https://www.etix.com/ticket/p/98333044/moved-to-revolution-hallpiss-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-08",
+   "time": "",
+   "act": "Sadurn",
+   "url": "https://www.etix.com/ticket/p/43186261/sadurn-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-08",
+   "time": "21:00",
+   "act": "The Floozies (Night 1)",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/the-floozies-2-nights-4-8-4-9--217508"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-08",
+   "time": "",
+   "act": "Jersey",
+   "url": "https://www.etix.com/ticket/p/67935496/jersey-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-10",
+   "time": "",
+   "act": "Judy Collins Sweet Judy Blue Eyesfarewell",
+   "url": "https://www.etix.com/ticket/p/74207635/judy-collins-sweet-judy-blue-eyesfarewell-portland-aladdin-theater"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-04-10",
+   "time": "18:00",
+   "act": "Anna Ash / Sam Plecker",
+   "url": "https://troutlakehall.eventcalendarapp.com/april-10-2027"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-10",
+   "time": "",
+   "act": "Gus Dapperton: 4 Dear Life Tour",
+   "url": "https://www.etix.com/ticket/p/99922294/gus-dapperton4-dear-life-tour-portland-wonder-ballroom"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-04-10",
+   "time": "19:30",
+   "act": "Henry’s Child 30th Anniversary Show",
+   "url": "https://wowhall.org/event/henrys-child-30th-anniversary-show/"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-11",
+   "time": "",
+   "act": "Rocky Dale Davis",
+   "url": "https://www.etix.com/ticket/p/64552823/rocky-dale-davis-portland-aladdin-theater"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-04-11",
+   "time": "19:00",
+   "act": "Second Sunday Irish Session at Grand Lodge",
+   "url": "https://www.mcmenamins.com/events/280130-second-sunday-irish-session-at-grand-lodge"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-11",
+   "time": "",
+   "act": "An Evening with Peter Sagal - Host of Wait Wait Don't Tell me",
+   "url": "https://www.etix.com/ticket/p/80850909/rescheduled-to-41127an-evening-with-peter-sagal-host-of-wait-wait-dont-tell-me-portland-revolution-hall"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-12",
+   "time": "",
+   "act": "DESTROY BOYS",
+   "url": "https://www.etix.com/ticket/p/39373519/destroy-boys-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-15",
+   "time": "19:00",
+   "act": "Alex Sampson",
+   "url": "https://www.mcmenamins.com/events/279123-alex-sampson"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-15",
+   "time": "",
+   "act": "Peel Dream Magazine - North America 2027",
+   "url": "https://www.etix.com/ticket/p/58446890/peel-dream-magazine-north-america-2027-portland-polaris-hall"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-16",
+   "time": "",
+   "act": "lambrini Girlsno Refunds Tour With Support From Sprints",
+   "url": "https://www.etix.com/ticket/p/91101671/sold-outlambrini-girlsno-refunds-tour-with-support-from-sprints-portland-crystal-ballroom-"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-16",
+   "time": "19:00",
+   "act": "Under The Rug",
+   "url": "https://www.mcmenamins.com/events/280996-under-the-rug"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-16",
+   "time": "",
+   "act": "Clap Your Hands Say Yeah",
+   "url": "https://www.etix.com/ticket/p/92934349/clap-your-hands-say-yeah-portland-mississippi-studios"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-16",
+   "time": "",
+   "act": "Slow Crush",
+   "url": "https://www.etix.com/ticket/p/90548682/slow-crush-portland-wonder-ballroom"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-04-16",
+   "time": "20:00",
+   "act": "Hell’s Belles",
+   "url": "https://wowhall.org/event/hells-belles/"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-17",
+   "time": "",
+   "act": "KOO KOO",
+   "url": "https://www.etix.com/ticket/p/71453109/koo-koo-portland-polaris-hall"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-20",
+   "time": "",
+   "act": "Coming Together",
+   "url": "https://www.etix.com/ticket/p/87453810/coming-together-portland-polaris-hall"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-23",
+   "time": "",
+   "act": "Sindhu Veeswanky",
+   "url": "https://www.etix.com/ticket/p/70915964/sindhu-veeswanky-portland-aladdin-theater"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-23",
+   "time": "21:00",
+   "act": "BoomBox (Night 1)",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/boombox-2-nights-4-23-4-24--210658"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-04-23",
+   "time": "18:00",
+   "act": "Richy Mitch & The Coal Miners",
+   "url": "https://troutlakehall.eventcalendarapp.com/april-23-2027",
+   "band": "Richy Mitch & The Coal Miners"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-24",
+   "time": "",
+   "act": "Portlands 5th Annual Rush Party With The Rush Collective",
+   "url": "https://www.etix.com/ticket/p/88684582/portlands-5th-annual-rush-party-with-the-rush-collective-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-24",
+   "time": "",
+   "act": "An Evening with Matt Nathanson - To The Point Solo Tour 2027 (Night 1)",
+   "url": "https://www.etix.com/ticket/p/95096640/sold-outan-evening-with-matt-nathanson-to-the-point-solo-tour-2027-night-1-portland-polaris-hall"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-04-24",
+   "time": "20:00",
+   "act": "Richy Mitch & The Coal Miners",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/richy-mitch-the-coal-miners-215166",
+   "band": "Richy Mitch & The Coal Miners"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-04-24",
+   "time": "20:00",
+   "act": "The California Honeydrops",
+   "url": "https://wowhall.org/event/the-california-honeydrops/"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-25",
+   "time": "",
+   "act": "Dara Ó Briain: Re:Creation",
+   "url": "https://www.etix.com/ticket/p/78426380/dara-"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-25",
+   "time": "",
+   "act": "The F16s - All Dogs Go To Heaven North America ‘27",
+   "url": "https://www.etix.com/ticket/p/69828668/the-f16s-all-dogs-go-to-heaven-north-america-27-portland-mississippi-studios"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-25",
+   "time": "",
+   "act": "GETDOWN SERVICES",
+   "url": "https://www.etix.com/ticket/p/75604102/getdown-services-portland-wonder-ballroom"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-04-25",
+   "time": "20:00",
+   "act": "Richy Mitch & The Coal Miners",
+   "url": "https://wowhall.org/event/richy-mitch-and-coal-miners/",
+   "band": "Richy Mitch & The Coal Miners"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-26",
+   "time": "",
+   "act": "Mei Semones",
+   "url": "https://www.etix.com/ticket/p/58671767/mei-semones-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-26",
+   "time": "",
+   "act": "An Evening with Matt Nathanson - To The Point Solo Tour 2027 (Night 3)",
+   "url": "https://www.etix.com/ticket/p/45683875/sold-outan-evening-with-matt-nathanson-to-the-point-solo-tour-2027-night-3-portland-polaris-hall"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-27",
+   "time": "",
+   "act": "Ron Gallo",
+   "url": "https://www.etix.com/ticket/p/71590476/ron-gallo-portland-mississippi-studios"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-28",
+   "time": "",
+   "act": "Gurriers",
+   "url": "https://www.etix.com/ticket/p/45287656/gurriers-portland-polaris-hall"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-29",
+   "time": "",
+   "act": "Snotty Nose Rez Kids Daddys Home Tour",
+   "url": "https://www.etix.com/ticket/p/86220763/snotty-nose-rez-kids-daddys-home-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-29",
+   "time": "20:00",
+   "act": "HENGE (Night 1)",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/henge-night-1--212858"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-04-30",
+   "time": "",
+   "act": "Hells Belles",
+   "url": "https://www.etix.com/ticket/p/79555630/hells-belles-portland-aladdin-theater"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-01",
+   "time": "",
+   "act": "Cg5 Presentsthe Gamer Tour",
+   "url": "https://www.etix.com/ticket/p/80509440/cg5-presentsthe-gamer-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-04",
+   "time": "",
+   "act": "The Chameleons",
+   "url": "https://www.etix.com/ticket/p/48850758/the-chameleons-portland-mississippi-studios"
+  },
+  {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-05-05",
+   "time": "18:30",
+   "act": "CARNIFEX",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/carnifex-217844"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-06",
+   "time": "",
+   "act": "The Wailinjennys",
+   "url": "https://www.etix.com/ticket/p/62207956/the-wailinjennys-portland-arlene-schnitzer-concert-hall"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-07",
+   "time": "",
+   "act": "Nataly Aukar Live",
+   "url": "https://www.etix.com/ticket/p/68728742/nataly-aukar-live-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-08",
+   "time": "",
+   "act": "Laura Gibson with full band",
+   "url": "https://www.etix.com/ticket/p/54814591/laura-gibson-with-full-band-portland-mississippi-studios"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-05-09",
+   "time": "19:00",
+   "act": "Second Sunday Irish Session at Grand Lodge",
+   "url": "https://www.mcmenamins.com/events/280129-second-sunday-irish-session-at-grand-lodge"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-10",
+   "time": "",
+   "act": "Racing Mount Pleasant",
+   "url": "https://www.etix.com/ticket/p/32215929/racing-mount-pleasant-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-11",
+   "time": "",
+   "act": "Alaska Thunderfckthe Revolution Tour",
+   "url": "https://www.etix.com/ticket/p/62407073/alaska-thunderfckthe-revolution-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-11",
+   "time": "",
+   "act": "Hotel Mira",
+   "url": "https://www.etix.com/ticket/p/49730994/hotel-mira-portland-mississippi-studios"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-13",
+   "time": "",
+   "act": "Cleopatrick",
+   "url": "https://www.etix.com/ticket/p/56883326/cleopatrick-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mission Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-13",
+   "time": "19:00",
+   "act": "Keo",
+   "url": "https://www.mcmenamins.com/events/279124-keo"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-13",
+   "time": "",
+   "act": "Marc Scibilia &#8211; Buffalo Summer World Tour 2027",
+   "url": "https://www.etix.com/ticket/p/44883472/marc-scibilia-buffalo-summer-world-tour-2027-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-14",
+   "time": "",
+   "act": "LEO MIDDEA &#8211; Notícias de Puglia Tour",
+   "url": "https://www.etix.com/ticket/p/88083761/leo-middea-not"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-15",
+   "time": "",
+   "act": "Christina P",
+   "url": "https://www.etix.com/ticket/p/74031118/christina-p-portland-aladdin-theater"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-16",
+   "time": "",
+   "act": "The Arcadian Wild Make It Out Alive Tour",
+   "url": "https://www.etix.com/ticket/p/68504589/the-arcadian-wild-make-it-out-alive-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-17",
+   "time": "",
+   "act": "Jealousy To Collaboration",
+   "url": "https://www.etix.com/ticket/p/55187444/jealousy-to-collaboration-portland-polaris-hall"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-19",
+   "time": "",
+   "act": "Madra Salach",
+   "url": "https://www.etix.com/ticket/p/56194896/sold-outmadra-salach-portland-mississippi-studios"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-20",
+   "time": "",
+   "act": "The Felice Brothers",
+   "url": "https://www.etix.com/ticket/p/51053739/the-felice-brothers-portland-aladdin-theater"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-20",
+   "time": "",
+   "act": "Eric Andre Subtle",
+   "url": "https://www.etix.com/ticket/p/66430813/eric-andre-subtle-portland-arlene-schnitzer-concert-hall"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-20",
+   "time": "",
+   "act": "Dirty Projectors (Solo)",
+   "url": "https://www.etix.com/ticket/p/84434265/dirty-projectors-solo-portland-polaris-hall"
+  },
+  {
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "state": "WA",
+   "day": "2027-05-21",
+   "time": "18:00",
+   "act": "The Felice Brothers",
+   "url": "https://troutlakehall.eventcalendarapp.com/may-21-2027"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-22",
+   "time": "",
+   "act": "Al Stewartfarewell Tour With Special Gueststhe Empty Pockets",
+   "url": "https://www.etix.com/ticket/p/88121887/al-stewartfarewell-tour-with-special-gueststhe-empty-pockets-portland-aladdin-theater"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-22",
+   "time": "",
+   "act": "zouz",
+   "url": "https://www.etix.com/ticket/p/98799535/zouz-portland-mississippi-studios"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-23",
+   "time": "",
+   "act": "The Acesthe Kiss Tour",
+   "url": "https://www.etix.com/ticket/p/97525643/the-acesthe-kiss-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-27",
+   "time": "",
+   "act": "John Splithoff 2027 Tour",
+   "url": "https://www.etix.com/ticket/p/91810152/john-splithoff-2027-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-05-28",
+   "time": "",
+   "act": "Hazlett",
+   "url": "https://www.etix.com/ticket/p/96188290/hazlett-portland-wonder-ballroom"
+  },
+  {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-05-29",
+   "time": "20:00",
+   "act": "Hazlett",
+   "url": "https://wowhall.org/event/hazlett-come-back-tour/"
+  },
+  {
+   "venue": "Aladdin Theater",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-06-05",
+   "time": "",
+   "act": "OLD GODS OF APPALACHIA - VOICES IN THE DARK TOUR",
+   "url": "https://www.etix.com/ticket/p/81202624/old-gods-of-appalachia-voices-in-the-dark-tour-portland-aladdin-theater"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-06-11",
+   "time": "",
+   "act": "NSQK PRESENTS: MOSCA",
+   "url": "https://www.etix.com/ticket/p/93841018/nsqk-presentsmosca-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-06-13",
+   "time": "19:00",
+   "act": "Second Sunday Irish Session at Grand Lodge",
+   "url": "https://www.mcmenamins.com/events/280128-second-sunday-irish-session-at-grand-lodge"
+  },
+  {
+   "venue": "Wonder Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-06-18",
+   "time": "",
+   "act": "Xana &#8211; Where Else Would I Go?",
+   "url": "https://www.etix.com/ticket/p/98936786/xana-where-else-would-i-go-portland-wonder-ballroom"
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-06-19",
+   "time": "",
+   "act": "Vlad Holiday",
+   "url": "https://www.etix.com/ticket/p/38357185/vlad-holiday-portland-mississippi-studios"
+  }
+ ]
+}

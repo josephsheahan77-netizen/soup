@@ -26,11 +26,14 @@ jobs:
       - name: Read the tours
         id: read
         run: node tourfinder/fetch-tours.mjs
+      - name: Read the venue calendars
+        run: node tourfinder/venue-shows.mjs
+        continue-on-error: true
       - name: Save
         run: |
           git config user.name "Tour finder"
           git config user.email "actions@users.noreply.github.com"
-          git add tourfinder/tours.json tourfinder/venues.json tourfinder/new-this-week.md tourfinder/bands.json tourfinder/venues-northwest.json tourfinder/links-checked.json tourfinder/links-this-week.json
+          git add tourfinder/tours.json tourfinder/venues.json tourfinder/new-this-week.md tourfinder/bands.json tourfinder/venues-northwest.json tourfinder/links-checked.json tourfinder/links-this-week.json tourfinder/venue-shows.json
           git diff --cached --quiet && exit 0
           git commit -m "Tour finder: weekly scan"
           git push
