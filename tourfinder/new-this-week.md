@@ -1,11 +1,12 @@
 # New this week (2026-12-19)
 
-0 new shows since 2026-12-19.
+1 new shows since 2026-12-19.
 
 ## Northwest
 None this week.
 
 ## Everywhere else
+- 2027-04-22 · **Broken Compass Bluegrass** · BajaWonderGrass 2027, El Sargento, Mexico
 
 ## Bands on the same bill to look up
 - Billy Failing (with Broken Compass Bluegrass)

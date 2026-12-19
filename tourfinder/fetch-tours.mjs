@@ -61,7 +61,8 @@ async function readBitWidget({ url }) {
   try {
     const page = await (await browser.newContext()).newPage();
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
-    for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 800); await page.waitForTimeout(500); }
+    await page.waitForTimeout(6000);
+    for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 800); await page.waitForTimeout(700); }
     await page.waitForSelector(".bit-widget", { timeout: 30000 }).catch(() => {});
     // The plug-in can sit inside a frame (Wix sites), so look in every frame.
     let text = "";
@@ -72,7 +73,8 @@ async function readBitWidget({ url }) {
     const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
     const MON = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?$/i;
     const DATE = /^(?:[A-Za-z]{3},\s+)?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?:\s*-\s*(?:[A-Za-z]+\.?\s+)?\d{1,2})?,?\s+(\d{4})$/i;
-    const TOWN = /^([A-Z][A-Za-z .'-]+),\s*([A-Z]{2})$/;
+    // "Bend, OR" or, outside the US, "El Sargento, Mexico".
+    const TOWN = /^([A-Z][A-Za-z .'-]+),\s*([A-Z]{2}|[A-Z][a-z]+(?: [A-Z][a-z]+)*)$/;
     // Newer plug-in: "Dec." / "19" / (optional "2027"), no year when it's within the next 12 months.
     const guessYear = (m) => { const now = new Date(); return m < now.getMonth() + 1 ? now.getFullYear() + 1 : now.getFullYear(); };
     const out = [];
@@ -99,15 +101,22 @@ async function readBitWidget({ url }) {
 const READ = { page: readPage, seated: readSeated, bitwidget: readBitWidget };
 const { bands } = JSON.parse(await readFile(new URL("bands.json", here), "utf8"));
 const tours = [], report = {};
+// Last scan's shows, so a band whose site reads empty this time keeps them.
+const last = await readFile(new URL("tours.json", here), "utf8").then(JSON.parse).catch(() => null);
 for (const b of bands) {
   const read = READ[b.tour.type];
   if (!read) { report[b.name] = `not read (${b.tour.type})`; continue; }
   try {
     const got = (await read(b.tour)).map(s => ({...s, venue: clean(s.venue), city: clean(s.city), event: s.event && clean(s.event),
       with: s.with.map(clean).filter(Boolean)})).filter(s => s.day >= today && s.venue);
+    if (!got.length) throw new Error("read 0 shows");
     got.forEach(s => tours.push({ band: b.name, ...s }));
     report[b.name] = got.length;
-  } catch (e) { report[b.name] = "error: " + e.message; }
+  } catch (e) {
+    const kept = (last?.tours || []).filter(s => s.band === b.name && s.day >= today);
+    kept.forEach(s => tours.push(s));
+    report[b.name] = `error: ${e.message}` + (kept.length ? ` (kept last scan's ${kept.length})` : "");
+  }
 }
 tours.sort((a, b) => a.day.localeCompare(b.day));
 
@@ -123,7 +132,7 @@ for (const s of tours) {
 const list = [...venues.values()].sort((a, b) => a.state.localeCompare(b.state) || a.city.localeCompare(b.city));
 /* What's new since the last scan. The weekly scan commits new-this-week.md. */
 const showKey = s => `${s.band}|${s.day}|${s.venue}`.toLowerCase();
-const before = await readFile(new URL("tours.json", here), "utf8").then(JSON.parse).catch(() => null);
+const before = last;
 const seen = new Set((before?.tours || []).map(showKey));
 const newShows = before ? tours.filter(s => !seen.has(showKey(s))) : [];
 const NW = new Set(["OR", "WA", "ID", "MT", "BC"]);
@@ -137,7 +146,7 @@ for (const s of tours) for (const raw of s.with) {
   if (!a || known.has(norm(a)) || a.length > 50) continue;
   coBills.set(a, (coBills.get(a) || new Set()).add(s.band));
 }
-const broken = Object.entries(report).filter(([, n]) => n === 0 || /^error/.test(n));
+const broken = Object.entries(report).filter(([, n]) => /^error/.test(n));
 const md = [
   `# New this week (${today})`, "",
   before ? `${newShows.length} new shows since ${before.updated.slice(0, 10)}.` : "First scan, so nothing to compare yet.", "",
