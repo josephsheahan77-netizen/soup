@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#18222e">
+<title>Tour finder</title>
+<style>
+@font-face{font-family:"Fraunces";font-weight:700;font-display:swap;src:url(../fonts/fraunces-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:400;font-display:swap;src:url(../fonts/work-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Work Sans";font-weight:600;font-display:swap;src:url(../fonts/work-sans-latin-600-normal.woff2) format("woff2")}
+:root{--ground:#18222e;--card:#223044;--ink:#eef2f6;--soft:#b9c5d2;--line:#34465c;--accent:#f2b544;--nw:#7cc6a4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.45 "Work Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+h1{font:700 32px/1.1 "Fraunces",Georgia,serif;margin:6px 0 2px}
+.sub{color:var(--soft);margin:0 0 14px;font-size:15px}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ground);background:var(--accent);border-radius:99px;padding:2px 8px;vertical-align:middle}
+nav{display:flex;gap:6px;margin:10px 0 14px;position:sticky;top:0;background:var(--ground);padding:8px 0;z-index:2}
+nav button{flex:1;font:600 15px "Work Sans",sans-serif;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 4px;cursor:pointer}
+nav button[aria-pressed=true]{color:var(--ground);background:var(--ink);border-color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{font:600 14px "Work Sans",sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--nw);border-color:var(--nw);color:var(--ground)}
+select{font:600 14px "Work Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 10px;max-width:100%}
+h2{font:700 20px "Fraunces",Georgia,serif;margin:20px 0 8px}
+.show{display:grid;grid-template-columns:52px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
+.show.nw{border-left:4px solid var(--nw)}
+.date{text-align:center;line-height:1.1}
+.date b{display:block;font:700 22px "Fraunces",Georgia,serif}
+.date small{color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.band{font-weight:600}
+.where{color:var(--soft);font-size:15px}
+.with{color:var(--soft);font-size:13px;margin-top:2px}
+.empty{color:var(--soft);background:var(--card);border-radius:12px;padding:16px;text-align:center}
+.venue{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.venue .n{font-weight:600}
+label.pick{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
+label.pick input{width:22px;height:22px;accent-color:var(--nw)}
+label.pick small{display:block;color:var(--soft)}
+footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">Private preview</span>
+  <h1>Tour finder</h1>
+  <p class="sub">Shows from your favorite bands, read from the bands' own websites.</p>
+
+  <nav>
+    <button data-tab="shows" aria-pressed="true">Shows</button>
+    <button data-tab="venues" aria-pressed="false">Venues</button>
+    <button data-tab="bands" aria-pressed="false">My bands</button>
+  </nav>
+
+  <section id="shows">
+    <div class="bar">
+      <button class="chip" id="nwOnly" aria-pressed="true">Northwest</button>
+      <select id="where" aria-label="Traveling somewhere?"><option value="">Traveling? Pick a state</option></select>
+    </div>
+    <div id="showList"></div>
+  </section>
+
+  <section id="venues" hidden>
+    <p class="sub">Every place your bands are playing. Northwest first.</p>
+    <div id="venueList"></div>
+  </section>
+
+  <section id="bands" hidden>
+    <p class="sub">Uncheck bands you don't want to see. This stays on your phone.</p>
+    <div id="bandList"></div>
+  </section>
+
+  <footer>
+    <div id="updated"></div>
+    Please keep this link to yourself for now.
+  </footer>
+</main>
+<script>
+const NW = new Set(["OR","WA","ID","MT","BC"]);
+const STATES = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington DC",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",BC:"British Columbia"};
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+let tours = [], bands = [], hidden = new Set(load("tf.hidden", []));
+let nwOnly = load("tf.nw", true), where = "";
+
+const day = iso => new Date(iso + "T12:00:00");
+const today = new Date().toLocaleDateString("en-CA", {timeZone: "America/Los_Angeles"});
+const mine = () => tours.filter(s => !hidden.has(s.band) && s.day >= today);
+const place = s => STATES[s.state] ? `${s.city}, ${s.state}` : `${s.city}${s.state ? ", " + s.state : ""}`;
+
+function renderShows(){
+  $("#nwOnly").setAttribute("aria-pressed", String(nwOnly && !where));
+  let list = mine();
+  if (where) list = list.filter(s => s.state === where);
+  else if (nwOnly) list = list.filter(s => NW.has(s.state));
+  if (!list.length){
+    $("#showList").innerHTML = `<div class="empty">${where ? "None of your bands are in " + esc(STATES[where] || where) + " yet." : "No Northwest shows from your bands yet. Tap Northwest to see everywhere."}</div>`;
+    return;
+  }
+  let html = "", month = "";
+  for (const s of list){
+    const d = day(s.day), m = d.toLocaleDateString("en-US", {month: "long", year: "numeric"});
+    if (m !== month){ html += `<h2>${m}</h2>`; month = m; }
+    html += `<div class="show${NW.has(s.state) ? " nw" : ""}">
+      <div class="date"><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small><b>${d.getDate()}</b></div>
+      <div><div class="band">${esc(s.band)}</div>
+      <div class="where">${esc(s.event && s.event !== s.venue ? s.event + " · " : "")}${esc(s.venue)} · ${esc(place(s))}</div>
+      ${s.with?.length ? `<div class="with">with ${esc(s.with.join(", "))}</div>` : ""}</div></div>`;
+  }
+  $("#showList").innerHTML = html;
+}
+
+function renderVenues(){
+  const by = new Map();
+  for (const s of mine()){
+    const k = (s.venue + "|" + s.city + "|" + s.state).toLowerCase();
+    const v = by.get(k) || {venue: s.venue, city: s.city, state: s.state, bands: new Set(), next: s.day};
+    v.bands.add(s.band); by.set(k, v);
+  }
+  const list = [...by.values()].sort((a, b) => (NW.has(b.state) - NW.has(a.state)) || a.state.localeCompare(b.state) || a.city.localeCompare(b.city));
+  let html = "", st = "";
+  for (const v of list){
+    const head = NW.has(v.state) ? "Northwest" : (STATES[v.state] || v.state || "Elsewhere");
+    if (head !== st){ html += `<h2>${esc(head)}</h2>`; st = head; }
+    html += `<div class="venue"><div class="n">${esc(v.venue)}</div><div class="where">${esc(place(v))} · ${esc([...v.bands].join(", "))}</div></div>`;
+  }
+  $("#venueList").innerHTML = html || `<div class="empty">No venues yet.</div>`;
+}
+
+function renderBands(){
+  const count = b => tours.filter(s => s.band === b && s.day >= today).length;
+  $("#bandList").innerHTML = bands.map(b => `<label class="pick"><input type="checkbox" data-band="${esc(b)}" ${hidden.has(b) ? "" : "checked"}>
+    <span>${esc(b)}<small>${count(b) ? count(b) + " upcoming shows" : "No dates read yet"}</small></span></label>`).join("");
+}
+
+function fillStates(){
+  const have = [...new Set(mine().map(s => s.state))].filter(Boolean).sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b));
+  $("#where").innerHTML = `<option value="">Traveling? Pick a state</option>` + have.map(s => `<option value="${s}">${esc(STATES[s] || s)}</option>`).join("");
+  if (where && !have.includes(where)) where = "";
+  $("#where").value = where;
+}
+
+function all(){ fillStates(); renderShows(); renderVenues(); }
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  ["shows","venues","bands"].forEach(id => $("#" + id).hidden = id !== b.dataset.tab);
+  scrollTo({top: 0});
+});
+$("#nwOnly").onclick = () => { if (where){ where = ""; $("#where").value = ""; nwOnly = true; } else nwOnly = !nwOnly; save("tf.nw", nwOnly); renderShows(); };
+$("#where").onchange = e => { where = e.target.value; renderShows(); };
+$("#bandList").onchange = e => {
+  const b = e.target.dataset.band; if (!b) return;
+  e.target.checked ? hidden.delete(b) : hidden.add(b);
+  save("tf.hidden", [...hidden]); all();
+};
+
+Promise.all([
+  fetch("../tourfinder/tours.json", {cache: "no-cache"}).then(r => r.json()),
+  fetch("../tourfinder/bands.json", {cache: "no-cache"}).then(r => r.json())
+]).then(([t, b]) => {
+  tours = t.tours || [];
+  bands = (b.bands || []).map(x => x.name);
+  $("#updated").textContent = "Last checked " + new Date(t.updated).toLocaleDateString("en-US", {weekday: "long", month: "short", day: "numeric"}) + ".";
+  renderBands(); all();
+}).catch(() => { $("#showList").innerHTML = `<div class="empty">Couldn't load the shows. Try again in a minute.</div>`; });
+</script>
+</body>
+</html>
