@@ -1,6 +1,6 @@
 {
- "name": "Tour finder",
- "short_name": "Tour finder",
+ "name": "Next Show",
+ "short_name": "Next Show",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
