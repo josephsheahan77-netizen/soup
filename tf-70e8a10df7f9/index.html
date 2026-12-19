@@ -6,32 +6,36 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#18222e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <title>Tour finder</title>
 <style>
 @font-face{font-family:"Fraunces";font-weight:700;font-display:swap;src:url(../fonts/fraunces-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Work Sans";font-weight:400;font-display:swap;src:url(../fonts/work-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Work Sans";font-weight:600;font-display:swap;src:url(../fonts/work-sans-latin-600-normal.woff2) format("woff2")}
-:root{--ground:#18222e;--card:#223044;--ink:#eef2f6;--soft:#b9c5d2;--line:#34465c;--accent:#f2b544;--nw:#7cc6a4}
+:root{--ground:#18222e;--card:#223044;--ink:#eef2f6;--soft:#b9c5d2;--line:#34465c;--accent:#f2b544;--home:#7cc6a4}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.45 "Work Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 main{max-width:640px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
 h1{font:700 32px/1.1 "Fraunces",Georgia,serif;margin:6px 0 2px}
-.sub{color:var(--soft);margin:0 0 14px;font-size:15px}
+.sub{color:var(--soft);margin:0 0 12px;font-size:15px}
 .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ground);background:var(--accent);border-radius:99px;padding:2px 8px;vertical-align:middle}
-nav{display:flex;gap:6px;margin:10px 0 14px;position:sticky;top:0;background:var(--ground);padding:8px 0;z-index:2}
-nav button{flex:1;font:600 15px "Work Sans",sans-serif;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 4px;cursor:pointer}
+.home{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:15px;margin:4px 0 0}
+.home select{border-color:var(--home);color:var(--home)}
+nav{display:flex;gap:6px;margin:10px 0 12px;position:sticky;top:0;background:var(--ground);padding:8px 0;z-index:2}
+nav button{flex:1;font:600 14px "Work Sans",sans-serif;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 2px;cursor:pointer}
 nav button[aria-pressed=true]{color:var(--ground);background:var(--ink);border-color:var(--ink)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.chip{font:600 14px "Work Sans",sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--nw);border-color:var(--nw);color:var(--ground)}
-select{font:600 14px "Work Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 10px;max-width:100%}
-h2{font:700 20px "Fraunces",Georgia,serif;margin:20px 0 8px}
+select,input[type=url],input[type=text]{font:600 15px "Work Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;max-width:100%}
+#view{width:100%;margin-bottom:6px}
+h2{font:700 20px "Fraunces",Georgia,serif;margin:20px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2 small{font:400 13px "Work Sans",sans-serif;color:var(--soft)}
+h3{font:600 13px "Work Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:14px 0 6px}
 .show{display:grid;grid-template-columns:52px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px}
-.show.nw{border-left:4px solid var(--nw)}
+.show.near{border-left:4px solid var(--home)}
 .date{text-align:center;line-height:1.1}
 .date b{display:block;font:700 22px "Fraunces",Georgia,serif}
-.date small{color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.date small{display:block;color:var(--soft);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
 .band{font-weight:600}
 .where{color:var(--soft);font-size:15px}
 .with{color:var(--soft);font-size:13px;margin-top:2px}
@@ -39,8 +43,22 @@ h2{font:700 20px "Fraunces",Georgia,serif;margin:20px 0 8px}
 .venue{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .venue .n{font-weight:600}
 label.pick{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
-label.pick input{width:22px;height:22px;accent-color:var(--nw)}
+label.pick input{width:22px;height:22px;accent-color:var(--home)}
 label.pick small{display:block;color:var(--soft)}
+form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+form label{display:grid;gap:6px;font-weight:600}
+form label span{font-weight:400;color:var(--soft);font-size:14px}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0}
+.kind{display:flex;gap:8px}
+.kind input{accent-color:var(--home)}
+.kind label{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
+.kind label:has(input:checked){border-color:var(--home);color:var(--home)}
+.btn{font:600 15px "Work Sans",sans-serif;border-radius:10px;padding:10px 14px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
+.btn.go{background:var(--home);border-color:var(--home);color:var(--ground)}
+#addMsg{margin:0;font-weight:600}
+.tips{color:var(--soft);font-size:14px;margin-top:14px}
+.tips b{color:var(--ink)}
 footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 </style>
 </head>
@@ -49,23 +67,22 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
   <span class="tag">Private preview</span>
   <h1>Tour finder</h1>
   <p class="sub">Shows from your favorite bands, read from the bands' own websites.</p>
+  <label class="home">Home base <select id="home" aria-label="Home base"></select></label>
 
   <nav>
     <button data-tab="shows" aria-pressed="true">Shows</button>
     <button data-tab="venues" aria-pressed="false">Venues</button>
     <button data-tab="bands" aria-pressed="false">My bands</button>
+    <button data-tab="add" aria-pressed="false">Add</button>
   </nav>
 
   <section id="shows">
-    <div class="bar">
-      <button class="chip" id="nwOnly" aria-pressed="true">Northwest</button>
-      <select id="where" aria-label="Traveling somewhere?"><option value="">Traveling? Pick a state</option></select>
-    </div>
+    <select id="view" aria-label="Where to look"></select>
     <div id="showList"></div>
   </section>
 
   <section id="venues" hidden>
-    <p class="sub">Every place your bands are playing. Northwest first.</p>
+    <p class="sub">Every place your bands are playing, by region. Home first.</p>
     <div id="venueList"></div>
   </section>
 
@@ -74,62 +91,114 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
     <div id="bandList"></div>
   </section>
 
+  <section id="add" hidden>
+    <p class="sub">Know a band or venue that belongs here? Add its website. Every Monday we check the site and add it if we can read its dates.</p>
+    <form id="addForm">
+      <label>Website link
+        <div class="row"><input type="url" id="addUrl" placeholder="https://bandname.com/tour" required autocomplete="off" autocapitalize="off">
+        <button type="button" class="btn" id="paste">Paste</button></div>
+      </label>
+      <div class="kind" role="radiogroup" aria-label="Band or venue">
+        <label><input type="radio" name="kind" value="band" checked> Band</label>
+        <label><input type="radio" name="kind" value="venue"> Venue</label>
+      </div>
+      <label><div>Name <span>(optional)</span></div><input type="text" id="addName" maxlength="100" autocomplete="off"></label>
+      <button class="btn go" id="addGo">Add it</button>
+      <p id="addMsg" role="status"></p>
+    </form>
+    <div class="tips">
+      <p><b>Best link:</b> the band's own tour or shows page, not a ticket site.</p>
+      <p><b>iPhone:</b> on the band's site tap Share, then Copy. Come back here and tap Paste.</p>
+      <p><b>Android:</b> add this page to your home screen. Then on any band's site tap Share and pick Tour finder.</p>
+    </div>
+  </section>
+
   <footer>
     <div id="updated"></div>
     Please keep this link to yourself for now.
   </footer>
 </main>
 <script>
-const NW = new Set(["OR","WA","ID","MT","BC"]);
+const SUPABASE = "https://tejtuiucbhaszlxolkou.supabase.co";
+const KEY = "sb_publishable_5TJ0qE7DynhKzA1Et5-VdQ__rbgAS_6";
+const REGIONS = [
+  ["Northwest", ["OR","WA","ID","MT","AK","BC"]],
+  ["California & Nevada", ["CA","NV"]],
+  ["Mountain West", ["CO","UT","WY","NM","AZ"]],
+  ["Midwest", ["IL","WI","MN","IA","MI","OH","IN","MO","KS","NE","SD","ND"]],
+  ["South", ["TX","OK","AR","LA","MS","AL","TN","KY","GA","FL","SC","NC"]],
+  ["Northeast", ["NY","NJ","PA","MA","CT","RI","VT","NH","ME","MD","DE","DC","VA","WV"]],
+  ["Elsewhere", []]
+];
 const STATES = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington DC",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",BC:"British Columbia"};
+const regionOf = st => (REGIONS.find(([, s]) => s.includes(st)) || REGIONS[REGIONS.length - 1])[0];
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 let tours = [], bands = [], hidden = new Set(load("tf.hidden", []));
-let nwOnly = load("tf.nw", true), where = "";
+let home = load("tf.home", "Northwest"), view = "home";   // view: home | all | r:<region> | s:<state>
 
 const day = iso => new Date(iso + "T12:00:00");
 const today = new Date().toLocaleDateString("en-CA", {timeZone: "America/Los_Angeles"});
 const mine = () => tours.filter(s => !hidden.has(s.band) && s.day >= today);
-const place = s => STATES[s.state] ? `${s.city}, ${s.state}` : `${s.city}${s.state ? ", " + s.state : ""}`;
+const place = s => `${s.city}${s.state ? ", " + s.state : ""}`;
+// Home region first, then the rest in map order.
+const regionOrder = () => [home, ...REGIONS.map(r => r[0]).filter(r => r !== home)];
 
-function renderShows(){
-  $("#nwOnly").setAttribute("aria-pressed", String(nwOnly && !where));
-  let list = mine();
-  if (where) list = list.filter(s => s.state === where);
-  else if (nwOnly) list = list.filter(s => NW.has(s.state));
-  if (!list.length){
-    $("#showList").innerHTML = `<div class="empty">${where ? "None of your bands are in " + esc(STATES[where] || where) + " yet." : "No Northwest shows from your bands yet. Tap Northwest to see everywhere."}</div>`;
-    return;
-  }
+function showCard(s){
+  const d = day(s.day);
+  return `<div class="show${regionOf(s.state) === home ? " near" : ""}">
+    <div class="date"><small>${d.toLocaleDateString("en-US",{month:"short"})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small></div>
+    <div><div class="band">${esc(s.band)}</div>
+    <div class="where">${esc(s.event && s.event !== s.venue ? s.event + " · " : "")}${esc(s.venue)} · ${esc(place(s))}</div>
+    ${s.with?.length ? `<div class="with">with ${esc(s.with.join(", "))}</div>` : ""}</div></div>`;
+}
+
+function byMonth(list){
   let html = "", month = "";
   for (const s of list){
-    const d = day(s.day), m = d.toLocaleDateString("en-US", {month: "long", year: "numeric"});
-    if (m !== month){ html += `<h2>${m}</h2>`; month = m; }
-    html += `<div class="show${NW.has(s.state) ? " nw" : ""}">
-      <div class="date"><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small><b>${d.getDate()}</b></div>
-      <div><div class="band">${esc(s.band)}</div>
-      <div class="where">${esc(s.event && s.event !== s.venue ? s.event + " · " : "")}${esc(s.venue)} · ${esc(place(s))}</div>
-      ${s.with?.length ? `<div class="with">with ${esc(s.with.join(", "))}</div>` : ""}</div></div>`;
+    const m = day(s.day).toLocaleDateString("en-US", {month: "long", year: "numeric"});
+    if (m !== month){ html += `<h3>${m}</h3>`; month = m; }
+    html += showCard(s);
   }
-  $("#showList").innerHTML = html;
+  return html;
+}
+
+function renderShows(){
+  const list = mine();
+  let html = "";
+  if (view === "all"){
+    for (const r of regionOrder()){
+      const here = list.filter(s => regionOf(s.state) === r);
+      if (here.length) html += `<h2>${esc(r)}<small>${here.length} show${here.length > 1 ? "s" : ""}</small></h2>` + here.map(showCard).join("");
+    }
+  } else {
+    const region = view === "home" ? home : view.startsWith("r:") ? view.slice(2) : null;
+    const st = view.startsWith("s:") ? view.slice(2) : null;
+    const here = list.filter(s => st ? s.state === st : regionOf(s.state) === region);
+    const label = st ? (STATES[st] || st) : region;
+    html = here.length ? byMonth(here)
+      : `<div class="empty">None of your bands are playing ${esc(label)} yet.${view === "home" ? " Pick Everywhere above to see the rest." : ""}</div>`;
+  }
+  $("#showList").innerHTML = html || `<div class="empty">No shows yet.</div>`;
 }
 
 function renderVenues(){
   const by = new Map();
   for (const s of mine()){
     const k = (s.venue + "|" + s.city + "|" + s.state).toLowerCase();
-    const v = by.get(k) || {venue: s.venue, city: s.city, state: s.state, bands: new Set(), next: s.day};
+    const v = by.get(k) || {venue: s.venue, city: s.city, state: s.state, bands: new Set()};
     v.bands.add(s.band); by.set(k, v);
   }
-  const list = [...by.values()].sort((a, b) => (NW.has(b.state) - NW.has(a.state)) || a.state.localeCompare(b.state) || a.city.localeCompare(b.city));
-  let html = "", st = "";
-  for (const v of list){
-    const head = NW.has(v.state) ? "Northwest" : (STATES[v.state] || v.state || "Elsewhere");
-    if (head !== st){ html += `<h2>${esc(head)}</h2>`; st = head; }
-    html += `<div class="venue"><div class="n">${esc(v.venue)}</div><div class="where">${esc(place(v))} · ${esc([...v.bands].join(", "))}</div></div>`;
+  const all = [...by.values()];
+  let html = "";
+  for (const r of regionOrder()){
+    const here = all.filter(v => regionOf(v.state) === r).sort((a, b) => a.state.localeCompare(b.state) || a.city.localeCompare(b.city));
+    if (!here.length) continue;
+    html += `<h2>${esc(r)}<small>${here.length} venue${here.length > 1 ? "s" : ""}</small></h2>`;
+    html += here.map(v => `<div class="venue"><div class="n">${esc(v.venue)}</div><div class="where">${esc(place(v))} · ${esc([...v.bands].join(", "))}</div></div>`).join("");
   }
   $("#venueList").innerHTML = html || `<div class="empty">No venues yet.</div>`;
 }
@@ -137,30 +206,70 @@ function renderVenues(){
 function renderBands(){
   const count = b => tours.filter(s => s.band === b && s.day >= today).length;
   $("#bandList").innerHTML = bands.map(b => `<label class="pick"><input type="checkbox" data-band="${esc(b)}" ${hidden.has(b) ? "" : "checked"}>
-    <span>${esc(b)}<small>${count(b) ? count(b) + " upcoming shows" : "No dates read yet"}</small></span></label>`).join("");
+    <span>${esc(b)}<small>${count(b) ? count(b) + " upcoming shows" : "No dates on their site right now"}</small></span></label>`).join("");
 }
 
-function fillStates(){
-  const have = [...new Set(mine().map(s => s.state))].filter(Boolean).sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b));
-  $("#where").innerHTML = `<option value="">Traveling? Pick a state</option>` + have.map(s => `<option value="${s}">${esc(STATES[s] || s)}</option>`).join("");
-  if (where && !have.includes(where)) where = "";
-  $("#where").value = where;
+function fillMenus(){
+  $("#home").innerHTML = REGIONS.filter(r => r[0] !== "Elsewhere").map(([r]) => `<option${r === home ? " selected" : ""}>${esc(r)}</option>`).join("");
+  const list = mine(), n = f => list.filter(f).length;
+  const regions = regionOrder().filter(r => r !== home).map(r => [r, n(s => regionOf(s.state) === r)]).filter(([, c]) => c);
+  const states = [...new Set(list.map(s => s.state))].filter(s => STATES[s])
+    .sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b)).map(s => [s, n(x => x.state === s)]);
+  $("#view").innerHTML =
+    `<option value="home">Near home: ${esc(home)} (${n(s => regionOf(s.state) === home)})</option>` +
+    `<option value="all">Everywhere, by region (${list.length})</option>` +
+    `<optgroup label="Traveling? Pick a region">${regions.map(([r, c]) => `<option value="r:${esc(r)}">${esc(r)} (${c})</option>`).join("")}</optgroup>` +
+    `<optgroup label="Or a state">${states.map(([s, c]) => `<option value="s:${s}">${esc(STATES[s] || s)} (${c})</option>`).join("")}</optgroup>`;
+  if (![...$("#view").options].some(o => o.value === view)) view = "home";
+  $("#view").value = view;
 }
 
-function all(){ fillStates(); renderShows(); renderVenues(); }
+function all(){ fillMenus(); renderShows(); renderVenues(); }
 
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  ["shows","venues","bands"].forEach(id => $("#" + id).hidden = id !== b.dataset.tab);
-  scrollTo({top: 0});
-});
-$("#nwOnly").onclick = () => { if (where){ where = ""; $("#where").value = ""; nwOnly = true; } else nwOnly = !nwOnly; save("tf.nw", nwOnly); renderShows(); };
-$("#where").onchange = e => { where = e.target.value; renderShows(); };
+function tab(name){
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.tab === name)));
+  ["shows","venues","bands","add"].forEach(id => $("#" + id).hidden = id !== name);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { tab(b.dataset.tab); scrollTo({top: 0}); });
+$("#home").onchange = e => { home = e.target.value; save("tf.home", home); view = "home"; all(); };
+$("#view").onchange = e => { view = e.target.value; renderShows(); };
 $("#bandList").onchange = e => {
   const b = e.target.dataset.band; if (!b) return;
   e.target.checked ? hidden.delete(b) : hidden.add(b);
   save("tf.hidden", [...hidden]); all();
 };
+
+// Add a band or venue: paste a link, or share one to this page (Android), or open ?url=...
+const firstLink = t => (String(t || "").match(/https?:\/\/[^\s<>"']+/i) || [""])[0];
+$("#paste").onclick = async () => {
+  try { const t = await navigator.clipboard.readText(); const u = firstLink(t) || t.trim(); if (u) $("#addUrl").value = u; }
+  catch { $("#addUrl").focus(); $("#addMsg").textContent = "Press and hold in the box, then tap Paste."; }
+};
+$("#addForm").onsubmit = async e => {
+  e.preventDefault();
+  let url = $("#addUrl").value.trim();
+  if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+  const kind = document.querySelector("input[name=kind]:checked").value;
+  $("#addGo").disabled = true; $("#addMsg").textContent = "Adding…";
+  try {
+    const r = await fetch(`${SUPABASE}/rest/v1/rpc/tf_add`, {method: "POST",
+      headers: {apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json"},
+      body: JSON.stringify({p_url: url, p_kind: kind, p_name: $("#addName").value.trim() || null})});
+    const said = r.ok ? await r.json() : "error";
+    $("#addMsg").textContent = said === "ok" ? `Thanks! We'll check that ${kind}'s site on Monday.`
+      : said === "bad link" ? "That doesn't look like a website link." : "Couldn't add it right now. Try again later.";
+    if (said === "ok"){ $("#addUrl").value = ""; $("#addName").value = ""; }
+  } catch { $("#addMsg").textContent = "Couldn't add it right now. Try again later."; }
+  $("#addGo").disabled = false;
+};
+{
+  const q = new URLSearchParams(location.search);
+  const shared = firstLink(q.get("url")) || firstLink(q.get("text")) || firstLink(q.get("title"));
+  if (shared){
+    tab("add"); $("#addUrl").value = shared;
+    history.replaceState(null, "", location.pathname);
+  }
+}
 
 Promise.all([
   fetch("../tourfinder/tours.json", {cache: "no-cache"}).then(r => r.json()),

@@ -20,6 +20,9 @@ jobs:
           node-version: 22
       - name: Browser for bands that use a tour plug-in
         run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Check bands and venues added on the page
+        run: node tourfinder/add-links.mjs
+        continue-on-error: true
       - name: Read the tours
         id: read
         run: node tourfinder/fetch-tours.mjs
@@ -27,12 +30,12 @@ jobs:
         run: |
           git config user.name "Tour finder"
           git config user.email "actions@users.noreply.github.com"
-          git add tourfinder/tours.json tourfinder/venues.json tourfinder/new-this-week.md
+          git add tourfinder/tours.json tourfinder/venues.json tourfinder/new-this-week.md tourfinder/bands.json tourfinder/venues-northwest.json tourfinder/links-checked.json tourfinder/links-this-week.json
           git diff --cached --quiet && exit 0
           git commit -m "Tour finder: weekly scan"
           git push
       - name: Email me when new shows are booked
-        if: steps.read.outputs.new != '0' && steps.read.outputs.new != ''
-        run: gh issue create --title "New shows booked ($(date +%b\ %d))" --body-file tourfinder/new-this-week.md
+        if: (steps.read.outputs.new != '0' && steps.read.outputs.new != '') || (steps.read.outputs.added != '0' && steps.read.outputs.added != '')
+        run: gh issue create --title "Tour finder: new shows and links ($(date +%b\ %d))" --body-file tourfinder/new-this-week.md
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

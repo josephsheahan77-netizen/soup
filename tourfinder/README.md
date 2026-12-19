@@ -22,3 +22,12 @@ Next: find each venue's website and check whether its calendar can be read.
 
 ## Venues
 `venues-northwest.json` lists Joe's Northwest venues, with how each one's calendar can be read.
+
+## Adding bands and venues from the page
+The private page has an **Add** tab. People paste a band's or venue's website, or share it to the page from an Android phone.
+- Links go into Supabase. Run `supabase/tour-finder.sql` once in the SQL Editor to set that up.
+- Every Monday, `add-links.mjs` checks each new link's own website. It works out how that site lists its dates and adds the band to `bands.json` if it can read them; venues go into `venues-northwest.json`.
+- Anything it can't read shows under "Added from the page" in `new-this-week.md`, marked "needs a look".
+
+## Regions
+The page groups shows by region: Northwest, California & Nevada, Mountain West, Midwest, South, Northeast, Elsewhere. Each person picks their own home base, and that choice stays on their phone.
