@@ -1,10 +1,109 @@
 {
-  "_how": "Bands found on the lineups of festivals our bands play, plus who shares their bills. Next: find each one's own site and add it to bands.json.",
+  "_how": "Bands to look up next, found on festival lineups, shared bills, and Northwest venue calendars. Next: find each one's own site and add it to bands.json.",
   "from": {
-    "WinterWonderGrass Steamboat (Mar 5-7, 2027)": ["The String Cheese Incident", "Trampled by Turtles", "Kitchen Dwellers", "Daniel Donato's Cosmic Country", "Hayes Carll", "The Jerry Douglas Band", "Magoo", "BoomBox", "Shadowgrass", "Bronwyn Keith-Hynes"],
-    "Blue Ox Music Festival (Jun 24-26, 2027)": ["Jesse Welles", "Greensky Bluegrass", "Buffalo Traffic Jam", "Pert Near Sandstone", "Kashus Culpepper", "Ian Noe", "Courtney Marie Andrews", "Black Joe Lewis & The Honeybears"],
-    "Armchair Boogie co-bills": ["Yonder Mountain String Band", "Charlie Parr", "Useful Jenkins", "Feed The Dog", "Genevieve Heyward", "Mungion", "Lunar Ticks", "Maygen & The Birdwatcher", "Arkansauce"],
-    "Kitchen Dwellers co-headline with Dogs In A Pile": ["Kitchen Dwellers"]
+    "WinterWonderGrass Steamboat (Mar 5-7, 2027)": [
+      "The String Cheese Incident",
+      "Trampled by Turtles",
+      "Kitchen Dwellers",
+      "Daniel Donato's Cosmic Country",
+      "Hayes Carll",
+      "The Jerry Douglas Band",
+      "Magoo",
+      "BoomBox",
+      "Shadowgrass",
+      "Bronwyn Keith-Hynes"
+    ],
+    "Blue Ox Music Festival (Jun 24-26, 2027)": [
+      "Jesse Welles",
+      "Greensky Bluegrass",
+      "Buffalo Traffic Jam",
+      "Pert Near Sandstone",
+      "Kashus Culpepper",
+      "Ian Noe",
+      "Courtney Marie Andrews",
+      "Black Joe Lewis & The Honeybears"
+    ],
+    "Armchair Boogie co-bills": [
+      "Yonder Mountain String Band",
+      "Charlie Parr",
+      "Useful Jenkins",
+      "Feed The Dog",
+      "Genevieve Heyward",
+      "Mungion",
+      "Lunar Ticks",
+      "Maygen & The Birdwatcher",
+      "Arkansauce"
+    ],
+    "Kitchen Dwellers co-headline with Dogs In A Pile": [
+      "Kitchen Dwellers"
+    ],
+    "Wintergrass, Bellevue WA (Feb 18-21, 2027)": [
+      "The Jerry Douglas Band",
+      "Sierra Hull",
+      "Della Mae",
+      "East Nash Grass"
+    ],
+    "Northwest venue calendars (WOW Hall, Volcanic, Belfry, Revolution Hall, Aladdin), Dec 2026": {
+      "bluegrass / Americana / jam": [
+        "Broken Compass",
+        "Fruition",
+        "Bella White",
+        "Richy Mitch & The Coal Miners",
+        "Boot Juice",
+        "The Brothers Reed",
+        "Max Gomez",
+        "Five Pint Mary",
+        "The California Honeydrops",
+        "Robbie Fulks, Tift Merritt & Rhett Miller",
+        "Trampled by Turtles",
+        "The Felice Brothers",
+        "Mike Gordon",
+        "Lotus",
+        "Moontricks",
+        "Monophonics",
+        "The Disco Biscuits",
+        "Patterson Hood",
+        "Griffin House"
+      ],
+      "Grateful Dead tributes": [
+        "Falco & Book Play Jerry",
+        "The Garcia Project",
+        "Garcia Birthday Band"
+      ],
+      "play more than one Northwest venue this winter": {
+        "Broken Compass": [
+          "Volcanic Feb 11",
+          "WOW Hall Feb 12"
+        ],
+        "Richy Mitch & The Coal Miners": [
+          "WOW Hall Apr 25",
+          "Volcanic Apr 25"
+        ],
+        "Robbie Fulks, Tift Merritt & Rhett Miller": [
+          "Volcanic Feb 13",
+          "Revolution Hall"
+        ],
+        "Lotus": [
+          "Volcanic Jan 31",
+          "Revolution Hall"
+        ],
+        "Falco & Book Play Jerry": [
+          "WOW Hall Feb 4",
+          "Aladdin"
+        ]
+      }
+    }
   },
-  "lineup_not_out_yet": ["Targhee Fest (Jul 9-11, 2027)", "Sawtooth Valley Gathering (Jun 2027)", "Back Porch Festival (Mar 2027)", "WinterWonderGrass Tahoe (Apr 2027)", "Ogden Music Fest", "Outer Banks Bluegrass Festival", "Ten Mile Creek Revival", "Jam in the Sand"]
+  "lineup_not_out_yet": [
+    "Targhee Fest (Jul 9-11, 2027)",
+    "Sawtooth Valley Gathering (Jun 2027)",
+    "Back Porch Festival (Mar 2027)",
+    "WinterWonderGrass Tahoe (Apr 2027)",
+    "Ogden Music Fest",
+    "Outer Banks Bluegrass Festival",
+    "Ten Mile Creek Revival",
+    "Jam in the Sand",
+    "Pickathon (Happy Valley OR, summer 2027)",
+    "Sisters Folk Festival (Sept 2027)"
+  ]
 }
