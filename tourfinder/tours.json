@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:05:41.700Z",
+ "updated": "2026-12-19T21:29:05.746Z",
  "report": {
   "Armchair Boogie": 14,
   "Dogs In A Pile": 33,
@@ -7,8 +7,8 @@
   "The Sam Chase": 1,
   "Yonder Mountain String Band": 29,
   "The String Cheese Incident": 17,
-  "Pert Near Sandstone": 8,
-  "Broken Compass Bluegrass": 16,
+  "Pert Near Sandstone": 0,
+  "Broken Compass Bluegrass": 0,
   "Fruition": "not read (screenshot)",
   "Richy Mitch & The Coal Miners": "not read (screenshot)",
   "Boot Juice": "not read (screenshot)"
@@ -23,32 +23,12 @@
    "with": []
   },
   {
-   "band": "Broken Compass Bluegrass",
-   "day": "2026-12-19",
-   "venue": "Cervantes' Masterpiece Ballroom",
-   "city": "Denver",
-   "state": "CO",
-   "with": [
-    "Billy Failing (Night 2)"
-   ]
-  },
-  {
    "band": "The Brothers Comatose",
    "day": "2026-12-31",
    "venue": "The Center For The Arts",
    "city": "Grass Valley",
    "state": "CA",
    "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
-   "day": "2026-12-31",
-   "venue": "Boulder Theater",
-   "city": "Boulder",
-   "state": "CO",
-   "with": [
-    "The Infamous Stringdusters"
-   ]
   },
   {
    "band": "Dogs In A Pile",
@@ -203,14 +183,6 @@
    "with": []
   },
   {
-   "band": "Pert Near Sandstone",
-   "day": "2027-01-21",
-   "venue": "Xbk Live",
-   "city": "Des Moines",
-   "state": "IA",
-   "with": []
-  },
-  {
    "band": "Dogs In A Pile",
    "day": "2027-01-22",
    "venue": "Belly Up Tavern",
@@ -240,14 +212,6 @@
    "venue": "Tabernacle",
    "city": "Atlanta",
    "state": "GA",
-   "with": []
-  },
-  {
-   "band": "Pert Near Sandstone",
-   "day": "2027-01-22",
-   "venue": "Raccoon Motel",
-   "city": "Davenport",
-   "state": "IA",
    "with": []
   },
   {
@@ -283,22 +247,6 @@
    "with": []
   },
   {
-   "band": "Pert Near Sandstone",
-   "day": "2027-01-23",
-   "venue": "The Cooperage Milwaukee",
-   "city": "Milwaukee",
-   "state": "WI",
-   "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-01-23",
-   "venue": "Humboldt Brews",
-   "city": "Arcata",
-   "state": "CA",
-   "with": []
-  },
-  {
    "band": "Dogs In A Pile",
    "day": "2027-01-24",
    "venue": "La Rosa",
@@ -312,14 +260,6 @@
    "venue": "Beston Hall at Nazareth University",
    "city": "Rochester",
    "state": "NY",
-   "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-01-24",
-   "venue": "Rancho Nicasio",
-   "city": "Nicasio",
-   "state": "CA",
    "with": []
   },
   {
@@ -381,14 +321,6 @@
    "with": []
   },
   {
-   "band": "Pert Near Sandstone",
-   "day": "2027-01-28",
-   "venue": "Hilton Appleton Paper Valley",
-   "city": "Appleton",
-   "state": "WI",
-   "with": []
-  },
-  {
    "band": "Dogs In A Pile",
    "day": "2027-01-29",
    "venue": "The Commonwealth Room",
@@ -400,14 +332,6 @@
    "band": "Yonder Mountain String Band",
    "day": "2027-01-29",
    "venue": "Jam Inn Music Fest 2027",
-   "city": "Appleton",
-   "state": "WI",
-   "with": []
-  },
-  {
-   "band": "Pert Near Sandstone",
-   "day": "2027-01-29",
-   "venue": "Jam Inn Festival",
    "city": "Appleton",
    "state": "WI",
    "with": []
@@ -477,75 +401,11 @@
    "with": []
   },
   {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-02-09",
-   "venue": "Mississippi Studios",
-   "city": "Portland",
-   "state": "OR",
-   "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-02-10",
-   "venue": "Volcanic Theatre Pub",
-   "city": "Bend",
-   "state": "OR",
-   "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-02-11",
-   "venue": "The Rabbit Box",
-   "city": "Seattle",
-   "state": "WA",
-   "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-02-12",
-   "venue": "Wow Hall",
-   "city": "Eugene",
-   "state": "OR",
-   "with": []
-  },
-  {
-   "band": "Pert Near Sandstone",
-   "day": "2027-02-19",
-   "venue": "Club David",
-   "city": "Sioux Falls",
-   "state": "SD",
-   "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-02-19",
-   "venue": "Western Lights Afterparty (Night 1)",
-   "city": "Reno",
-   "state": "NV",
-   "with": []
-  },
-  {
    "band": "Armchair Boogie",
    "day": "2027-02-20",
    "venue": "The Coterie",
    "city": "Kokomo",
    "state": "IN",
-   "with": []
-  },
-  {
-   "band": "Pert Near Sandstone",
-   "day": "2027-02-20",
-   "venue": "The Park",
-   "city": "Rapid City",
-   "state": "SD",
-   "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-02-20",
-   "venue": "Western Lights Afterparty (Night 2)",
-   "city": "Reno",
-   "state": "NV",
    "with": []
   },
   {
@@ -555,16 +415,6 @@
    "city": "Los Angeles",
    "state": "CA",
    "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-02-25",
-   "venue": "The Chapel Presents Broken Compass",
-   "city": "San Francisco",
-   "state": "CA",
-   "with": [
-    "Special Guest Scott Gates"
-   ]
   },
   {
    "band": "The Brothers Comatose",
@@ -647,14 +497,6 @@
    "with": []
   },
   {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-03-05",
-   "venue": "Winter Wondergrass 2027",
-   "city": "Steamboat Springs",
-   "state": "CO",
-   "with": []
-  },
-  {
    "band": "Yonder Mountain String Band",
    "day": "2027-03-06",
    "venue": "The Freight",
@@ -724,14 +566,6 @@
    "venue": "The Castle Theatre",
    "city": "Bloomington",
    "state": "IL",
-   "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-03-13",
-   "venue": "Auburn Lodge #7, Independent Order Of Odd Fellows",
-   "city": "Auburn",
-   "state": "CA",
    "with": []
   },
   {
@@ -876,14 +710,6 @@
    "band": "The Brothers Comatose",
    "day": "2027-04-03",
    "venue": "WinterWonderGrass Tahoe",
-   "city": "Olympic Valley",
-   "state": "CA",
-   "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-04-03",
-   "venue": "Double Dose Of Wonder Grass",
    "city": "Olympic Valley",
    "state": "CA",
    "with": []
@@ -1073,14 +899,6 @@
    "with": []
   },
   {
-   "band": "Broken Compass Bluegrass",
-   "day": "2027-05-08",
-   "venue": "Bloomgrass 2027",
-   "city": "Longmont",
-   "state": "CO",
-   "with": []
-  },
-  {
    "band": "The Brothers Comatose",
    "day": "2027-05-21",
    "venue": "Tico Time Bluegrass Festival",
@@ -1146,22 +964,6 @@
   },
   {
    "band": "The Sam Chase",
-   "day": "2027-06-25",
-   "venue": "Ten Mile Creek Revival 2027",
-   "city": "Laytonville",
-   "state": "CA",
-   "with": []
-  },
-  {
-   "band": "Pert Near Sandstone",
-   "day": "2027-06-25",
-   "venue": "Blue Ox Music Festival 2027",
-   "city": "Eau Claire",
-   "state": "WI",
-   "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
    "day": "2027-06-25",
    "venue": "Ten Mile Creek Revival 2027",
    "city": "Laytonville",
