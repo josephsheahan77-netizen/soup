@@ -1,0 +1,408 @@
+{
+ "updated": "2026-12-19T18:03:40.365Z",
+ "venues": [
+  {
+   "venue": "Saturn",
+   "city": "Birmingham",
+   "state": "AL",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Marquee Theatre",
+   "city": "Tempe",
+   "state": "AZ",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "La Rosa",
+   "city": "Tucson",
+   "state": "AZ",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Pacific Electric",
+   "city": "Los Angeles",
+   "state": "CA",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 2
+  },
+  {
+   "venue": "The Fillmore",
+   "city": "San Francisco",
+   "state": "CA",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Belly Up Tavern",
+   "city": "Solana Beach",
+   "state": "CA",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 2
+  },
+  {
+   "venue": "Washington's",
+   "city": "Fort Collins",
+   "state": "CO",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Avogadro's Number",
+   "city": "Fort Collins",
+   "state": "CO",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Club Red Telluride",
+   "city": "Telluride",
+   "state": "CO",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Funky Biscuit",
+   "city": "Boca Raton",
+   "state": "FL",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 2
+  },
+  {
+   "venue": "Tigre Island Room",
+   "city": "Fernandina Beach",
+   "state": "FL",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Jam Cruise 23",
+   "city": "Miami",
+   "state": "FL",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Social",
+   "city": "Orlando",
+   "state": "FL",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Ferg's Pavilion",
+   "city": "St. Petersburg",
+   "state": "FL",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Westside Motor Lounge",
+   "city": "Atlanta",
+   "state": "GA",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Martyrs'",
+   "city": "Chicago",
+   "state": "IL",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Vogue Theatre",
+   "city": "Indianapolis",
+   "state": "IN",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Coterie",
+   "city": "Kokomo",
+   "state": "IN",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "River Trash Revival 2027",
+   "city": "Medora",
+   "state": "IN",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Allegany County Fairgrounds",
+   "city": "Cumberland",
+   "state": "MD",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Warehouse On Broadway",
+   "city": "Kansas City",
+   "state": "MO",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "SHENANIGANS",
+   "city": "West Plains",
+   "state": "MO",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Eulogy at Burial Beer Co",
+   "city": "Asheville",
+   "state": "NC",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 2
+  },
+  {
+   "venue": "The Crystal Bay Club Casino Crown Room",
+   "city": "Crystal Bay",
+   "state": "NV",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Capitol Theatre",
+   "city": "Port Chester",
+   "state": "NY",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Woodlands Tavern",
+   "city": "Columbus",
+   "state": "OH",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Revolution Hall",
+   "city": "Portland",
+   "state": "OR",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Flood City Music Festival",
+   "city": "Johnstown",
+   "state": "PA",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Charleston Pour House",
+   "city": "Charleston",
+   "state": "SC",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 3
+  },
+  {
+   "venue": "Fogg Street Lawn Club",
+   "city": "Nashville",
+   "state": "TN",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Commonwealth Room",
+   "city": "Salt Lake City",
+   "state": "UT",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 2
+  },
+  {
+   "venue": "Neptune Theatre",
+   "city": "Seattle",
+   "state": "WA",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Hilton Appleton Paper Valley",
+   "city": "Appleton",
+   "state": "WI",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [
+    "Yonder Mountain String Band",
+    "Charlie Parr",
+    "Useful Jenkins",
+    "Pert' Near Sandstone",
+    "Feed The Dog",
+    "Genevieve Heyward",
+    "Mungion",
+    "Lunar Ticks",
+    "Maygen",
+    "The Birdwatcher"
+   ],
+   "shows": 1
+  },
+  {
+   "venue": "Jam Inn Music Fest 2027",
+   "city": "Appleton",
+   "state": "WI",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "High Noon Saloon",
+   "city": "Madison",
+   "state": "WI",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [
+    "Arkansauce"
+   ],
+   "shows": 2
+  },
+  {
+   "venue": "The Argo",
+   "city": "Milwaukee",
+   "state": "WI",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Holiday Inn Stevens Point - Convention Ctr",
+   "city": "Stevens Point",
+   "state": "WI",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Purple Fiddle",
+   "city": "Thomas",
+   "state": "WV",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Targhee Fest",
+   "city": "Alta",
+   "state": "WY",
+   "bands": [
+    "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  }
+ ]
+}
