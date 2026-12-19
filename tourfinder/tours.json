@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-19T21:35:45.529Z",
+ "updated": "2026-12-19T21:43:27.505Z",
  "report": {
   "Armchair Boogie": 14,
   "Dogs In A Pile": 33,
   "The Brothers Comatose": 32,
-  "The Sam Chase": "error: read 0 shows (kept last scan's 1)",
+  "The Sam Chase": 1,
   "Yonder Mountain String Band": 29,
   "The String Cheese Incident": 17,
-  "Pert Near Sandstone": "error: read 0 shows (kept last scan's 8)",
-  "Broken Compass Bluegrass": "error: page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.brokencompassbluegrass.com/\", waiting until \"domcontentloaded\"\n (kept last scan's 16)",
+  "Pert Near Sandstone": 8,
+  "Broken Compass Bluegrass": 17,
   "Fruition": "not read (screenshot)",
   "Richy Mitch & The Coal Miners": "not read (screenshot)",
   "Boot Juice": "not read (screenshot)"
@@ -1030,6 +1030,14 @@
    "venue": "Bluegrass Island Nights",
    "city": "Manteo",
    "state": "NC",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-04-22",
+   "venue": "BajaWonderGrass 2027",
+   "city": "El Sargento",
+   "state": "Mexico",
    "with": []
   },
   {

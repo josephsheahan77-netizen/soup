@@ -73,7 +73,8 @@ async function readBitWidget({ url }) {
     const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
     const MON = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?$/i;
     const DATE = /^(?:[A-Za-z]{3},\s+)?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?:\s*-\s*(?:[A-Za-z]+\.?\s+)?\d{1,2})?,?\s+(\d{4})$/i;
-    const TOWN = /^([A-Z][A-Za-z .'-]+),\s*([A-Z]{2})$/;
+    // "Bend, OR" or, outside the US, "El Sargento, Mexico".
+    const TOWN = /^([A-Z][A-Za-z .'-]+),\s*([A-Z]{2}|[A-Z][a-z]+(?: [A-Z][a-z]+)*)$/;
     // Newer plug-in: "Dec." / "19" / (optional "2027"), no year when it's within the next 12 months.
     const guessYear = (m) => { const now = new Date(); return m < now.getMonth() + 1 ? now.getFullYear() + 1 : now.getFullYear(); };
     const out = [];
