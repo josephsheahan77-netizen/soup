@@ -1,63 +1,15 @@
 {
- "updated": "2026-12-18T18:05:03.051Z",
+ "updated": "2026-12-19T17:36:41.459Z",
  "sources": {
-  "Double Mountain": 2,
+  "Double Mountain": 1,
   "Walking Man": 7,
-  "Trout Lake Hall": 36,
-  "McMenamins Edgefield": 50,
+  "Trout Lake Hall": 38,
+  "McMenamins Edgefield": 48,
   "Everybody's Brewing": 2,
   "Hood Crest Winery": 10,
   "The Ruins": 10
  },
  "shows": [
-  {
-   "act": "Moe Dixon",
-   "venue": "Hood Crest Winery",
-   "town": "Hood River",
-   "day": "2026-12-18",
-   "time": "15:30",
-   "url": "https://www.hoodcrestwinery.com/music"
-  },
-  {
-   "act": "FREE! Open Mic All Stars featuring Brian McClintic",
-   "venue": "Trout Lake Hall",
-   "town": "Trout Lake",
-   "day": "2026-12-18",
-   "time": "18:00",
-   "url": "https://troutlakehall.eventcalendarapp.com/december-18-2026"
-  },
-  {
-   "act": "Dickens Carolers",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-18",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279144-dickens-carolers"
-  },
-  {
-   "act": "County Line",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-18",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279767-county-line"
-  },
-  {
-   "act": "The Magic of Ukrainian Christmas: Carols, Traditions & Folk Songs with Inna Kovtun",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-18",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/280036-the-magic-of-ukrainian-christmas-carols-traditions-folk-songs-with-inna-kovtun"
-  },
-  {
-   "act": "The Alex Lucero Band",
-   "venue": "Double Mountain",
-   "town": "Hood River",
-   "day": "2026-12-18",
-   "time": "19:30",
-   "url": "https://doublemountainbrewery.com/event/live-music-featuring-the-alex-lucero-band/"
-  },
   {
    "act": "Patrik's Banjo Band",
    "venue": "Hood Crest Winery",
@@ -219,12 +171,12 @@
    "url": "https://www.hoodcrestwinery.com/music"
   },
   {
-   "act": "Brother Blackfoot",
+   "act": "Darci Phoenix",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
    "day": "2026-12-27",
    "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279775-brother-blackfoot"
+   "url": "https://www.mcmenamins.com/events/279775-darci-phoenix"
   },
   {
    "act": "Rick Campbell",
@@ -539,6 +491,14 @@
    "url": "https://www.mcmenamins.com/events/280755-andrew-courtneys-mystery-box"
   },
   {
+   "act": "FREE! Ben Larsen Sunday Residency",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-01-24",
+   "time": "16:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/january-24-2027"
+  },
+  {
    "act": "Galen Clark",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
@@ -601,6 +561,14 @@
    "day": "2027-01-29",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/280760-the-pete-krebs-trio"
+  },
+  {
+   "act": "The Fourth Friday Square Dance",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-29",
+   "time": "19:00",
+   "url": "https://www.mcmenamins.com/events/281043-the-fourth-friday-square-dance"
   },
   {
    "act": "Dolly & Friends with Honey Jays",
