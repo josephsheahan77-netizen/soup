@@ -2,6 +2,7 @@
 // own website, then gather every venue they play into one list.
 //   node tourfinder/fetch-tours.mjs   ->  tourfinder/tours.json and tourfinder/venues.json
 import { readFile, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { get, decode } from "../tunes/calendars.mjs";
 
 const here = new URL(".", import.meta.url);
@@ -45,12 +46,38 @@ async function readPage({ url }) {
 async function readSeated({ id }) {
   const d = JSON.parse(await get(`https://cdn.seated.com/api/tour/${id}?include=tour-events`));
   return (d.included || []).filter(x => x.type === "tour-events").map(({ attributes: a }) => {
-    const [city, state] = (a["formatted-address"] || "").split(/,\s*/);
-    return { day: a["starts-at-date-local"], venue: a["venue-name"] || "", city: city || "", state: (state || "").slice(0, 2), with: [] };
+    const [city, region = ""] = (a["formatted-address"] || "").split(/,\s*/);
+    return { day: a["starts-at-date-local"], venue: a["venue-name"] || "", city: city || "", state: region, with: [] };
   });
 }
 
-const READ = { page: readPage, seated: readSeated };
+/* A Bandsintown box on the band's own page: open the page in a browser (as a phone would) and read
+   the dates it shows, like "Jun. 25 - 27, 2027 / Ten Mile Creek Revival 2027 / Laytonville, CA". */
+async function readBitWidget({ url }) {
+  const { chromium } = createRequire(import.meta.url)("playwright");
+  const browser = await chromium.launch();
+  try {
+    const page = await (await browser.newContext()).newPage();
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
+    for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 800); await page.waitForTimeout(500); }
+    await page.waitForSelector(".bit-widget", { timeout: 20000 }).catch(() => {});
+    const text = await page.locator(".bit-widget").first().innerText().catch(() => "");
+    const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+    const DATE = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?:\s*-\s*(?:[A-Za-z]+\.?\s+)?\d{1,2})?,?\s+(\d{4})$/i;
+    const TOWN = /^([A-Z][A-Za-z .'-]+),\s*([A-Z]{2})$/;
+    const out = [];
+    lines.forEach((l, i) => {
+      const d = l.match(DATE); if (!d) return;
+      const next = lines.slice(i + 1, i + 5), t = next.findIndex(x => TOWN.test(x));
+      if (t < 1) return;
+      const [, city, state] = next[t].match(TOWN);
+      out.push({ day: iso(d[3], MONTHS[d[1].slice(0, 3).toLowerCase()], d[2]), venue: next[0], city, state, with: [] });
+    });
+    return out;
+  } finally { await browser.close(); }
+}
+
+const READ = { page: readPage, seated: readSeated, bitwidget: readBitWidget };
 const { bands } = JSON.parse(await readFile(new URL("bands.json", here), "utf8"));
 const tours = [], report = {};
 for (const b of bands) {

@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-19T18:03:40.363Z",
+ "updated": "2026-12-19T18:19:29.486Z",
  "report": {
   "Armchair Boogie": 14,
   "Dogs In A Pile": 33,
-  "The Brothers Comatose": "not read (bandsintown)",
-  "The Sam Chase": "not read (screenshot)"
+  "The Brothers Comatose": 32,
+  "The Sam Chase": 1
  },
  "tours": [
   {
@@ -13,6 +13,14 @@
    "venue": "The Vogue Theatre",
    "city": "Indianapolis",
    "state": "IN",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2026-12-31",
+   "venue": "The Center For The Arts",
+   "city": "Grass Valley",
+   "state": "CA",
    "with": []
   },
   {
@@ -29,6 +37,14 @@
    "venue": "Revolution Hall",
    "city": "Portland",
    "state": "OR",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-01-12",
+   "venue": "Jam in the Sand",
+   "city": "Montego Bay",
+   "state": "St. James Parish",
    "with": []
   },
   {
@@ -80,11 +96,27 @@
    "with": []
   },
   {
+   "band": "The Brothers Comatose",
+   "day": "2027-01-22",
+   "venue": "The Independent",
+   "city": "San Francisco",
+   "state": "CA",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-01-23",
    "venue": "Marquee Theatre",
    "city": "Tempe",
    "state": "AZ",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-01-23",
+   "venue": "The Independent",
+   "city": "San Francisco",
+   "state": "CA",
    "with": []
   },
   {
@@ -171,6 +203,62 @@
    "with": []
   },
   {
+   "band": "The Brothers Comatose",
+   "day": "2027-02-25",
+   "venue": "Lodge Room",
+   "city": "Los Angeles",
+   "state": "CA",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-02-26",
+   "venue": "Belly Up Tavern",
+   "city": "Solana Beach",
+   "state": "CA",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-02-27",
+   "venue": "Ventura Music Hall",
+   "city": "Ventura",
+   "state": "CA",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-02-28",
+   "venue": "Pappy + Harriet's",
+   "city": "Pioneertown",
+   "state": "CA",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-03-04",
+   "venue": "Old Martinez Hall",
+   "city": "Ranchos De Taos",
+   "state": "NM",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-03-05",
+   "venue": "WinterWonderGrass",
+   "city": "Steamboat Springs",
+   "state": "CO",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-03-05",
+   "venue": "Gothic Theatre",
+   "city": "Englewood",
+   "state": "CO",
+   "with": []
+  },
+  {
    "band": "Armchair Boogie",
    "day": "2027-03-19",
    "venue": "SHENANIGANS",
@@ -179,11 +267,35 @@
    "with": []
   },
   {
+   "band": "The Brothers Comatose",
+   "day": "2027-03-19",
+   "venue": "Portland House of Music and Events",
+   "city": "Portland",
+   "state": "ME",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-03-19",
+   "venue": "Back Porch Festival",
+   "city": "Northampton",
+   "state": "MA",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-03-20",
    "venue": "The Capitol Theatre",
    "city": "Port Chester",
    "state": "NY",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-03-20",
+   "venue": "Back Porch Festival",
+   "city": "Northampton",
+   "state": "MA",
    "with": []
   },
   {
@@ -203,11 +315,27 @@
    "with": []
   },
   {
+   "band": "The Brothers Comatose",
+   "day": "2027-03-25",
+   "venue": "Tigre Island Room",
+   "city": "Fernandina Beach",
+   "state": "FL",
+   "with": []
+  },
+  {
    "band": "Armchair Boogie",
    "day": "2027-03-26",
    "venue": "High Noon Saloon",
    "city": "Madison",
    "state": "WI",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-03-26",
+   "venue": "EMS Spring Bluegrass Festival",
+   "city": "Brooksville",
+   "state": "FL",
    "with": []
   },
   {
@@ -219,6 +347,14 @@
    "with": [
     "Arkansauce"
    ]
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-03-27",
+   "venue": "Sugarshack Downtown",
+   "city": "Bonita Springs",
+   "state": "FL",
+   "with": []
   },
   {
    "band": "Dogs In A Pile",
@@ -242,6 +378,14 @@
    "venue": "Saturn",
    "city": "Birmingham",
    "state": "AL",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-04-03",
+   "venue": "WinterWonderGrass Tahoe",
+   "city": "Olympic Valley",
+   "state": "CA",
    "with": []
   },
   {
@@ -293,11 +437,27 @@
    "with": []
   },
   {
+   "band": "The Brothers Comatose",
+   "day": "2027-04-14",
+   "venue": "Knuckleheads Saloon",
+   "city": "Kansas City",
+   "state": "MO",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-04-15",
    "venue": "Eulogy at Burial Beer Co",
    "city": "Asheville",
    "state": "NC",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-04-15",
+   "venue": "Off Broadway",
+   "city": "St. Louis",
+   "state": "MO",
    "with": []
   },
   {
@@ -317,11 +477,43 @@
    "with": []
   },
   {
+   "band": "The Brothers Comatose",
+   "day": "2027-04-16",
+   "venue": "Martyrs'",
+   "city": "Chicago",
+   "state": "IL",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-04-17",
+   "venue": "New Harmony Inn",
+   "city": "New Harmony",
+   "state": "IN",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-04-19",
+   "venue": "The Odeon",
+   "city": "Cleveland",
+   "state": "OH",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-04-20",
    "venue": "The Charleston Pour House",
    "city": "Charleston",
    "state": "SC",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-04-21",
+   "venue": "Rak Yard",
+   "city": "Frederick",
+   "state": "MD",
    "with": []
   },
   {
@@ -333,11 +525,35 @@
    "with": []
   },
   {
+   "band": "The Brothers Comatose",
+   "day": "2027-04-22",
+   "venue": "Bluegrass Island Nights",
+   "city": "Manteo",
+   "state": "NC",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-04-23",
    "venue": "Ferg's Pavilion",
    "city": "St. Petersburg",
    "state": "FL",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-04-23",
+   "venue": "Elevation 27",
+   "city": "Virginia Beach",
+   "state": "VA",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-04-24",
+   "venue": "Jefferson Theater",
+   "city": "Charlottesville",
+   "state": "VA",
    "with": []
   },
   {
@@ -357,6 +573,14 @@
    "with": []
   },
   {
+   "band": "The Brothers Comatose",
+   "day": "2027-05-21",
+   "venue": "Tico Time Bluegrass Festival",
+   "city": "Aztec",
+   "state": "NM",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-05-27",
    "venue": "Allegany County Fairgrounds",
@@ -365,11 +589,43 @@
    "with": []
   },
   {
+   "band": "The Brothers Comatose",
+   "day": "2027-06-04",
+   "venue": "Ogden Music Fest",
+   "city": "Ogden",
+   "state": "UT",
+   "with": []
+  },
+  {
    "band": "Armchair Boogie",
    "day": "2027-06-11",
    "venue": "River Trash Revival 2027",
    "city": "Medora",
    "state": "IN",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-06-24",
+   "venue": "Sawtooth Valley Gathering",
+   "city": "Stanley",
+   "state": "ID",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-06-24",
+   "venue": "Blue Ox Music Festival",
+   "city": "Eau Claire",
+   "state": "WI",
+   "with": []
+  },
+  {
+   "band": "The Sam Chase",
+   "day": "2027-06-25",
+   "venue": "Ten Mile Creek Revival 2027",
+   "city": "Laytonville",
+   "state": "CA",
    "with": []
   },
   {
@@ -386,6 +642,14 @@
    "venue": "Flood City Music Festival",
    "city": "Johnstown",
    "state": "PA",
+   "with": []
+  },
+  {
+   "band": "The Brothers Comatose",
+   "day": "2027-09-24",
+   "venue": "Outer Banks Bluegrass Festival",
+   "city": "Manteo",
+   "state": "NC",
    "with": []
   },
   {

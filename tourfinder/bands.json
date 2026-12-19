@@ -1,9 +1,37 @@
 {
-  "_how": "Bands to follow. Each band's tour list is read from its own website. type: page (dates written on the page), seated (Seated tour plug-in: its artist id from the tour page), bandsintown (Bandsintown plug-in: not read yet), screenshot (no tour page: add dates from a screenshot of their tour post).",
+  "_how": "Bands to follow. Each band's tour list is read from its own website. type: page (dates written on the page), seated (Seated tour list on their site: its artist id), bitwidget (Bandsintown box on their site: the page is opened in a browser and read as shown), screenshot (no tour page: add dates from a screenshot of their tour post).",
   "bands": [
-    {"name": "Armchair Boogie",       "site": "https://armchairboogiemusic.com", "tour": {"type": "page", "url": "https://armchairboogiemusic.com/tour"}},
-    {"name": "Dogs In A Pile",        "site": "https://dogsinapileofficial.com", "tour": {"type": "seated", "id": "b0e1493c-34ca-405f-8dc2-90c08fd96137"}},
-    {"name": "The Brothers Comatose", "site": "https://www.thebrotherscomatose.com", "tour": {"type": "bandsintown"}},
-    {"name": "The Sam Chase",         "site": "https://thesamchase.bandcamp.com", "tour": {"type": "screenshot"}}
+    {
+      "name": "Armchair Boogie",
+      "site": "https://armchairboogiemusic.com",
+      "tour": {
+        "type": "page",
+        "url": "https://armchairboogiemusic.com/tour"
+      }
+    },
+    {
+      "name": "Dogs In A Pile",
+      "site": "https://dogsinapileofficial.com",
+      "tour": {
+        "type": "seated",
+        "id": "b0e1493c-34ca-405f-8dc2-90c08fd96137"
+      }
+    },
+    {
+      "name": "The Brothers Comatose",
+      "site": "https://www.thebrotherscomatose.com",
+      "tour": {
+        "type": "seated",
+        "id": "c64ee7bb-4416-4438-bdf0-3a356e984ab7"
+      }
+    },
+    {
+      "name": "The Sam Chase",
+      "site": "https://thesamchase.com",
+      "tour": {
+        "type": "bitwidget",
+        "url": "https://thesamchase.com"
+      }
+    }
   ]
 }

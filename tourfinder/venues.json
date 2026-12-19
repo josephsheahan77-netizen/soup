@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T18:03:40.365Z",
+ "updated": "2026-12-19T18:19:29.487Z",
  "venues": [
   {
    "venue": "Saturn",
@@ -32,6 +32,26 @@
    "shows": 1
   },
   {
+   "venue": "The Center For The Arts",
+   "city": "Grass Valley",
+   "state": "CA",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Ten Mile Creek Revival 2027",
+   "city": "Laytonville",
+   "state": "CA",
+   "bands": [
+    "The Sam Chase"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Pacific Electric",
    "city": "Los Angeles",
    "state": "CA",
@@ -40,6 +60,36 @@
    ],
    "also": [],
    "shows": 2
+  },
+  {
+   "venue": "Lodge Room",
+   "city": "Los Angeles",
+   "state": "CA",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "WinterWonderGrass Tahoe",
+   "city": "Olympic Valley",
+   "state": "CA",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Pappy + Harriet's",
+   "city": "Pioneertown",
+   "state": "CA",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
   },
   {
    "venue": "The Fillmore",
@@ -52,14 +102,45 @@
    "shows": 1
   },
   {
+   "venue": "The Independent",
+   "city": "San Francisco",
+   "state": "CA",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 2
+  },
+  {
    "venue": "Belly Up Tavern",
    "city": "Solana Beach",
    "state": "CA",
    "bands": [
-    "Dogs In A Pile"
+    "Dogs In A Pile",
+    "The Brothers Comatose"
    ],
    "also": [],
-   "shows": 2
+   "shows": 3
+  },
+  {
+   "venue": "Ventura Music Hall",
+   "city": "Ventura",
+   "state": "CA",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Gothic Theatre",
+   "city": "Englewood",
+   "state": "CO",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
   },
   {
    "venue": "Washington's",
@@ -77,6 +158,16 @@
    "state": "CO",
    "bands": [
     "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "WinterWonderGrass",
+   "city": "Steamboat Springs",
+   "state": "CO",
+   "bands": [
+    "The Brothers Comatose"
    ],
    "also": [],
    "shows": 1
@@ -102,14 +193,35 @@
    "shows": 2
   },
   {
+   "venue": "Sugarshack Downtown",
+   "city": "Bonita Springs",
+   "state": "FL",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "EMS Spring Bluegrass Festival",
+   "city": "Brooksville",
+   "state": "FL",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Tigre Island Room",
    "city": "Fernandina Beach",
    "state": "FL",
    "bands": [
+    "The Brothers Comatose",
     "Dogs In A Pile"
    ],
    "also": [],
-   "shows": 1
+   "shows": 2
   },
   {
    "venue": "Jam Cruise 23",
@@ -152,14 +264,25 @@
    "shows": 1
   },
   {
+   "venue": "Sawtooth Valley Gathering",
+   "city": "Stanley",
+   "state": "ID",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Martyrs'",
    "city": "Chicago",
    "state": "IL",
    "bands": [
-    "Armchair Boogie"
+    "Armchair Boogie",
+    "The Brothers Comatose"
    ],
    "also": [],
-   "shows": 1
+   "shows": 2
   },
   {
    "venue": "The Vogue Theatre",
@@ -192,6 +315,26 @@
    "shows": 1
   },
   {
+   "venue": "New Harmony Inn",
+   "city": "New Harmony",
+   "state": "IN",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Back Porch Festival",
+   "city": "Northampton",
+   "state": "MA",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 2
+  },
+  {
    "venue": "Allegany County Fairgrounds",
    "city": "Cumberland",
    "state": "MD",
@@ -202,11 +345,51 @@
    "shows": 1
   },
   {
+   "venue": "Rak Yard",
+   "city": "Frederick",
+   "state": "MD",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Portland House of Music and Events",
+   "city": "Portland",
+   "state": "ME",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Warehouse On Broadway",
    "city": "Kansas City",
    "state": "MO",
    "bands": [
     "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Knuckleheads Saloon",
+   "city": "Kansas City",
+   "state": "MO",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Off Broadway",
+   "city": "St. Louis",
+   "state": "MO",
+   "bands": [
+    "The Brothers Comatose"
    ],
    "also": [],
    "shows": 1
@@ -232,6 +415,46 @@
    "shows": 2
   },
   {
+   "venue": "Bluegrass Island Nights",
+   "city": "Manteo",
+   "state": "NC",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Outer Banks Bluegrass Festival",
+   "city": "Manteo",
+   "state": "NC",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Tico Time Bluegrass Festival",
+   "city": "Aztec",
+   "state": "NM",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Old Martinez Hall",
+   "city": "Ranchos De Taos",
+   "state": "NM",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "The Crystal Bay Club Casino Crown Room",
    "city": "Crystal Bay",
    "state": "NV",
@@ -247,6 +470,16 @@
    "state": "NY",
    "bands": [
     "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Odeon",
+   "city": "Cleveland",
+   "state": "OH",
+   "bands": [
+    "The Brothers Comatose"
    ],
    "also": [],
    "shows": 1
@@ -292,11 +525,31 @@
    "shows": 3
   },
   {
+   "venue": "Jam in the Sand",
+   "city": "Montego Bay",
+   "state": "St. James Parish",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Fogg Street Lawn Club",
    "city": "Nashville",
    "state": "TN",
    "bands": [
     "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Ogden Music Fest",
+   "city": "Ogden",
+   "state": "UT",
+   "bands": [
+    "The Brothers Comatose"
    ],
    "also": [],
    "shows": 1
@@ -310,6 +563,26 @@
    ],
    "also": [],
    "shows": 2
+  },
+  {
+   "venue": "Jefferson Theater",
+   "city": "Charlottesville",
+   "state": "VA",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Elevation 27",
+   "city": "Virginia Beach",
+   "state": "VA",
+   "bands": [
+    "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
   },
   {
    "venue": "Neptune Theatre",
@@ -348,6 +621,16 @@
    "state": "WI",
    "bands": [
     "Armchair Boogie"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Blue Ox Music Festival",
+   "city": "Eau Claire",
+   "state": "WI",
+   "bands": [
+    "The Brothers Comatose"
    ],
    "also": [],
    "shows": 1
