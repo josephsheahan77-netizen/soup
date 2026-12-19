@@ -8,6 +8,8 @@ None this week.
 ## Everywhere else
 
 ## Bands on the same bill to look up
+- Billy Failing (with Broken Compass Bluegrass)
+- The Infamous Stringdusters (with Broken Compass Bluegrass)
 - Charlie Parr (with Armchair Boogie)
 - Useful Jenkins (with Armchair Boogie)
 - Feed The Dog (with Armchair Boogie)
@@ -15,8 +17,8 @@ None this week.
 - Mungion (with Armchair Boogie)
 - Lunar Ticks (with Armchair Boogie)
 - Maygen & The Birdwatcher (with Armchair Boogie)
+- Scott Gates (with Broken Compass Bluegrass)
 - Arkansauce (with Armchair Boogie)
 
 ## Couldn't read this week
-- Pert Near Sandstone: 0
-- Broken Compass Bluegrass: 0
+Every band site read fine.

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:29:05.747Z",
+ "updated": "2026-12-19T21:31:25.770Z",
  "venues": [
   {
    "venue": "Saturn",
@@ -32,6 +32,26 @@
    "shows": 1
   },
   {
+   "venue": "Humboldt Brews",
+   "city": "Arcata",
+   "state": "CA",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Auburn Lodge #7, Independent Order Of Odd Fellows",
+   "city": "Auburn",
+   "state": "CA",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "The Freight",
    "city": "Berkeley",
    "state": "CA",
@@ -56,10 +76,11 @@
    "city": "Laytonville",
    "state": "CA",
    "bands": [
-    "The Sam Chase"
+    "The Sam Chase",
+    "Broken Compass Bluegrass"
    ],
    "also": [],
-   "shows": 1
+   "shows": 2
   },
   {
    "venue": "Pacific Electric",
@@ -82,11 +103,31 @@
    "shows": 1
   },
   {
+   "venue": "Rancho Nicasio",
+   "city": "Nicasio",
+   "state": "CA",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "WinterWonderGrass Tahoe",
    "city": "Olympic Valley",
    "state": "CA",
    "bands": [
     "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Double Dose Of Wonder Grass",
+   "city": "Olympic Valley",
+   "state": "CA",
+   "bands": [
+    "Broken Compass Bluegrass"
    ],
    "also": [],
    "shows": 1
@@ -132,6 +173,18 @@
    "shows": 2
   },
   {
+   "venue": "The Chapel Presents Broken Compass",
+   "city": "San Francisco",
+   "state": "CA",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [
+    "Special Guest Scott Gates"
+   ],
+   "shows": 1
+  },
+  {
    "venue": "Belly Up Tavern",
    "city": "Solana Beach",
    "state": "CA",
@@ -161,6 +214,30 @@
    ],
    "also": [],
    "shows": 2
+  },
+  {
+   "venue": "Boulder Theater",
+   "city": "Boulder",
+   "state": "CO",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [
+    "The Infamous Stringdusters"
+   ],
+   "shows": 1
+  },
+  {
+   "venue": "Cervantes' Masterpiece Ballroom",
+   "city": "Denver",
+   "state": "CO",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [
+    "Billy Failing (Night 2)"
+   ],
+   "shows": 1
   },
   {
    "venue": "Cervantes' Masterpiece Ballroom & Cervantes' Other Side",
@@ -203,6 +280,16 @@
    "shows": 1
   },
   {
+   "venue": "Bloomgrass 2027",
+   "city": "Longmont",
+   "state": "CO",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Red Rocks Amphitheatre",
    "city": "Morrison",
    "state": "CO",
@@ -222,6 +309,16 @@
    ],
    "also": [],
    "shows": 2
+  },
+  {
+   "venue": "Winter Wondergrass 2027",
+   "city": "Steamboat Springs",
+   "state": "CO",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [],
+   "shows": 1
   },
   {
    "venue": "Club Red Telluride",
@@ -380,6 +477,26 @@
    "state": "GA",
    "bands": [
     "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Raccoon Motel",
+   "city": "Davenport",
+   "state": "IA",
+   "bands": [
+    "Pert Near Sandstone"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Xbk Live",
+   "city": "Des Moines",
+   "state": "IA",
+   "bands": [
+    "Pert Near Sandstone"
    ],
    "also": [],
    "shows": 1
@@ -706,6 +823,26 @@
    "shows": 1
   },
   {
+   "venue": "Western Lights Afterparty (Night 1)",
+   "city": "Reno",
+   "state": "NV",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Western Lights Afterparty (Night 2)",
+   "city": "Reno",
+   "state": "NV",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Sony Hall",
    "city": "New York",
    "state": "NY",
@@ -767,11 +904,41 @@
    "shows": 2
   },
   {
+   "venue": "Volcanic Theatre Pub",
+   "city": "Bend",
+   "state": "OR",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Wow Hall",
+   "city": "Eugene",
+   "state": "OR",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Revolution Hall",
    "city": "Portland",
    "state": "OR",
    "bands": [
     "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Mississippi Studios",
+   "city": "Portland",
+   "state": "OR",
+   "bands": [
+    "Broken Compass Bluegrass"
    ],
    "also": [],
    "shows": 1
@@ -813,6 +980,26 @@
    "state": "SC",
    "bands": [
     "The String Cheese Incident"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Park",
+   "city": "Rapid City",
+   "state": "SD",
+   "bands": [
+    "Pert Near Sandstone"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Club David",
+   "city": "Sioux Falls",
+   "state": "SD",
+   "bands": [
+    "Pert Near Sandstone"
    ],
    "also": [],
    "shows": 1
@@ -908,6 +1095,16 @@
    "shows": 1
   },
   {
+   "venue": "The Rabbit Box",
+   "city": "Seattle",
+   "state": "WA",
+   "bands": [
+    "Broken Compass Bluegrass"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Nectar Lounge",
    "city": "Seattle",
    "state": "WA",
@@ -922,7 +1119,8 @@
    "city": "Appleton",
    "state": "WI",
    "bands": [
-    "Armchair Boogie"
+    "Armchair Boogie",
+    "Pert Near Sandstone"
    ],
    "also": [
     "Yonder Mountain String Band",
@@ -935,7 +1133,7 @@
     "Lunar Ticks",
     "Maygen & The Birdwatcher"
    ],
-   "shows": 1
+   "shows": 2
   },
   {
    "venue": "Jam Inn Music Fest 2027",
@@ -949,11 +1147,31 @@
    "shows": 2
   },
   {
+   "venue": "Jam Inn Festival",
+   "city": "Appleton",
+   "state": "WI",
+   "bands": [
+    "Pert Near Sandstone"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Blue Ox Music Festival",
    "city": "Eau Claire",
    "state": "WI",
    "bands": [
     "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Blue Ox Music Festival 2027",
+   "city": "Eau Claire",
+   "state": "WI",
+   "bands": [
+    "Pert Near Sandstone"
    ],
    "also": [],
    "shows": 1
@@ -979,6 +1197,16 @@
     "Arkansauce"
    ],
    "shows": 2
+  },
+  {
+   "venue": "The Cooperage Milwaukee",
+   "city": "Milwaukee",
+   "state": "WI",
+   "bands": [
+    "Pert Near Sandstone"
+   ],
+   "also": [],
+   "shows": 1
   },
   {
    "venue": "The Argo",
