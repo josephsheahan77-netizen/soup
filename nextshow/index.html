@@ -59,10 +59,25 @@ form label span{font-weight:400;color:var(--soft);font-size:14px}
 #addMsg{margin:0;font-weight:600}
 .tips{color:var(--soft);font-size:14px;margin-top:14px}
 .tips b{color:var(--ink)}
+#gate{max-width:420px;margin:0 auto;padding:18vh 16px 40px;text-align:center}
+#gate form{margin-top:18px;text-align:left}
+#gate input{width:100%}
+html:not(.open) main{display:none}
+html.open #gate{display:none}
 footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 </style>
 </head>
 <body>
+<div id="gate">
+  <span class="tag">Private preview</span>
+  <h1>Next Show</h1>
+  <p class="sub">This one's just for a few friends for now.</p>
+  <form id="gateForm">
+    <label>Code <input type="text" id="gateCode" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+    <button class="btn go">Open</button>
+    <p id="gateMsg" role="status"></p>
+  </form>
+</div>
 <main>
   <span class="tag">Private preview</span>
   <h1>Next Show</h1>
@@ -119,6 +134,27 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
   </footer>
 </main>
 <script>
+// Private preview: a code keeps the page to the people it's shown to.
+// The link can carry the code (…/nextshow/#code=…) and the phone remembers it.
+(() => {
+  const FINGERPRINT = "4154a79e3aae628f07f5359c2eb013a4724eb38b659c826758b93efc30b75b70";
+  const hash = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t.trim().toLowerCase())))]
+    .map(b => b.toString(16).padStart(2, "0")).join("");
+  const remember = () => { try { localStorage.setItem("ns.open", FINGERPRINT); } catch {} };
+  const open = () => document.documentElement.classList.add("open");
+  let saved = null; try { saved = localStorage.getItem("ns.open"); } catch {}
+  if (saved === FINGERPRINT) open();
+  const fromLink = new URLSearchParams(location.hash.slice(1)).get("code");
+  if (fromLink) hash(fromLink).then(h => {
+    if (h === FINGERPRINT){ remember(); open(); }
+    history.replaceState(null, "", location.pathname + location.search);
+  });
+  document.getElementById("gateForm").onsubmit = async e => {
+    e.preventDefault();
+    if (await hash(document.getElementById("gateCode").value) === FINGERPRINT){ remember(); open(); }
+    else document.getElementById("gateMsg").textContent = "That's not it. Ask whoever sent you here for the code.";
+  };
+})();
 const SUPABASE = "https://tejtuiucbhaszlxolkou.supabase.co";
 const KEY = "sb_publishable_5TJ0qE7DynhKzA1Et5-VdQ__rbgAS_6";
 const REGIONS = [
