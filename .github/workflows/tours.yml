@@ -1,0 +1,38 @@
+# Tour finder, once a week (and whenever you run it by hand from the Actions tab):
+# reads every band's tour from the band's own website (tourfinder/bands.json),
+# writes tourfinder/new-this-week.md, and when there are new shows opens a
+# "New shows booked" issue so GitHub emails you. Separate from Soups & Tunes.
+name: Tour finder weekly
+on:
+  schedule:
+    - cron: "41 15 * * 1"   # Mondays about 7:41 am Pacific
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  tours:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Browser for bands that use a tour plug-in
+        run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Read the tours
+        id: read
+        run: node tourfinder/fetch-tours.mjs
+      - name: Save
+        run: |
+          git config user.name "Tour finder"
+          git config user.email "actions@users.noreply.github.com"
+          git add tourfinder/tours.json tourfinder/venues.json tourfinder/new-this-week.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Tour finder: weekly scan"
+          git push
+      - name: Email me when new shows are booked
+        if: steps.read.outputs.new != '0' && steps.read.outputs.new != ''
+        run: gh issue create --title "New shows booked ($(date +%b\ %d))" --body-file tourfinder/new-this-week.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

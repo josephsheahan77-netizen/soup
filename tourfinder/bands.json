@@ -1,37 +1,93 @@
 {
-  "_how": "Bands to follow. Each band's tour list is read from its own website. type: page (dates written on the page), seated (Seated tour list on their site: its artist id), bitwidget (Bandsintown box on their site: the page is opened in a browser and read as shown), screenshot (no tour page: add dates from a screenshot of their tour post).",
-  "bands": [
-    {
-      "name": "Armchair Boogie",
-      "site": "https://armchairboogiemusic.com",
-      "tour": {
-        "type": "page",
-        "url": "https://armchairboogiemusic.com/tour"
-      }
-    },
-    {
-      "name": "Dogs In A Pile",
-      "site": "https://dogsinapileofficial.com",
-      "tour": {
-        "type": "seated",
-        "id": "b0e1493c-34ca-405f-8dc2-90c08fd96137"
-      }
-    },
-    {
-      "name": "The Brothers Comatose",
-      "site": "https://www.thebrotherscomatose.com",
-      "tour": {
-        "type": "seated",
-        "id": "c64ee7bb-4416-4438-bdf0-3a356e984ab7"
-      }
-    },
-    {
-      "name": "The Sam Chase",
-      "site": "https://thesamchase.com",
-      "tour": {
-        "type": "bitwidget",
-        "url": "https://thesamchase.com"
-      }
-    }
-  ]
+ "_how": "Bands to follow. Each band's tour list is read from its own website. type: page (dates written on the page), seated (Seated tour list on their site: its artist id), bitwidget (Bandsintown box on their site: the page is opened in a browser and read as shown), screenshot (no tour page: add dates from a screenshot of their tour post).",
+ "bands": [
+  {
+   "name": "Armchair Boogie",
+   "site": "https://armchairboogiemusic.com",
+   "tour": {
+    "type": "page",
+    "url": "https://armchairboogiemusic.com/tour"
+   }
+  },
+  {
+   "name": "Dogs In A Pile",
+   "site": "https://dogsinapileofficial.com",
+   "tour": {
+    "type": "seated",
+    "id": "b0e1493c-34ca-405f-8dc2-90c08fd96137"
+   }
+  },
+  {
+   "name": "The Brothers Comatose",
+   "site": "https://www.thebrotherscomatose.com",
+   "tour": {
+    "type": "seated",
+    "id": "c64ee7bb-4416-4438-bdf0-3a356e984ab7"
+   }
+  },
+  {
+   "name": "The Sam Chase",
+   "site": "https://thesamchase.com",
+   "tour": {
+    "type": "bitwidget",
+    "url": "https://thesamchase.com"
+   }
+  },
+  {
+   "name": "Yonder Mountain String Band",
+   "site": "https://www.yondermountain.com",
+   "tour": {
+    "type": "bitwidget",
+    "url": "https://www.yondermountain.com/tour/"
+   }
+  },
+  {
+   "name": "The String Cheese Incident",
+   "site": "https://www.stringcheeseincident.com",
+   "tour": {
+    "type": "seated",
+    "id": "0d975a96-3e67-4bc5-9a1d-b05585b66ce6"
+   }
+  },
+  {
+   "name": "Pert Near Sandstone",
+   "site": "https://www.pertnearsandstone.com",
+   "tour": {
+    "type": "bitwidget",
+    "url": "https://www.pertnearsandstone.com/tour"
+   }
+  },
+  {
+   "name": "Broken Compass Bluegrass",
+   "site": "https://www.brokencompassbluegrass.com",
+   "tour": {
+    "type": "bitwidget",
+    "url": "https://www.brokencompassbluegrass.com"
+   }
+  },
+  {
+   "name": "Fruition",
+   "site": "",
+   "tour": {
+    "type": "screenshot",
+    "note": "fruitionmusic.com is a parked domain; own site not found yet. Final tour ends Jan 29 2027 (Neptune, Seattle)."
+   }
+  },
+  {
+   "name": "Richy Mitch & The Coal Miners",
+   "site": "",
+   "tour": {
+    "type": "screenshot",
+    "note": "No band website found; only SoundCloud (rmcmband)."
+   }
+  },
+  {
+   "name": "Boot Juice",
+   "site": "https://bootjuice.bandcamp.com",
+   "tour": {
+    "type": "screenshot",
+    "note": "Only a Bandcamp page, which blocks automated reads."
+   }
+  }
+ ]
 }

@@ -1,10 +1,17 @@
 {
- "updated": "2026-12-19T18:19:29.486Z",
+ "updated": "2026-12-19T21:05:41.700Z",
  "report": {
   "Armchair Boogie": 14,
   "Dogs In A Pile": 33,
   "The Brothers Comatose": 32,
-  "The Sam Chase": 1
+  "The Sam Chase": 1,
+  "Yonder Mountain String Band": 29,
+  "The String Cheese Incident": 17,
+  "Pert Near Sandstone": 8,
+  "Broken Compass Bluegrass": 16,
+  "Fruition": "not read (screenshot)",
+  "Richy Mitch & The Coal Miners": "not read (screenshot)",
+  "Boot Juice": "not read (screenshot)"
  },
  "tours": [
   {
@@ -16,12 +23,32 @@
    "with": []
   },
   {
+   "band": "Broken Compass Bluegrass",
+   "day": "2026-12-19",
+   "venue": "Cervantes' Masterpiece Ballroom",
+   "city": "Denver",
+   "state": "CO",
+   "with": [
+    "Billy Failing (Night 2)"
+   ]
+  },
+  {
    "band": "The Brothers Comatose",
    "day": "2026-12-31",
    "venue": "The Center For The Arts",
    "city": "Grass Valley",
    "state": "CA",
    "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2026-12-31",
+   "venue": "Boulder Theater",
+   "city": "Boulder",
+   "state": "CO",
+   "with": [
+    "The Infamous Stringdusters"
+   ]
   },
   {
    "band": "Dogs In A Pile",
@@ -56,11 +83,35 @@
    "with": []
   },
   {
+   "band": "The String Cheese Incident",
+   "day": "2027-01-14",
+   "venue": "Florida Theatre",
+   "city": "Jacksonville",
+   "state": "FL",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-01-15",
    "venue": "Pacific Electric",
    "city": "Los Angeles",
    "state": "CA",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-01-15",
+   "venue": "Cervantes' Masterpiece Ballroom & Cervantes' Other Side",
+   "city": "Denver",
+   "state": "CO",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-01-15",
+   "venue": "FTL War Memorial",
+   "city": "Fort Lauderdale",
+   "state": "FL",
    "with": []
   },
   {
@@ -72,6 +123,22 @@
    "with": []
   },
   {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-01-16",
+   "venue": "Cervantes' Masterpiece Ballroom & Cervantes' Other Side",
+   "city": "Denver",
+   "state": "CO",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-01-16",
+   "venue": "Jannus Live",
+   "city": "St. Petersburg",
+   "state": "FL",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-01-17",
    "venue": "The Fillmore",
@@ -80,11 +147,67 @@
    "with": []
   },
   {
+   "band": "The String Cheese Incident",
+   "day": "2027-01-17",
+   "venue": "Jannus Live",
+   "city": "St. Petersburg",
+   "state": "FL",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-01-19",
+   "venue": "The Rail",
+   "city": "Lexington",
+   "state": "KY",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-01-20",
+   "venue": "Tally Ho Theater",
+   "city": "Leesburg",
+   "state": "VA",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-01-20",
+   "venue": "Durham Performing Arts Center",
+   "city": "Durham",
+   "state": "NC",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-01-21",
    "venue": "Belly Up Tavern",
    "city": "Solana Beach",
    "state": "CA",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-01-21",
+   "venue": "Gordon Center For Performing Arts",
+   "city": "Owings Mills",
+   "state": "MD",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-01-21",
+   "venue": "Peace Center Concert Hall",
+   "city": "Greenville",
+   "state": "SC",
+   "with": []
+  },
+  {
+   "band": "Pert Near Sandstone",
+   "day": "2027-01-21",
+   "venue": "Xbk Live",
+   "city": "Des Moines",
+   "state": "IA",
    "with": []
   },
   {
@@ -101,6 +224,30 @@
    "venue": "The Independent",
    "city": "San Francisco",
    "state": "CA",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-01-22",
+   "venue": "Sony Hall",
+   "city": "New York",
+   "state": "NY",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-01-22",
+   "venue": "Tabernacle",
+   "city": "Atlanta",
+   "state": "GA",
+   "with": []
+  },
+  {
+   "band": "Pert Near Sandstone",
+   "day": "2027-01-22",
+   "venue": "Raccoon Motel",
+   "city": "Davenport",
+   "state": "IA",
    "with": []
   },
   {
@@ -120,6 +267,38 @@
    "with": []
   },
   {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-01-23",
+   "venue": "The Cabot",
+   "city": "Beverly",
+   "state": "MA",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-01-23",
+   "venue": "Tabernacle",
+   "city": "Atlanta",
+   "state": "GA",
+   "with": []
+  },
+  {
+   "band": "Pert Near Sandstone",
+   "day": "2027-01-23",
+   "venue": "The Cooperage Milwaukee",
+   "city": "Milwaukee",
+   "state": "WI",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-01-23",
+   "venue": "Humboldt Brews",
+   "city": "Arcata",
+   "state": "CA",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-01-24",
    "venue": "La Rosa",
@@ -128,11 +307,43 @@
    "with": []
   },
   {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-01-24",
+   "venue": "Beston Hall at Nazareth University",
+   "city": "Rochester",
+   "state": "NY",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-01-24",
+   "venue": "Rancho Nicasio",
+   "city": "Nicasio",
+   "state": "CA",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-01-26",
    "venue": "Club Red Telluride",
    "city": "Telluride",
    "state": "CO",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-01-26",
+   "venue": "Beachland Ballroom & Tavern",
+   "city": "Cleveland",
+   "state": "OH",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-01-27",
+   "venue": "Space",
+   "city": "Evanston",
+   "state": "IL",
    "with": []
   },
   {
@@ -150,8 +361,7 @@
     "Genevieve Heyward",
     "Mungion",
     "Lunar Ticks",
-    "Maygen",
-    "The Birdwatcher"
+    "Maygen & The Birdwatcher"
    ]
   },
   {
@@ -163,11 +373,43 @@
    "with": []
   },
   {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-01-28",
+   "venue": "Space",
+   "city": "Evanston",
+   "state": "IL",
+   "with": []
+  },
+  {
+   "band": "Pert Near Sandstone",
+   "day": "2027-01-28",
+   "venue": "Hilton Appleton Paper Valley",
+   "city": "Appleton",
+   "state": "WI",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-01-29",
    "venue": "The Commonwealth Room",
    "city": "Salt Lake City",
    "state": "UT",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-01-29",
+   "venue": "Jam Inn Music Fest 2027",
+   "city": "Appleton",
+   "state": "WI",
+   "with": []
+  },
+  {
+   "band": "Pert Near Sandstone",
+   "day": "2027-01-29",
+   "venue": "Jam Inn Festival",
+   "city": "Appleton",
+   "state": "WI",
    "with": []
   },
   {
@@ -187,11 +429,99 @@
    "with": []
   },
   {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-02-02",
+   "venue": "Flagstar Strand Theatre",
+   "city": "Pontiac",
+   "state": "MI",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-02-03",
+   "venue": "Woodlands Tavern",
+   "city": "Columbus",
+   "state": "OH",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-02-04",
    "venue": "Jam Cruise 23",
    "city": "Miami",
    "state": "FL",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-02-04",
+   "venue": "The Park Theater",
+   "city": "Mcminnville",
+   "state": "TN",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-02-05",
+   "venue": "Variety Playhouse",
+   "city": "Atlanta",
+   "state": "GA",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-02-06",
+   "venue": "Ocala Citizens' Circle",
+   "city": "Ocala",
+   "state": "FL",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-02-09",
+   "venue": "Mississippi Studios",
+   "city": "Portland",
+   "state": "OR",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-02-10",
+   "venue": "Volcanic Theatre Pub",
+   "city": "Bend",
+   "state": "OR",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-02-11",
+   "venue": "The Rabbit Box",
+   "city": "Seattle",
+   "state": "WA",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-02-12",
+   "venue": "Wow Hall",
+   "city": "Eugene",
+   "state": "OR",
+   "with": []
+  },
+  {
+   "band": "Pert Near Sandstone",
+   "day": "2027-02-19",
+   "venue": "Club David",
+   "city": "Sioux Falls",
+   "state": "SD",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-02-19",
+   "venue": "Western Lights Afterparty (Night 1)",
+   "city": "Reno",
+   "state": "NV",
    "with": []
   },
   {
@@ -203,12 +533,38 @@
    "with": []
   },
   {
+   "band": "Pert Near Sandstone",
+   "day": "2027-02-20",
+   "venue": "The Park",
+   "city": "Rapid City",
+   "state": "SD",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-02-20",
+   "venue": "Western Lights Afterparty (Night 2)",
+   "city": "Reno",
+   "state": "NV",
+   "with": []
+  },
+  {
    "band": "The Brothers Comatose",
    "day": "2027-02-25",
    "venue": "Lodge Room",
    "city": "Los Angeles",
    "state": "CA",
    "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-02-25",
+   "venue": "The Chapel Presents Broken Compass",
+   "city": "San Francisco",
+   "state": "CA",
+   "with": [
+    "Special Guest Scott Gates"
+   ]
   },
   {
    "band": "The Brothers Comatose",
@@ -219,11 +575,27 @@
    "with": []
   },
   {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-02-26",
+   "venue": "Nectar Lounge",
+   "city": "Seattle",
+   "state": "WA",
+   "with": []
+  },
+  {
    "band": "The Brothers Comatose",
    "day": "2027-02-27",
    "venue": "Ventura Music Hall",
    "city": "Ventura",
    "state": "CA",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-02-27",
+   "venue": "Nectar Lounge",
+   "city": "Seattle",
+   "state": "WA",
    "with": []
   },
   {
@@ -256,6 +628,110 @@
    "venue": "Gothic Theatre",
    "city": "Englewood",
    "state": "CO",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-03-05",
+   "venue": "The Freight",
+   "city": "Berkeley",
+   "state": "CA",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-03-05",
+   "venue": "WinterWonderGrass",
+   "city": "Steamboat Springs",
+   "state": "CO",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-03-05",
+   "venue": "Winter Wondergrass 2027",
+   "city": "Steamboat Springs",
+   "state": "CO",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-03-06",
+   "venue": "The Freight",
+   "city": "Berkeley",
+   "state": "CA",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-03-06",
+   "venue": "Belly Up Aspen",
+   "city": "Aspen",
+   "state": "CO",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-03-07",
+   "venue": "Harlow's",
+   "city": "Sacramento",
+   "state": "CA",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-03-07",
+   "venue": "Belly Up Aspen",
+   "city": "Aspen",
+   "state": "CO",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-03-09",
+   "venue": "The Waiting Room Lounge",
+   "city": "Omaha",
+   "state": "NE",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-03-10",
+   "venue": "Wildwood Smokehouse & Saloon",
+   "city": "Iowa City",
+   "state": "IA",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-03-11",
+   "venue": "Knuckleheads",
+   "city": "Kansas City",
+   "state": "MO",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-03-12",
+   "venue": "The Sheldon Concert Hall and Galleries",
+   "city": "St. Louis",
+   "state": "MO",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-03-13",
+   "venue": "The Castle Theatre",
+   "city": "Bloomington",
+   "state": "IL",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-03-13",
+   "venue": "Auburn Lodge #7, Independent Order Of Odd Fellows",
+   "city": "Auburn",
+   "state": "CA",
    "with": []
   },
   {
@@ -339,6 +815,14 @@
    "with": []
   },
   {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-03-26",
+   "venue": "Charleston Pour House",
+   "city": "Charleston",
+   "state": "SC",
+   "with": []
+  },
+  {
    "band": "Armchair Boogie",
    "day": "2027-03-27",
    "venue": "High Noon Saloon",
@@ -354,6 +838,14 @@
    "venue": "Sugarshack Downtown",
    "city": "Bonita Springs",
    "state": "FL",
+   "with": []
+  },
+  {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-03-27",
+   "venue": "Charleston Pour House",
+   "city": "Charleston",
+   "state": "SC",
    "with": []
   },
   {
@@ -384,6 +876,14 @@
    "band": "The Brothers Comatose",
    "day": "2027-04-03",
    "venue": "WinterWonderGrass Tahoe",
+   "city": "Olympic Valley",
+   "state": "CA",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-04-03",
+   "venue": "Double Dose Of Wonder Grass",
    "city": "Olympic Valley",
    "state": "CA",
    "with": []
@@ -573,6 +1073,14 @@
    "with": []
   },
   {
+   "band": "Broken Compass Bluegrass",
+   "day": "2027-05-08",
+   "venue": "Bloomgrass 2027",
+   "city": "Longmont",
+   "state": "CO",
+   "with": []
+  },
+  {
    "band": "The Brothers Comatose",
    "day": "2027-05-21",
    "venue": "Tico Time Bluegrass Festival",
@@ -605,6 +1113,14 @@
    "with": []
   },
   {
+   "band": "Yonder Mountain String Band",
+   "day": "2027-06-20",
+   "venue": "Telluride Bluegrass Festival 2027",
+   "city": "Telluride",
+   "state": "CO",
+   "with": []
+  },
+  {
    "band": "The Brothers Comatose",
    "day": "2027-06-24",
    "venue": "Sawtooth Valley Gathering",
@@ -621,7 +1137,31 @@
    "with": []
   },
   {
+   "band": "The String Cheese Incident",
+   "day": "2027-06-24",
+   "venue": "Electric Forest Festival",
+   "city": "Rothbury",
+   "state": "MI",
+   "with": []
+  },
+  {
    "band": "The Sam Chase",
+   "day": "2027-06-25",
+   "venue": "Ten Mile Creek Revival 2027",
+   "city": "Laytonville",
+   "state": "CA",
+   "with": []
+  },
+  {
+   "band": "Pert Near Sandstone",
+   "day": "2027-06-25",
+   "venue": "Blue Ox Music Festival 2027",
+   "city": "Eau Claire",
+   "state": "WI",
+   "with": []
+  },
+  {
+   "band": "Broken Compass Bluegrass",
    "day": "2027-06-25",
    "venue": "Ten Mile Creek Revival 2027",
    "city": "Laytonville",
@@ -637,11 +1177,43 @@
    "with": []
   },
   {
+   "band": "The String Cheese Incident",
+   "day": "2027-07-16",
+   "venue": "Red Rocks Amphitheatre",
+   "city": "Morrison",
+   "state": "CO",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-07-22",
    "venue": "Flood City Music Festival",
    "city": "Johnstown",
    "state": "PA",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-07-24",
+   "venue": "Flood City Music Festival",
+   "city": "Johnstown",
+   "state": "PA",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-08-07",
+   "venue": "Grand Targhee Bluegrass Festival",
+   "city": "Alta",
+   "state": "WY",
+   "with": []
+  },
+  {
+   "band": "The String Cheese Incident",
+   "day": "2027-08-13",
+   "venue": "The Pines Music Park",
+   "city": "Eau Claire",
+   "state": "WI",
    "with": []
   },
   {
