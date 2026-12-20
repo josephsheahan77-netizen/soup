@@ -280,8 +280,13 @@ function renderShows(){
     const st = view.startsWith("s:") ? view.slice(2) : null;
     const here = list.filter(s => st ? s.state === st : regionOf(s.state) === region);
     const label = st ? (STATES[st] || st) : region;
-    html = here.length ? byMonth(here)
-      : `<div class="empty">None of your bands are playing ${esc(label)} yet.${view === "home" ? " Pick Everywhere above to see the rest." : ""}</div>`;
+    // Soonest first, the next two months; later dates behind a button.
+    const until = new Date(Date.now() + 61 * 864e5).toLocaleDateString("en-CA", {timeZone: "America/Los_Angeles"});
+    const soon = here.filter(s => s.day <= until), later = here.filter(s => s.day > until);
+    html = `<h2 style="margin-top:4px">Coming up<small>next 2 months</small></h2>` +
+      (soon.length ? byMonth(soon) : `<div class="empty">None of your bands are playing ${esc(label)} in the next two months.${later.length ? "" : view === "home" ? " Pick Everywhere above to see the rest." : ""}</div>`) +
+      (later.length ? (showLater ? `<h2>Later</h2>` + byMonth(later) + `<button class="btn" data-later="0" style="width:100%">Hide later dates</button>`
+        : `<button class="btn" data-later="1" style="width:100%;margin-top:4px">Later dates (${later.length})</button>`) : "");
     html += alsoNear(s => st ? s.state === st : regionOf(s.state) === region, label);
   }
   $("#showList").innerHTML = html || `<div class="empty">No shows yet.</div>`;
@@ -289,7 +294,7 @@ function renderShows(){
 
 // "Also near you": everything else on the venue calendars in this area, next 60 days.
 // Your genres by default; "Everything" shows the lot. The choice stays on the phone.
-let nearAll = load("tf.nearAll", false), openBand = "", openVenue = "";
+let nearAll = load("tf.nearAll", false), openBand = "", openVenue = "", showLater = false;
 function alsoNear(inArea, label){
   const until = new Date(Date.now() + 60 * 864e5).toLocaleDateString("en-CA", {timeZone: "America/Los_Angeles"});
   const area = venueShows.filter(s => s.day >= today && s.day <= until && inArea(s) && !(s.band && on(s.band)));
@@ -442,6 +447,8 @@ $("#view").onchange = e => { view = e.target.value; renderShows(); };
 $("#showList").onclick = e => {
   const c = e.target.closest("[data-near]");
   if (c){ nearAll = c.dataset.near === "1"; save("tf.nearAll", nearAll); renderShows(); return; }
+  const l = e.target.closest("[data-later]");
+  if (l){ showLater = l.dataset.later === "1"; renderShows(); return; }
   const g = e.target.closest("[data-goto]");
   if (g){ e.preventDefault(); tab(g.dataset.goto); scrollTo({top: 0}); }
 };
