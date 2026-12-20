@@ -85,6 +85,10 @@ async function festival(url) {
         .filter(e => e.children.length === 0 || e.matches("a,li,h1,h2,h3,h4,h5,h6"))
         .map(e => e.innerText || "")).catch(() => []));
       texts.push(...await f.$$eval("img[alt]", els => els.map(e => e.alt)).catch(() => []));
+      // Names that only appear in links: /artist-page/sierra-hull, /artists/billy-strings
+      texts.push(...await f.$$eval("a[href]", els => els.map(e => e.getAttribute("href"))
+        .map(h => (h.match(/\/(?:artists?|artist-page|performers?|bands?|lineup)\/([a-z0-9-]{3,60})\/?$/i) || [])[1])
+        .filter(Boolean).map(x => x.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase()))).catch(() => []));
     }
     const ld = await page.$$eval("script[type='application/ld+json']", s => s.map(x => x.textContent)).catch(() => []);
     return { texts, ld, title: await page.title(), body: await page.innerText("body").catch(() => "") };

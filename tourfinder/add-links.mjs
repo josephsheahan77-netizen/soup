@@ -138,14 +138,14 @@ async function addVenue(link, list) {
 }
 
 // A playlist or festival: every artist gets looked up for their own website, then checked like a band.
-const MAX_ARTISTS = 40;
+const MAX_ARTISTS = +(process.env.TF_MAX_ARTISTS || 40);
 async function addList(link, bands, festivals) {
   const got = await artistsFrom(link.url, link.kind);
   const title = link.name || got.title || host(link.url);
   const known = new Set(bands.map(b => b.name.toLowerCase()));
   const from = link.kind === "festival" ? { festival: title } : null;
   const results = { added: [], known: [], noSite: [], unreadable: [] }, lineup = [];
-  for (const name of got.artists.slice(0, link.kind === "festival" ? 120 : MAX_ARTISTS)) {
+  for (const name of got.artists.slice(0, link.kind === "festival" ? +(process.env.TF_MAX_ARTISTS || 120) : MAX_ARTISTS)) {
     let a = null;
     if (known.has(name.toLowerCase())) { results.known.push(name); lineup.push(name); continue; }
     try { a = await findArtist(name, { site: true }); } catch { results.unreadable.push(name); continue; }
