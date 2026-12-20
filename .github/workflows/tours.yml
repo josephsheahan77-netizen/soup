@@ -10,6 +10,9 @@ on:
 permissions:
   contents: write
   issues: write
+concurrency:
+  group: nextshow
+  cancel-in-progress: false
 jobs:
   tours:
     runs-on: ubuntu-latest
@@ -33,12 +36,13 @@ jobs:
         run: |
           git config user.name "Tour finder"
           git config user.email "actions@users.noreply.github.com"
-          git add tourfinder/tours.json tourfinder/venues.json tourfinder/new-this-week.md tourfinder/bands.json tourfinder/venues-northwest.json tourfinder/links-checked.json tourfinder/links-this-week.json tourfinder/venue-shows.json
+          git add tourfinder/
           git diff --cached --quiet && exit 0
           git commit -m "Tour finder: weekly scan"
-          git push
+          git pull --rebase && git push
       - name: Email me when new shows are booked
         if: (steps.read.outputs.new != '0' && steps.read.outputs.new != '') || (steps.read.outputs.added != '0' && steps.read.outputs.added != '')
-        run: gh issue create --title "Tour finder: new shows and links ($(date +%b\ %d))" --body-file tourfinder/new-this-week.md
+        run: |
+          gh issue create --title "Next Show: new shows and links ($(date '+%b %d'))" --body-file tourfinder/new-this-week.md
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
