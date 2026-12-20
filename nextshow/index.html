@@ -94,6 +94,16 @@ html.open #gate{display:none}
 .fest .lineup{color:var(--soft);font-size:14px;margin-top:6px}
 .fest .show{background:var(--ground)}
 .genres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.trip{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.trip summary{font-weight:600;padding:12px 14px;cursor:pointer;list-style:none}
+.trip summary::-webkit-details-marker{display:none}
+.trip summary::after{content:"›";float:right;color:var(--soft);font-size:20px;line-height:1}
+.trip[open] summary::after{transform:rotate(90deg)}
+.trip summary span{font-weight:400;color:var(--soft)}
+.trip form{border:0;border-radius:0 0 12px 12px;border-top:1px solid var(--line)}
+input[type=date]{font:600 15px "Work Sans",sans-serif;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;color-scheme:dark}
+#tripList:empty{display:none}
+#tripList{margin-bottom:18px}
 footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 </style>
 </head>
@@ -123,6 +133,18 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
   </nav>
 
   <section id="shows" hidden>
+    <details id="trip" class="trip">
+      <summary>Going somewhere? <span id="tripSum"></span></summary>
+      <form id="tripForm">
+        <label>Where <select id="tripState" required></select></label>
+        <label><div>City <span>(optional)</span></div><input type="text" id="tripCity" placeholder="Denver" autocomplete="off" autocapitalize="words"></label>
+        <div class="row"><label style="flex:1">From <input type="date" id="tripFrom" required></label>
+          <label style="flex:1">To <input type="date" id="tripTo" required></label></div>
+        <div class="row"><button class="btn go" style="flex:1">Show my bands there</button>
+          <button type="button" class="btn" id="tripClear">Clear trip</button></div>
+      </form>
+    </details>
+    <div id="tripList"></div>
     <select id="view" aria-label="Where to look"></select>
     <div id="showList"></div>
   </section>
@@ -449,7 +471,41 @@ function fillMenus(){
   $("#view").value = view;
 }
 
-function all(){ fillMenus(); renderShows(); renderVenues(); renderVenueShows(); renderBoxOffices(); renderIwic(); }
+/* Travel mode: pick a place and dates and see which of your bands play there.
+   Shows in the city you typed come first; the rest of the state after (Red Rocks is in
+   Morrison, not Denver). Bands other people follow are listed last, to find new ones.
+   The trip stays on this phone. */
+let trip = load("tf.trip", null);
+const fmtDay = iso => day(iso).toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"});
+function renderTrip(){
+  const states = Object.entries(STATES).sort((a, b) => a[1].localeCompare(b[1]));
+  if (!$("#tripState").options.length)
+    $("#tripState").innerHTML = `<option value="">Pick a state</option>` + states.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("");
+  if (!trip){ $("#tripList").innerHTML = ""; $("#tripSum").textContent = ""; return; }
+  $("#tripState").value = trip.state; $("#tripCity").value = trip.city || ""; $("#tripFrom").value = trip.from; $("#tripTo").value = trip.to;
+  const where = (trip.city ? trip.city + ", " : "") + (STATES[trip.state] || trip.state);
+  $("#tripSum").textContent = `${where}, ${fmtDay(trip.from)} to ${fmtDay(trip.to)}`;
+  const inTrip = tours.filter(s => s.state === trip.state && s.day >= trip.from && s.day <= trip.to);
+  const cityHit = s => trip.city && vkey(s.city) === vkey(trip.city);
+  const order = (a, b) => (cityHit(b) - cityHit(a)) || a.day.localeCompare(b.day);
+  const mineThere = inTrip.filter(s => on(s.band)).sort(order), others = inTrip.filter(s => !on(s.band)).sort(order);
+  const near = trip.city ? mineThere.filter(cityHit) : mineThere, rest = trip.city ? mineThere.filter(s => !cityHit(s)) : [];
+  $("#tripList").innerHTML = `<h2 style="margin-top:4px">${esc(where)}<small>${fmtDay(trip.from)} to ${fmtDay(trip.to)}</small></h2>` +
+    (mineThere.length ? (near.length ? near.map(showCard).join("") : "") +
+      (rest.length ? `<h3>Elsewhere in ${esc(STATES[trip.state] || trip.state)}</h3>` + rest.map(showCard).join("") : "")
+      : `<div class="empty">None of your bands are playing ${esc(where)} those days.</div>`) +
+    (others.length ? `<h3>Other bands on Next Show playing there</h3>` + others.map(showCard).join("") : "");
+}
+$("#tripForm").onsubmit = e => {
+  e.preventDefault();
+  let from = $("#tripFrom").value, to = $("#tripTo").value;
+  if (to < from) [from, to] = [to, from];
+  trip = {state: $("#tripState").value, city: $("#tripCity").value.trim(), from, to};
+  save("tf.trip", trip); $("#trip").open = false; renderTrip();
+};
+$("#tripClear").onclick = () => { trip = null; save("tf.trip", null); $("#tripForm").reset(); renderTrip(); };
+
+function all(){ fillMenus(); renderTrip(); renderShows(); renderVenues(); renderVenueShows(); renderBoxOffices(); renderIwic(); }
 
 const TABS = ["bands","shows","venues","iwic","add"];
 let currentTab = "bands";
