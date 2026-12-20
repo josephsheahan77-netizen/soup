@@ -152,7 +152,7 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
   </section>
 
   <section id="add" hidden>
-    <p class="sub">Add a band's or venue's website, a playlist, or a festival lineup. We check it within about 15 minutes and add what we can read.</p>
+    <p class="sub">Add a band's or venue's website, a playlist, or a festival lineup. We check it early each morning and add what we can read.</p>
     <form id="addForm">
       <label>Website link
         <div class="row"><input type="url" id="addUrl" placeholder="https://bandname.com/tour" required autocomplete="off" autocapitalize="off">
@@ -414,7 +414,7 @@ function renderIwic(){
   const known = new Set(festivals.map(f => f.url.toLowerCase()));
   const pending = [...wish].filter(u => !known.has(u));
   $("#festList").innerHTML = festivals.filter(f => wish.has(f.url.toLowerCase())).map(f => festCard(f, true)).join("") +
-    pending.map(u => `<div class="fest"><div class="n">${esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</div><p class="where">Reading the lineup. Check back in about 15 minutes.</p></div>`).join("")
+    pending.map(u => `<div class="fest"><div class="n">${esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</div><p class="where">We'll read the lineup early tomorrow morning.</p></div>`).join("")
     || `<div class="empty">No festivals yet. Add one from the Add tab: paste the festival's lineup page and pick Festival.</div>`;
   const others = festivals.filter(f => !wish.has(f.url.toLowerCase()));
   $("#festOthers").innerHTML = others.map(f => festCard(f, false)).join("") || `<div class="empty">None yet.</div>`;
@@ -507,9 +507,9 @@ $("#addForm").onsubmit = async e => {
       myLinks.add(url.toLowerCase()); save("tf.mine", [...myLinks]);
       if (kind === "festival"){ wish.add(url.toLowerCase()); save("tf.wish", [...wish]); renderIwic(); }
     }
-    $("#addMsg").textContent = said === "ok" ? (kind === "festival" ? "Thanks! We'll read the lineup in about 15 minutes. It'll show on your IWIC tab."
-        : kind === "playlist" ? "Thanks! We'll look up every artist in about 15 minutes (big playlists take longer). They'll show under My bands."
-        : `Thanks! We'll check that ${kind}'s site in about 15 minutes.`)
+    $("#addMsg").textContent = said === "ok" ? (kind === "festival" ? "Thanks! We'll read the lineup early tomorrow morning. It'll show on your IWIC tab."
+        : kind === "playlist" ? "Thanks! We'll look up every artist early tomorrow morning. They'll show under My bands."
+        : `Thanks! We'll check that ${kind}'s site early tomorrow morning.`)
       : said === "bad link" ? "That doesn't look like a website link." : "Couldn't add it right now. Try again later.";
     if (said === "ok"){ $("#addUrl").value = ""; $("#addName").value = ""; $("#addNames").value = ""; }
   } catch { $("#addMsg").textContent = "Couldn't add it right now. Try again later."; }

@@ -52,7 +52,7 @@ for (const s of tours) for (const raw of s.with) {
   if (!a || known.has(norm(a)) || a.length > 50) continue;
   coBills.set(a, (coBills.get(a) || new Set()).add(s.band));
 }
-// Everything checked in the last 7 days (links are now checked every 15 minutes, not just on Mondays).
+// Everything checked in the last 7 days (links are now checked every morning, not just on Mondays).
 const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
 const added = Object.entries(await readFile(new URL("links-checked.json", here), "utf8").then(JSON.parse).catch(() => ({})))
   .filter(([, l]) => l.checked >= weekAgo).map(([url, l]) => ({ url, ...l }));

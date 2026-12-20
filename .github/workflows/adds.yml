@@ -1,10 +1,10 @@
 # Next Show: links people add on the page (bands, venues, playlists, festivals) are
-# checked within about 15 minutes, instead of waiting for Monday's scan.
+# checked once a day, early morning, instead of waiting for Monday's scan.
 # Most runs take a few seconds: they only ask Supabase whether anything new was added.
-name: Next Show quick adds
+name: Next Show daily adds
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "23 13 * * *"   # every day about 5:23 am Pacific
   workflow_dispatch:
 permissions:
   contents: write

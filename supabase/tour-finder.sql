@@ -39,7 +39,7 @@ begin
   return 'ok';
 end $$;
 
--- The scan's list (checked every 15 minutes for new ones): links from the last 120 days.
+-- The scan's list (checked every morning for new ones): links from the last 120 days.
 drop function if exists public.tf_links_recent();
 create or replace function public.tf_links_recent()
 returns table (url text, kind text, name text, names text, added date)
