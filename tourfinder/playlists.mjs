@@ -77,7 +77,7 @@ async function amazon(url) {
 
 // A festival lineup page: names are in headings, links, list items or image alt text.
 // Everything that could be a name is checked against MusicBrainz; only real artists stay.
-async function festival(url) {
+async function festival(url, pasted = []) {
   const found = await render(url, async page => {
     const texts = [];
     for (const f of page.frames()) {
@@ -107,8 +107,9 @@ async function festival(url) {
   const cands = uniq(found.texts.flatMap(t => String(t).split(/\n|\s+[•·|]\s+|,\s+/))
     .map(t => t.replace(/\s+/g, " ").replace(/^[-–•*\s]+|[-–•*\s]+$/g, "").trim())
     .filter(t => t.length >= 2 && t.length <= 45 && !/[@:/?!]|^\d|\d{3,}|\.com/.test(t) && !STOP.test(t) && t.split(" ").length <= 6));
-  const artists = [];
-  for (const c of cands.slice(0, 150)) {
+  // Band names pasted on the Add tab beat anything read off the page.
+  const artists = pasted.length ? [...pasted] : [];
+  for (const c of pasted.length ? [] : cands.slice(0, 150)) {
     try { const a = await findArtist(c); if (a) artists.push(a.name); } catch { break; }
   }
   if (!when) {
@@ -118,10 +119,11 @@ async function festival(url) {
   return { title: name || found.title.split(/\s+[|–—-]\s+/)[0], artists, when, where };
 }
 
-export async function artistsFrom(url, kind = "playlist") {
+export async function artistsFrom(url, kind = "playlist", names = "") {
   const h = new URL(url).hostname;
+  const pasted = uniq(String(names || "").split(/\n|,|;|•|·|\|/).map(t => t.replace(/^[-*\d.)\s]+/, "").replace(/\s+/g, " ").trim()).filter(t => t.length > 1 && t.length < 80));
   let out;
-  if (kind === "festival") out = await festival(url);
+  if (kind === "festival") out = await festival(url, pasted).catch(e => { if (pasted.length) return { title: "", artists: pasted, when: "", where: "" }; throw e; });
   else if (/spotify\.com$/.test(h)) out = await spotify(url);
   else if (/music\.apple\.com$/.test(h)) out = await apple(url);
   else if (/youtube\.com$|youtu\.be$/.test(h)) out = await youtube(url);

@@ -26,7 +26,8 @@ h1{font:700 32px/1.1 "Fraunces",Georgia,serif;margin:6px 0 2px}
 nav{display:flex;gap:6px;margin:10px 0 12px;position:sticky;top:0;background:var(--ground);padding:8px 0;z-index:2}
 nav button{flex:1;min-width:0;font:600 13px "Work Sans",sans-serif;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 2px;cursor:pointer}
 nav button[aria-pressed=true]{color:var(--ground);background:var(--ink);border-color:var(--ink)}
-select,input[type=url],input[type=text]{font:600 15px "Work Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;max-width:100%}
+textarea{width:100%;resize:vertical}
+select,textarea,input[type=url],input[type=text]{font:600 15px "Work Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;max-width:100%}
 #view,#venuePick{width:100%;margin-bottom:8px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .chip{font:600 14px "Work Sans",sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}
@@ -156,13 +157,15 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
         <label><input type="radio" name="kind" value="festival"> Festival</label>
       </div>
       <label><div>Name <span>(optional)</span></div><input type="text" id="addName" maxlength="100" autocomplete="off"></label>
+      <label id="namesBox" hidden><div>Band names <span>(optional: paste the lineup, one per line. Use this when the festival's site shows its lineup as pictures.)</span></div>
+        <textarea id="addNames" rows="6" maxlength="4000" autocomplete="off" placeholder="Billy Strings&#10;Sierra Hull&#10;Della Mae"></textarea></label>
       <button class="btn go" id="addGo">Add it</button>
       <p id="addMsg" role="status"></p>
     </form>
     <div class="tips">
       <p><b>Best link:</b> the band's own tour or shows page, not a ticket site.</p>
       <p><b>Playlist:</b> a Spotify, Apple Music, YouTube or Amazon Music playlist link. We find each artist's own website and follow the ones that post tour dates (up to 40 a playlist). Amazon works some of the time.</p>
-      <p><b>Festival:</b> the festival's lineup page. Its bands go on your IWIC tab.</p>
+      <p><b>Festival:</b> the festival's lineup page. If its lineup is pictures, also paste the band names in the box. Its bands go on your IWIC tab.</p>
       <p><b>iPhone:</b> on the band's site tap Share, then Copy. Come back here and tap Paste.</p>
       <p><b>Android:</b> add this page to your home screen. Then on any band's site tap Share and pick Next Show.</p>
     </div>
@@ -413,7 +416,9 @@ $("#iwic").onclick = e => {
   wish.has(u) ? wish.delete(u) : wish.add(u);
   save("tf.wish", [...wish]); renderIwic();
 };
-$("#toAddFest").onclick = e => { e.preventDefault(); tab("add"); document.querySelector("input[value=festival]").checked = true; scrollTo({top: 0}); };
+const showNames = () => $("#namesBox").hidden = document.querySelector("input[name=kind]:checked").value !== "festival";
+document.querySelectorAll("input[name=kind]").forEach(r => r.onchange = showNames);
+$("#toAddFest").onclick = e => { e.preventDefault(); tab("add"); document.querySelector("input[value=festival]").checked = true; showNames(); scrollTo({top: 0}); };
 
 // Add a band or venue: paste a link, or share one to this page (Android), or open ?url=...
 const firstLink = t => (String(t || "").match(/https?:\/\/[^\s<>"']+/i) || [""])[0];
@@ -430,7 +435,8 @@ $("#addForm").onsubmit = async e => {
   try {
     const r = await fetch(`${SUPABASE}/rest/v1/rpc/tf_add`, {method: "POST",
       headers: {apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json"},
-      body: JSON.stringify({p_url: url, p_kind: kind, p_name: $("#addName").value.trim() || null})});
+      body: JSON.stringify({p_url: url, p_kind: kind, p_name: $("#addName").value.trim() || null,
+        ...(kind === "festival" && $("#addNames").value.trim() ? {p_names: $("#addNames").value.trim()} : {})})});
     const said = r.ok ? await r.json() : "error";
     if (said === "ok"){
       myLinks.add(url.toLowerCase()); save("tf.mine", [...myLinks]);
@@ -440,7 +446,7 @@ $("#addForm").onsubmit = async e => {
         : kind === "playlist" ? "Thanks! We'll look up every artist in about 15 minutes (big playlists take longer). They'll show under My bands."
         : `Thanks! We'll check that ${kind}'s site in about 15 minutes.`)
       : said === "bad link" ? "That doesn't look like a website link." : "Couldn't add it right now. Try again later.";
-    if (said === "ok"){ $("#addUrl").value = ""; $("#addName").value = ""; }
+    if (said === "ok"){ $("#addUrl").value = ""; $("#addName").value = ""; $("#addNames").value = ""; }
   } catch { $("#addMsg").textContent = "Couldn't add it right now. Try again later."; }
   $("#addGo").disabled = false;
 };
