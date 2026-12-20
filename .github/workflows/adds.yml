@@ -1,0 +1,49 @@
+# Next Show: links people add on the page (bands, venues, playlists, festivals) are
+# checked within about 15 minutes, instead of waiting for Monday's scan.
+# Most runs take a few seconds: they only ask Supabase whether anything new was added.
+name: Next Show quick adds
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nextshow
+  cancel-in-progress: false
+jobs:
+  adds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Anything new added?
+        id: count
+        run: node tourfinder/add-links.mjs --count
+      - name: Browser for sites that need one
+        if: steps.count.outputs.pending != '0'
+        run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Check the new links
+        if: steps.count.outputs.pending != '0'
+        run: node tourfinder/add-links.mjs
+      - name: Read the tours
+        if: steps.count.outputs.pending != '0'
+        run: node tourfinder/fetch-tours.mjs && git checkout tourfinder/new-this-week.md
+      - name: Read the venue calendars
+        if: steps.count.outputs.pending != '0'
+        run: node tourfinder/venue-shows.mjs
+        continue-on-error: true
+        env:
+          MB_LIMIT: "100"
+      - name: Save
+        if: steps.count.outputs.pending != '0'
+        run: |
+          git config user.name "Next Show"
+          git config user.email "actions@users.noreply.github.com"
+          git add tourfinder/
+          git diff --cached --quiet && exit 0
+          git commit -m "Next Show: added links"
+          git pull --rebase && git push

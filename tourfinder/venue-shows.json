@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:52:54.470Z",
+ "updated": "2026-12-20T00:37:29.515Z",
  "report": {
   "The Get Down": 24,
   "Revolution Hall": 28,
@@ -17,6 +17,169 @@
   "The Belfry": 10,
   "WOW Hall": 25
  },
+ "venues": [
+  {
+   "name": "The Get Down",
+   "town": "Portland, OR",
+   "site": "https://www.thegetdownpdx.com",
+   "boxOffice": "https://www.thegetdownpdx.com/",
+   "phone": ""
+  },
+  {
+   "name": "Revolution Hall",
+   "town": "Portland, OR",
+   "site": "https://www.revolutionhall.com",
+   "boxOffice": "https://www.revolutionhall.com/",
+   "phone": ""
+  },
+  {
+   "name": "Mississippi Studios",
+   "town": "Portland, OR",
+   "site": "https://www.mississippistudios.com",
+   "boxOffice": "https://www.mississippistudios.com/",
+   "phone": ""
+  },
+  {
+   "name": "Aladdin Theater",
+   "town": "Portland, OR",
+   "site": "https://www.aladdin-theater.com",
+   "boxOffice": "https://www.aladdin-theater.com/",
+   "phone": ""
+  },
+  {
+   "name": "Wonder Ballroom",
+   "town": "Portland, OR",
+   "site": "https://www.wonderballroom.com",
+   "boxOffice": "https://www.wonderballroom.com/events/",
+   "phone": ""
+  },
+  {
+   "name": "Laurelthirst Public House",
+   "town": "Portland, OR",
+   "site": "https://www.laurelthirst.com",
+   "boxOffice": "https://www.laurelthirst.com",
+   "phone": ""
+  },
+  {
+   "name": "The Goodfoot",
+   "town": "Portland, OR",
+   "site": "https://www.thegoodfoot.com",
+   "boxOffice": "https://www.thegoodfoot.com",
+   "phone": ""
+  },
+  {
+   "name": "Stumptown Music Hall",
+   "town": "Portland, OR",
+   "site": "https://www.stumptownmusichall.com",
+   "boxOffice": "https://www.stumptownmusichall.com",
+   "phone": ""
+  },
+  {
+   "name": "Crystal Ballroom",
+   "town": "Portland, OR",
+   "site": "https://www.crystalballroompdx.com",
+   "boxOffice": "https://www.crystalballroompdx.com/events",
+   "phone": ""
+  },
+  {
+   "name": "Mission Theater",
+   "town": "Portland, OR",
+   "site": "https://www.mcmenamins.com/mission-theater",
+   "boxOffice": "https://www.mcmenamins.com/mission-theater",
+   "phone": ""
+  },
+  {
+   "name": "Edgefield",
+   "town": "Troutdale, OR",
+   "site": "https://www.mcmenamins.com/edgefield",
+   "boxOffice": "https://www.mcmenamins.com/edgefield",
+   "phone": ""
+  },
+  {
+   "name": "Grand Lodge",
+   "town": "Forest Grove, OR",
+   "site": "https://www.mcmenamins.com/grand-lodge",
+   "boxOffice": "https://www.mcmenamins.com/grand-lodge",
+   "phone": ""
+  },
+  {
+   "name": "The Ruins",
+   "town": "Hood River, OR",
+   "site": "https://www.theruins.org",
+   "boxOffice": "https://www.theruins.org/music-calendar",
+   "phone": ""
+  },
+  {
+   "name": "Double Mountain",
+   "town": "Hood River, OR",
+   "site": "https://www.doublemountainbrewery.com",
+   "boxOffice": "https://www.doublemountainbrewery.com",
+   "phone": ""
+  },
+  {
+   "name": "Trout Lake Hall",
+   "town": "Trout Lake, WA",
+   "site": "https://www.troutlakehall.com",
+   "boxOffice": "https://www.troutlakehall.com",
+   "phone": ""
+  },
+  {
+   "name": "Hayden Homes Amphitheater",
+   "town": "Bend, OR",
+   "site": "https://www.bendconcerts.com",
+   "boxOffice": "https://www.bendconcerts.com",
+   "phone": ""
+  },
+  {
+   "name": "Volcanic Theatre Pub",
+   "town": "Bend, OR",
+   "site": "https://volcanictheatre.com",
+   "boxOffice": "https://volcanictheatre.com/",
+   "phone": ""
+  },
+  {
+   "name": "The Belfry",
+   "town": "Sisters, OR",
+   "site": "https://www.belfryevents.com",
+   "boxOffice": "https://www.belfryevents.com/events/",
+   "phone": ""
+  },
+  {
+   "name": "WOW Hall",
+   "town": "Eugene, OR",
+   "site": "https://www.wowhall.org",
+   "boxOffice": "https://www.wowhall.org/events/",
+   "phone": ""
+  },
+  {
+   "name": "McDonald Theatre",
+   "town": "Eugene, OR",
+   "site": "https://www.mcdonaldtheatre.com",
+   "boxOffice": "https://www.mcdonaldtheatre.com",
+   "phone": ""
+  },
+  {
+   "name": "Cuthbert Amphitheater",
+   "town": "Eugene, OR",
+   "site": "https://www.thecuthbert.com",
+   "boxOffice": "https://www.thecuthbert.com",
+   "phone": ""
+  },
+  {
+   "name": "Britt Pavilion",
+   "town": "Jacksonville, OR",
+   "site": "https://www.britt.org",
+   "boxOffice": "https://www.britt.org",
+   "phone": ""
+  },
+  {
+   "name": "Skyway Bar & Grill",
+   "town": "Welches, OR",
+   "site": "https://www.skywaybarandgrill.com",
+   "boxOffice": "https://www.skywaybarandgrill.com",
+   "phone": ""
+  }
+ ],
  "shows": [
   {
    "venue": "Aladdin Theater",
@@ -163,7 +326,10 @@
    "day": "2026-12-20",
    "time": "19:00",
    "act": "School of Rock: Rockin' Around the Holidays",
-   "url": "https://www.tixr.com/groups/volcanictheatre/events/school-of-rock-rockin-around-the-holidays-216080"
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/school-of-rock-rockin-around-the-holidays-216080",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Edgefield",
@@ -379,7 +545,10 @@
    "day": "2026-12-31",
    "time": "",
    "act": "New Year's Eve with DJ Anjali and The Incredible Kid",
-   "url": "https://www.etix.com/ticket/p/49920507/new-years-eve-with-dj-anjali-and-the-incredible-kid-portland-polaris-hall"
+   "url": "https://www.etix.com/ticket/p/49920507/new-years-eve-with-dj-anjali-and-the-incredible-kid-portland-polaris-hall",
+   "styles": [
+    "edm"
+   ]
   },
   {
    "venue": "Revolution Hall",
@@ -508,7 +677,10 @@
    "day": "2027-01-01",
    "time": "23:00",
    "act": "DJ Brownie (of The Disco Biscuits)",
-   "url": "https://www.tixr.com/groups/thegetdownpdx/events/dj-brownie-of-the-disco-biscuits--215105"
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/dj-brownie-of-the-disco-biscuits--215105",
+   "styles": [
+    "edm"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -688,7 +860,10 @@
    "day": "2027-01-08",
    "time": "21:30",
    "act": "Kawaii Rave",
-   "url": "https://wowhall.org/event/kawaii-rave/"
+   "url": "https://wowhall.org/event/kawaii-rave/",
+   "styles": [
+    "edm"
+   ]
   },
   {
    "venue": "Edgefield",
@@ -761,7 +936,10 @@
    "day": "2027-01-09",
    "time": "",
    "act": "Earlybirds Club &#8211; Hip-Hop &#038; R&#038;B Night",
-   "url": "https://www.etix.com/ticket/p/67299691/earlybirds-club-hiphop-rb-night-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/67299691/earlybirds-club-hiphop-rb-night-portland-wonder-ballroom",
+   "styles": [
+    "hiphop"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -770,7 +948,10 @@
    "day": "2027-01-09",
    "time": "18:30",
    "act": "Metal 4 Meals III",
-   "url": "https://wowhall.org/event/metal-4-meals-iii/"
+   "url": "https://wowhall.org/event/metal-4-meals-iii/",
+   "styles": [
+    "metal"
+   ]
   },
   {
    "venue": "Edgefield",
@@ -887,7 +1068,10 @@
    "day": "2027-01-15",
    "time": "",
    "act": "Dj Meredith Marks Youcandancetour",
-   "url": "https://www.etix.com/ticket/p/73160997/dj-meredith-marks-youcandancetour-portland-mcmenamins-crystal-ballroom"
+   "url": "https://www.etix.com/ticket/p/73160997/dj-meredith-marks-youcandancetour-portland-mcmenamins-crystal-ballroom",
+   "styles": [
+    "edm"
+   ]
   },
   {
    "venue": "Edgefield",
@@ -941,7 +1125,10 @@
    "day": "2027-01-15",
    "time": "20:00",
    "act": "One Way Out",
-   "url": "https://www.tixr.com/groups/thegetdownpdx/events/one-way-out-218422"
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/one-way-out-218422",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -1229,7 +1416,10 @@
    "day": "2027-01-23",
    "time": "19:30",
    "act": "Bottleneck Blues Band",
-   "url": "https://www.mcmenamins.com/events/280735-bottleneck-blues-band"
+   "url": "https://www.mcmenamins.com/events/280735-bottleneck-blues-band",
+   "styles": [
+    "blues"
+   ]
   },
   {
    "venue": "Mission Theater",
@@ -1465,7 +1655,10 @@
    "day": "2027-01-28",
    "time": "20:00",
    "act": "Effin",
-   "url": "https://wowhall.org/event/effin/"
+   "url": "https://wowhall.org/event/effin/",
+   "styles": [
+    "edm"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -1672,7 +1865,11 @@
    "day": "2027-01-31",
    "time": "20:00",
    "act": "Talib Kweli",
-   "url": "https://www.tixr.com/groups/thegetdownpdx/events/talib-kweli-218341"
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/talib-kweli-218341",
+   "styles": [
+    "edm",
+    "hiphop"
+   ]
   },
   {
    "venue": "Trout Lake Hall",
@@ -1690,7 +1887,11 @@
    "day": "2027-01-31",
    "time": "20:00",
    "act": "Twin Fin",
-   "url": "https://wowhall.org/event/twin-fin/"
+   "url": "https://wowhall.org/event/twin-fin/",
+   "styles": [
+    "reggae",
+    "rock"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -1840,7 +2041,11 @@
    "day": "2027-02-05",
    "time": "20:00",
    "act": "North Mississippi Allstars",
-   "url": "https://www.tixr.com/groups/thegetdownpdx/events/north-mississippi-allstars-213635"
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/north-mississippi-allstars-213635",
+   "styles": [
+    "rock",
+    "blues"
+   ]
   },
   {
    "venue": "Trout Lake Hall",
@@ -1924,7 +2129,10 @@
    "day": "2027-02-06",
    "time": "22:00",
    "act": "\"Dumb\" Nathan Fielder Rave",
-   "url": "https://www.tixr.com/groups/thegetdownpdx/events/-dumb-nathan-fielder-rave-218042"
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/-dumb-nathan-fielder-rave-218042",
+   "styles": [
+    "edm"
+   ]
   },
   {
    "venue": "Wonder Ballroom",
@@ -2320,7 +2528,10 @@
    "day": "2027-02-19",
    "time": "21:00",
    "act": "Super Future (Night 1)",
-   "url": "https://www.tixr.com/groups/thegetdownpdx/events/super-future-2-nights-2-19-2-20--217100"
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/super-future-2-nights-2-19-2-20--217100",
+   "styles": [
+    "edm"
+   ]
   },
   {
    "venue": "The Ruins",
@@ -2410,7 +2621,10 @@
    "day": "2027-02-20",
    "time": "20:00",
    "act": "N2N + DJ Soup",
-   "url": "https://www.tixr.com/groups/volcanictheatre/events/n2n-dj-soup-217845"
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/n2n-dj-soup-217845",
+   "styles": [
+    "edm"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -2599,7 +2813,10 @@
    "day": "2027-02-28",
    "time": "12:00",
    "act": "Golden: A K-Pop Kids Party",
-   "url": "https://wowhall.org/event/golden-kids-rave/"
+   "url": "https://wowhall.org/event/golden-kids-rave/",
+   "styles": [
+    "edm"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -2790,7 +3007,10 @@
    "day": "2027-03-08",
    "time": "19:00",
    "act": "Biamp Portland Jazz Festival Presented by PDX Jazz Stumptown Sirens Jazz Orchestra",
-   "url": "https://www.mcmenamins.com/events/279176-biamp-portland-jazz-festival-presented-by-pdx-jazz-stumptown-sirens-jazz-orchestra"
+   "url": "https://www.mcmenamins.com/events/279176-biamp-portland-jazz-festival-presented-by-pdx-jazz-stumptown-sirens-jazz-orchestra",
+   "styles": [
+    "jazz"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -3339,7 +3559,10 @@
    "day": "2027-03-30",
    "time": "",
    "act": "Hudson Freeman - This Tour Is Doomed",
-   "url": "https://www.etix.com/ticket/p/58604952/hudson-freeman-this-tour-is-doomed-portland-mississippi-studios"
+   "url": "https://www.etix.com/ticket/p/58604952/hudson-freeman-this-tour-is-doomed-portland-mississippi-studios",
+   "styles": [
+    "metal"
+   ]
   },
   {
    "venue": "Trout Lake Hall",
@@ -3582,7 +3805,10 @@
    "day": "2027-04-08",
    "time": "21:00",
    "act": "The Floozies (Night 1)",
-   "url": "https://www.tixr.com/groups/thegetdownpdx/events/the-floozies-2-nights-4-8-4-9--217508"
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/the-floozies-2-nights-4-8-4-9--217508",
+   "styles": [
+    "blues"
+   ]
   },
   {
    "venue": "Wonder Ballroom",
@@ -3726,7 +3952,11 @@
    "day": "2027-04-16",
    "time": "20:00",
    "act": "Hell’s Belles",
-   "url": "https://wowhall.org/event/hells-belles/"
+   "url": "https://wowhall.org/event/hells-belles/",
+   "styles": [
+    "rock",
+    "metal"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -3762,7 +3992,11 @@
    "day": "2027-04-23",
    "time": "21:00",
    "act": "BoomBox (Night 1)",
-   "url": "https://www.tixr.com/groups/thegetdownpdx/events/boombox-2-nights-4-23-4-24--210658"
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/boombox-2-nights-4-23-4-24--210658",
+   "styles": [
+    "rock",
+    "edm"
+   ]
   },
   {
    "venue": "Trout Lake Hall",
@@ -3900,7 +4134,10 @@
    "day": "2027-04-29",
    "time": "20:00",
    "act": "HENGE (Night 1)",
-   "url": "https://www.tixr.com/groups/thegetdownpdx/events/henge-night-1--212858"
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/henge-night-1--212858",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",

@@ -3,6 +3,7 @@
 //   node tourfinder/venue-shows.mjs   ->  tourfinder/venue-shows.json
 import { readFile, writeFile } from "node:fs/promises";
 import { get, READERS, localDayTime } from "../tunes/calendars.mjs";
+import { findArtist, GENRES, genresOf } from "./musicbrainz.mjs";
 
 const here = new URL(".", import.meta.url);
 const TZ = "America/Los_Angeles";
@@ -115,17 +116,43 @@ const NOT_SHOW = /search events|dance empowered|science pub|forest pub|\bpub tal
 const READ = { etix, jsonld, tribe, mcmenamins,
   ...Object.fromEntries(Object.entries(READERS).map(([k, f]) => [k, feed => f(feed, "", "")])) };
 
-/* Styles you like, spotted in the show's name or the venue's own tags. */
+/* Genres, spotted in the show's name. Only clear words here ("house" or "dance" in a show's
+   name could mean anything); the rest come from the venue's own tags and from MusicBrainz. */
 const STYLES = [
   ["bluegrass", /bluegrass|\bgrass\b|string band|stringband|banjo|mandolin|fiddle|old[- ]time|pickin/i],
-  ["americana", /americana|alt[- ]country|honky|country|roots|folk|singer[- ]songwriter|outlaw/i],
-  ["jam", /\bjam\b|jam band|grateful|dead\b|\bphish|jerry|improv/i]];
+  ["americana", /americana|alt[- ]country|roots|folk|singer[- ]songwriter|outlaw/i],
+  ["jam", /\bjam\b|jam band|grateful|dead\b|\bphish|jerry|improv/i],
+  ["country", /\bcountry\b|honky[- ]tonk|two[- ]step/i],
+  ["rock", /\brock\b|punk|grunge|garage rock/i],
+  ["metal", /\bmetal\b|thrash|doom|hardcore/i],
+  ["edm", /\bedm\b|\bdj\b|techno|dubstep|drum (?:and|&|n) bass|\bdnb\b|\brave\b|electronic/i],
+  ["hiphop", /hip[- ]?hop|\brap\b/i],
+  ["jazz", /\bjazz\b/i], ["blues", /\bblues\b|\bfunk\b|\bsoul\b/i], ["reggae", /reggae|\bska\b/i]];
+
+/* The headliner's name for looking up: "Billy Strings w/ Special Guest" -> "Billy Strings". */
+const headliner = act => act.replace(/^(an evening with|.*\bpresents?:?)\s+/i, "")
+  .split(/\s+(?:w\/|with|feat\.?|ft\.?|featuring|\+|and friends)\s+|:\s|\s[-–—|]\s|,\s|\s\/\s|\s\(/i)[0]
+  .replace(/\s+(live|tour|in concert|album release.*|\d{4}.*)$/i, "").trim();
+
+/* Genres from MusicBrainz, remembered in act-genres.json so each act is only looked up once.
+   MB_LIMIT caps new lookups a run (they're slow: one a second). */
+const cache = await readFile(new URL("act-genres.json", here), "utf8").then(JSON.parse).catch(() => ({}));
+let lookups = +(process.env.MB_LIMIT ?? 300), misses = 0;
+async function mbGenres(act) {
+  const name = headliner(act), k = name.toLowerCase();
+  if (name.length < 2 || name.length > 50 || /^\d|tba|tbd|private|closed/i.test(name)) return [];
+  if (k in cache) return cache[k];
+  if (lookups-- <= 0) return [];
+  try { cache[k] = (await findArtist(name))?.genres || []; misses = 0; }
+  catch { if (++misses >= 3) lookups = 0; return []; }   // busy three times running: stop asking this run
+  return cache[k];
+}
 
 // Drop trivia, talks, closures and the like, but never a show in a style you like ("Grass with Class").
 // SHOW_DROPPED=1 prints what was dropped.
 function keep(s, v) {
   if (!(NOT_MUSIC.test(s.act) || NOT_SHOW.test(s.act))) return true;
-  if (STYLES.some(([, re]) => re.test(s.act))) return true;
+  if (STYLES.slice(0, 3).some(([, re]) => re.test(s.act))) return true;
   if (process.env.SHOW_DROPPED) console.log("DROP", v.name, "|", s.act);
   return false;
 }
@@ -135,6 +162,11 @@ const { bands } = JSON.parse(await readFile(new URL("bands.json", here), "utf8")
 // Venues often shorten names: "Broken Compass" for Broken Compass Bluegrass.
 const short = name => name.replace(/\s+(bluegrass|string band|band)$/i, "");
 const yours = bands.map(b => [b.name, norm(short(b.name))]).filter(([, n]) => n.length > 5);
+const bandGenres = Object.fromEntries(bands.map(b => [b.name, b.genres || []]));
+// Bands on the lineups of festivals people wish they could go to ("I wish I could" tab).
+const { festivals = [] } = await readFile(new URL("festivals.json", here), "utf8").then(JSON.parse).catch(() => ({}));
+for (const f of festivals) for (const n of f.lineup || [])
+  if (norm(n).length > 5 && !yours.some(([, y]) => y === norm(n))) yours.push([n, norm(n)]);
 const { venues } = JSON.parse(await readFile(new URL("venues-northwest.json", here), "utf8"));
 const last = await readFile(new URL("venue-shows.json", here), "utf8").then(JSON.parse).catch(() => null);
 
@@ -149,7 +181,8 @@ for (const v of venues.filter(v => v.feed)) {
       const k = s.day + "|" + norm(s.act); if (seen.has(k)) continue; seen.add(k);
       const text = [s.act, ...(s.tags || [])].join(" ");
       const band = (yours.find(([, n]) => norm(s.act).includes(n)) || [])[0];
-      const styles = STYLES.filter(([, re]) => re.test(text)).map(([n]) => n);
+      const styles = [...new Set([...STYLES.filter(([, re]) => re.test(text)).map(([n]) => n),
+        ...genresOf((s.tags || []).join(" | ")), ...(band ? bandGenres[band] || [] : []), ...await mbGenres(s.act)])];
       shows.push({ venue: v.name, town, state, day: s.day, time: s.time || "", act: s.act, url: s.url || v.site,
         ...(band ? { band } : {}), ...(styles.length ? { styles } : {}) });
     }
@@ -162,5 +195,10 @@ for (const v of venues.filter(v => v.feed)) {
   }
 }
 shows.sort((a, b) => a.day.localeCompare(b.day) || a.venue.localeCompare(b.venue));
-await writeFile(new URL("venue-shows.json", here), JSON.stringify({ updated: new Date().toISOString(), report, shows }, null, 1) + "\n");
+// Each venue's box office: its own tickets/calendar page (where its shows are sold).
+const boxOffice = v => v.boxOffice || (v.feed && (v.feed.pages?.[0] || v.feed.url && !/\.ics|ical/.test(v.feed.url) && v.feed.url
+  || v.feed.page || (v.feed.site && v.feed.site + "/events/"))) || v.site;
+const venueList = venues.map(v => ({ name: v.name, town: v.town, site: v.site, boxOffice: boxOffice(v), phone: v.phone || "" }));
+await writeFile(new URL("act-genres.json", here), JSON.stringify(cache, null, 0).replace(/\],"/g, '],\n"') + "\n");
+await writeFile(new URL("venue-shows.json", here), JSON.stringify({ updated: new Date().toISOString(), report, venues: venueList, shows }, null, 1) + "\n");
 console.log(report, shows.length, "venue shows,", shows.filter(s => s.band).length, "by your bands,", shows.filter(s => s.styles).length, "in your styles");

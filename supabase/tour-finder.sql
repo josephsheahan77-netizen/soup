@@ -1,4 +1,4 @@
--- Tour finder: links people add from the private page ("Add a band or venue").
+-- Next Show: links people add on the private page (bands, venues, playlists, festivals).
 -- Separate from Soups & Tunes (gorge-bowl.sql). Safe to run again.
 -- Paste all of this into Supabase > SQL Editor > Run.
 --
@@ -8,11 +8,14 @@
 create table if not exists public.tf_links (
   id         bigint generated always as identity primary key,
   url        text not null,
-  kind       text not null check (kind in ('band', 'venue')),
+  kind       text not null,
   name       text,
   created_at timestamptz not null default now()
 );
 create unique index if not exists tf_links_url on public.tf_links (lower(url));
+-- Which kinds of link are allowed (re-made each run, so new kinds can be added).
+alter table public.tf_links drop constraint if exists tf_links_kind_check;
+alter table public.tf_links add constraint tf_links_kind_check check (kind in ('band', 'venue', 'playlist', 'festival'));
 
 alter table public.tf_links enable row level security;
 revoke all on public.tf_links from anon, authenticated;
@@ -24,7 +27,7 @@ language plpgsql security definer set search_path = public as $$
 declare v_url text := btrim(p_url);
 begin
   if v_url is null or v_url !~* '^https?://[a-z0-9.-]+\.[a-z]{2,}(/|$)' or char_length(v_url) > 300 then return 'bad link'; end if;
-  if p_kind not in ('band', 'venue') then return 'bad kind'; end if;
+  if p_kind not in ('band', 'venue', 'playlist', 'festival') then return 'bad kind'; end if;
   if (select count(*) from tf_links where created_at > now() - interval '1 day') >= 100 then return 'busy'; end if;
   insert into tf_links (url, kind, name)
   values (v_url, p_kind, nullif(left(btrim(coalesce(p_name, '')), 100), ''))
@@ -32,7 +35,7 @@ begin
   return 'ok';
 end $$;
 
--- The weekly scan's list: links from the last 120 days.
+-- The scan's list (checked every 15 minutes for new ones): links from the last 120 days.
 create or replace function public.tf_links_recent()
 returns table (url text, kind text, name text, added date)
 language sql stable security definer set search_path = public as $$
@@ -45,4 +48,4 @@ revoke execute on function public.tf_links_recent() from public;
 grant execute on function public.tf_add(text, text, text) to anon, authenticated;
 grant execute on function public.tf_links_recent() to anon, authenticated;
 
-select 'Tour finder is set up' as done;
+select 'Next Show is set up (playlists and festivals too)' as done;

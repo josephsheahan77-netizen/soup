@@ -24,7 +24,7 @@ h1{font:700 32px/1.1 "Fraunces",Georgia,serif;margin:6px 0 2px}
 .home{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:15px;margin:4px 0 0}
 .home select{border-color:var(--home);color:var(--home)}
 nav{display:flex;gap:6px;margin:10px 0 12px;position:sticky;top:0;background:var(--ground);padding:8px 0;z-index:2}
-nav button{flex:1;font:600 14px "Work Sans",sans-serif;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 2px;cursor:pointer}
+nav button{flex:1;min-width:0;font:600 13px "Work Sans",sans-serif;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 2px;cursor:pointer}
 nav button[aria-pressed=true]{color:var(--ground);background:var(--ink);border-color:var(--ink)}
 select,input[type=url],input[type=text]{font:600 15px "Work Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;max-width:100%}
 #view,#venuePick{width:100%;margin-bottom:8px}
@@ -57,7 +57,7 @@ form label{display:grid;gap:6px;font-weight:600}
 form label span{font-weight:400;color:var(--soft);font-size:14px}
 .row{display:flex;gap:8px}
 .row input{flex:1;min-width:0}
-.kind{display:flex;gap:8px}
+.kind{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .kind input{accent-color:var(--home)}
 .kind label{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
 .kind label:has(input:checked){border-color:var(--home);color:var(--home)}
@@ -71,6 +71,13 @@ form label span{font-weight:400;color:var(--soft);font-size:14px}
 #gate input{width:100%}
 html:not(.open) main{display:none}
 html.open #gate{display:none}
+.box{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.box a,.link{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+.fest{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.fest .n{font:700 19px "Fraunces",Georgia,serif}
+.fest .lineup{color:var(--soft);font-size:14px;margin-top:6px}
+.fest .show{background:var(--ground)}
+.genres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 </style>
 </head>
@@ -94,6 +101,7 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
   <nav>
     <button data-tab="shows" aria-pressed="true">Shows</button>
     <button data-tab="venues" aria-pressed="false">Venues</button>
+    <button data-tab="iwic" aria-pressed="false" title="I wish I could">IWIC</button>
     <button data-tab="bands" aria-pressed="false">My bands</button>
     <button data-tab="add" aria-pressed="false">Add</button>
   </nav>
@@ -106,32 +114,46 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
   <section id="venues" hidden>
     <p class="sub">What's on at Northwest venues, read from their own calendars.</p>
     <select id="venuePick" aria-label="Which venue"></select>
-    <div class="bar" id="styleBar" role="group" aria-label="Style">
-      <button class="chip" data-style="" aria-pressed="true">Everything</button>
-      <button class="chip" data-style="bluegrass" aria-pressed="false">Bluegrass</button>
-      <button class="chip" data-style="americana" aria-pressed="false">Americana</button>
-      <button class="chip" data-style="jam" aria-pressed="false">Jam</button>
-    </div>
+    <div id="boxLine"></div>
+    <div class="bar" id="styleBar" role="group" aria-label="Genre"></div>
     <div id="venueShows"></div>
     <h2 class="split">Where your bands are playing</h2>
     <div id="venueList"></div>
+    <h2 class="split">Box offices</h2>
+    <p class="sub">Each venue's own ticket page. Buying there usually skips the resale markup.</p>
+    <div id="boxList"></div>
+  </section>
+
+  <section id="iwic" hidden>
+    <h2 style="margin-top:4px">I wish I could…</h2>
+    <p class="sub">Festivals you'd love to go to but can't. We read each lineup, then show you when those bands play near your home base.</p>
+    <div id="festList"></div>
+    <h2 class="split">Other festivals people added</h2>
+    <div id="festOthers"></div>
+    <p class="sub" style="margin-top:14px">Add a festival from the <a class="link" href="#" id="toAddFest">Add tab</a>: paste its lineup page and pick Festival.</p>
   </section>
 
   <section id="bands" hidden>
-    <p class="sub">Uncheck bands you don't want to see. This stays on your phone.</p>
+    <h2 style="margin-top:4px">My genres</h2>
+    <p class="sub">Pick what you like. These become the filters on the Venues tab.</p>
+    <div class="genres" id="genrePick"></div>
+    <h2 class="split">My bands</h2>
+    <p class="sub">Check the bands you want to follow. This stays on your phone. Bands you add are checked for you.</p>
     <div id="bandList"></div>
   </section>
 
   <section id="add" hidden>
-    <p class="sub">Know a band or venue that belongs here? Add its website. Every Monday we check the site and add it if we can read its dates.</p>
+    <p class="sub">Add a band's or venue's website, a playlist, or a festival lineup. We check it within about 15 minutes and add what we can read.</p>
     <form id="addForm">
       <label>Website link
         <div class="row"><input type="url" id="addUrl" placeholder="https://bandname.com/tour" required autocomplete="off" autocapitalize="off">
         <button type="button" class="btn" id="paste">Paste</button></div>
       </label>
-      <div class="kind" role="radiogroup" aria-label="Band or venue">
+      <div class="kind" role="radiogroup" aria-label="What is it">
         <label><input type="radio" name="kind" value="band" checked> Band</label>
         <label><input type="radio" name="kind" value="venue"> Venue</label>
+        <label><input type="radio" name="kind" value="playlist"> Playlist</label>
+        <label><input type="radio" name="kind" value="festival"> Festival</label>
       </div>
       <label><div>Name <span>(optional)</span></div><input type="text" id="addName" maxlength="100" autocomplete="off"></label>
       <button class="btn go" id="addGo">Add it</button>
@@ -139,6 +161,8 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
     </form>
     <div class="tips">
       <p><b>Best link:</b> the band's own tour or shows page, not a ticket site.</p>
+      <p><b>Playlist:</b> a Spotify, Apple Music, YouTube or Amazon Music playlist link. We find each artist's own website and follow the ones that post tour dates (up to 40 a playlist). Amazon works some of the time.</p>
+      <p><b>Festival:</b> the festival's lineup page. Its bands go on your IWIC tab.</p>
       <p><b>iPhone:</b> on the band's site tap Share, then Copy. Come back here and tap Paste.</p>
       <p><b>Android:</b> add this page to your home screen. Then on any band's site tap Share and pick Next Show.</p>
     </div>
@@ -189,12 +213,26 @@ const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-let tours = [], venueShows = [], bands = [], hidden = new Set(load("tf.hidden", []));
+let tours = [], venueShows = [], venues = [], festivals = [], bands = [], bandInfo = {};
+// Which bands this phone follows. Bands you added (or that came from your playlist) are on;
+// bands other people added are off until you check them. Nothing leaves the phone.
+const hidden = new Set(load("tf.hidden", [])), shown = new Set(load("tf.shown", []));
+const myLinks = new Set(load("tf.mine", [])), wish = new Set(load("tf.wish", []));
+const GENRE_NAMES = {bluegrass: "Bluegrass", americana: "Americana", jam: "Jam", country: "Country", rock: "Rock", metal: "Metal",
+  edm: "EDM", hiphop: "Hip Hop", jazz: "Jazz", blues: "Blues & Soul", reggae: "Reggae", latin: "Latin"};
+let myGenres = load("tf.genres", ["bluegrass", "americana", "jam"]).filter(g => GENRE_NAMES[g]);
+function on(name){
+  if (hidden.has(name)) return false;
+  if (shown.has(name)) return true;
+  const b = bandInfo[name];
+  if (!b) return false;                                   // only on a festival lineup
+  return !b.via || myLinks.has(b.via.toLowerCase()) || (!b.from && !!b.starter);
+}
 let home = load("tf.home", "Northwest"), view = "home", venuePick = load("tf.venue", ""), style = "";   // view: home | all | r:<region> | s:<state>
 
 const day = iso => new Date(iso + "T12:00:00");
 const today = new Date().toLocaleDateString("en-CA", {timeZone: "America/Los_Angeles"});
-const mine = () => tours.filter(s => !hidden.has(s.band) && s.day >= today);
+const mine = () => tours.filter(s => on(s.band) && s.day >= today);
 const place = s => `${s.city}${s.state ? ", " + s.state : ""}`;
 // Home region first, then the rest in map order.
 const regionOrder = () => [home, ...REGIONS.map(r => r[0]).filter(r => r !== home)];
@@ -255,10 +293,10 @@ function renderVenues(){
   $("#venueList").innerHTML = html || `<div class="empty">No venues yet.</div>`;
 }
 
-const STYLE_NAMES = {bluegrass: "Bluegrass", americana: "Americana", jam: "Jam"};
+const STYLE_NAMES = GENRE_NAMES;
 function venueCard(s){
   const d = day(s.day);
-  const badges = (s.band && !hidden.has(s.band) ? `<span class="badge yours">Your band</span>` : "") + (s.styles || []).map(x => `<span class="badge">${STYLE_NAMES[x] || x}</span>`).join("");
+  const badges = (s.band && on(s.band) ? `<span class="badge yours">Your band</span>` : "") + (s.styles || []).map(x => `<span class="badge">${STYLE_NAMES[x] || x}</span>`).join("");
   return `<div class="show near"><div class="date"><small>${d.toLocaleDateString("en-US",{month:"short"})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small></div>
     <div><div class="band">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.act)}</a>` : esc(s.act)}</div>
     <div class="where">${esc(s.venue)} · ${esc(s.town)}${s.time ? " · " + esc(fmtTime(s.time)) : ""}</div>${badges ? `<div>${badges}</div>` : ""}</div></div>`;
@@ -271,22 +309,65 @@ function renderVenueShows(){
   const upcoming = venueShows.filter(s => s.day >= today);
   $("#venuePick").innerHTML = `<option value="">All venues (${upcoming.length})</option>` +
     names.map(n => `<option value="${esc(n)}"${n === venuePick ? " selected" : ""}>${esc(n)} — ${esc(upcoming.find(s => s.venue === n)?.town || "")} (${upcoming.filter(s => s.venue === n).length})</option>`).join("");
-  document.querySelectorAll("#styleBar .chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.style === style)));
+  if (style && !myGenres.includes(style)) style = "";
+  $("#styleBar").innerHTML = [["", "Everything"], ...myGenres.map(g => [g, GENRE_NAMES[g]])]
+    .map(([g, n]) => `<button class="chip" data-style="${g}" aria-pressed="${g === style}">${esc(n)}</button>`).join("");
+  const v = venues.find(x => x.name === venuePick);
+  $("#boxLine").innerHTML = v ? `<div class="box"><span>${esc(v.name)}<small class="where" style="display:block">${esc(v.town)}</small></span><a href="${esc(v.boxOffice)}" target="_blank" rel="noopener">Box office ↗</a></div>` : "";
   let list = upcoming.filter(s => !venuePick || s.venue === venuePick);
-  if (style) list = list.filter(s => (s.styles || []).includes(style) || (s.band && !hidden.has(s.band)));
+  if (style) list = list.filter(s => (s.styles || []).includes(style) || (s.band && on(s.band) && (bandInfo[s.band]?.genres || []).includes(style)));
   let html = "", month = "";
   for (const s of list){
     const m = day(s.day).toLocaleDateString("en-US", {month: "long", year: "numeric"});
     if (m !== month){ html += `<h3>${m}</h3>`; month = m; }
     html += venueCard(s);
   }
-  $("#venueShows").innerHTML = html || `<div class="empty">${style ? "Nothing marked " + STYLE_NAMES[style] + " yet. Shows only get a style when the venue's listing says so." : "No shows listed."}</div>`;
+  $("#venueShows").innerHTML = html || `<div class="empty">${style ? "Nothing marked " + STYLE_NAMES[style] + " here yet. A show gets a genre from the venue's listing or the band's genres on MusicBrainz." : "No shows listed."}</div>`;
 }
 
 function renderBands(){
   const count = b => tours.filter(s => s.band === b && s.day >= today).length;
-  $("#bandList").innerHTML = bands.map(b => `<label class="pick"><input type="checkbox" data-band="${esc(b)}" ${hidden.has(b) ? "" : "checked"}>
-    <span>${esc(b)}<small>${count(b) ? count(b) + " upcoming shows" : "No dates on their site right now"}</small></span></label>`).join("");
+  const row = b => `<label class="pick"><input type="checkbox" data-band="${esc(b)}" ${on(b) ? "checked" : ""}>
+    <span>${esc(b)}<small>${[count(b) ? count(b) + " upcoming shows" : "No dates on their site right now",
+      (bandInfo[b]?.genres || []).filter(g => GENRE_NAMES[g]).map(g => GENRE_NAMES[g]).join(", "),
+      bandInfo[b]?.from || ""].filter(Boolean).join(" · ")}</small></span></label>`;
+  const yes = bands.filter(on), no = bands.filter(b => !on(b));
+  $("#bandList").innerHTML = (yes.map(row).join("") || `<div class="empty">You're not following anyone yet. Check some below, or add a playlist on the Add tab.</div>`) +
+    (no.length ? `<h3>Others added · check to follow</h3>` + no.map(row).join("") : "");
+  $("#genrePick").innerHTML = Object.entries(GENRE_NAMES).map(([g, n]) => `<button class="chip" data-genre="${g}" aria-pressed="${myGenres.includes(g)}">${esc(n)}</button>`).join("");
+}
+
+function renderBoxOffices(){
+  const order = regionOrder();
+  $("#boxList").innerHTML = venues.filter(v => v.boxOffice).sort((a, b) => a.town.localeCompare(b.town) || a.name.localeCompare(b.name))
+    .map(v => `<div class="box"><span>${esc(v.name)}<small class="where" style="display:block">${esc(v.town)}</small></span><a href="${esc(v.boxOffice)}" target="_blank" rel="noopener">Box office ↗</a></div>`).join("")
+    || `<div class="empty">No venues yet.</div>`;
+}
+
+// IWIC: "I wish I could" go to these festivals. When do their bands play near home?
+const squash = t => String(t).toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+function festCard(f, mineToo){
+  const names = new Set((f.lineup || []).map(squash));
+  const all = tours.filter(s => names.has(squash(s.band)) && s.day >= today);
+  const near = all.filter(s => regionOf(s.state) === home);
+  const nearBands = new Set(near.map(s => squash(s.band)));
+  const lineup = (f.lineup || []).map(n => nearBands.has(squash(n)) ? `<b style="color:var(--ink)">${esc(n)}</b>` : esc(n)).join(", ");
+  return `<div class="fest"><div class="box" style="background:none;border:0;padding:0;margin:0">
+      <span><span class="n">${esc(f.name)}</span><small class="where" style="display:block">${esc([f.when, f.where].filter(Boolean).join(" · "))}</small></span>
+      <button class="btn" data-wish="${esc(f.url)}">${mineToo ? "Remove" : "I wish too"}</button></div>
+    ${mineToo ? (near.length ? `<h3>Playing near ${esc(home)}</h3>` + near.map(showCard).join("")
+      : `<p class="where">None of these bands have dates near ${esc(home)} yet.${all.length ? ` ${all.length} show${all.length > 1 ? "s" : ""} elsewhere.` : ""}</p>`) : ""}
+    <div class="lineup">${f.lineup?.length ? `Lineup: ${lineup}` : "Lineup not read yet."}</div>
+    <a class="link" href="${esc(f.url)}" target="_blank" rel="noopener" style="font-size:14px">Festival site ↗</a></div>`;
+}
+function renderIwic(){
+  const known = new Set(festivals.map(f => f.url.toLowerCase()));
+  const pending = [...wish].filter(u => !known.has(u));
+  $("#festList").innerHTML = festivals.filter(f => wish.has(f.url.toLowerCase())).map(f => festCard(f, true)).join("") +
+    pending.map(u => `<div class="fest"><div class="n">${esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</div><p class="where">Reading the lineup. Check back in about 15 minutes.</p></div>`).join("")
+    || `<div class="empty">No festivals yet. Add one from the Add tab: paste the festival's lineup page and pick Festival.</div>`;
+  const others = festivals.filter(f => !wish.has(f.url.toLowerCase()));
+  $("#festOthers").innerHTML = others.map(f => festCard(f, false)).join("") || `<div class="empty">None yet.</div>`;
 }
 
 function fillMenus(){
@@ -304,11 +385,11 @@ function fillMenus(){
   $("#view").value = view;
 }
 
-function all(){ fillMenus(); renderShows(); renderVenues(); renderVenueShows(); }
+function all(){ fillMenus(); renderShows(); renderVenues(); renderVenueShows(); renderBoxOffices(); renderIwic(); }
 
 function tab(name){
   document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.tab === name)));
-  ["shows","venues","bands","add"].forEach(id => $("#" + id).hidden = id !== name);
+  ["shows","venues","iwic","bands","add"].forEach(id => $("#" + id).hidden = id !== name);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => { tab(b.dataset.tab); scrollTo({top: 0}); });
 $("#home").onchange = e => { home = e.target.value; save("tf.home", home); view = "home"; all(); };
@@ -317,9 +398,22 @@ $("#venuePick").onchange = e => { venuePick = e.target.value; save("tf.venue", v
 $("#styleBar").onclick = e => { const c = e.target.closest(".chip"); if (!c) return; style = c.dataset.style; renderVenueShows(); };
 $("#bandList").onchange = e => {
   const b = e.target.dataset.band; if (!b) return;
-  e.target.checked ? hidden.delete(b) : hidden.add(b);
-  save("tf.hidden", [...hidden]); all();
+  if (e.target.checked){ hidden.delete(b); shown.add(b); } else { hidden.add(b); shown.delete(b); }
+  save("tf.hidden", [...hidden]); save("tf.shown", [...shown]); all(); renderBands();
 };
+$("#genrePick").onclick = e => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  const g = c.dataset.genre;
+  myGenres = myGenres.includes(g) ? myGenres.filter(x => x !== g) : [...myGenres, g];
+  save("tf.genres", myGenres); renderBands(); renderVenueShows();
+};
+$("#iwic").onclick = e => {
+  const b = e.target.closest("[data-wish]"); if (!b) return;
+  const u = b.dataset.wish.toLowerCase();
+  wish.has(u) ? wish.delete(u) : wish.add(u);
+  save("tf.wish", [...wish]); renderIwic();
+};
+$("#toAddFest").onclick = e => { e.preventDefault(); tab("add"); document.querySelector("input[value=festival]").checked = true; scrollTo({top: 0}); };
 
 // Add a band or venue: paste a link, or share one to this page (Android), or open ?url=...
 const firstLink = t => (String(t || "").match(/https?:\/\/[^\s<>"']+/i) || [""])[0];
@@ -338,7 +432,13 @@ $("#addForm").onsubmit = async e => {
       headers: {apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json"},
       body: JSON.stringify({p_url: url, p_kind: kind, p_name: $("#addName").value.trim() || null})});
     const said = r.ok ? await r.json() : "error";
-    $("#addMsg").textContent = said === "ok" ? `Thanks! We'll check that ${kind}'s site on Monday.`
+    if (said === "ok"){
+      myLinks.add(url.toLowerCase()); save("tf.mine", [...myLinks]);
+      if (kind === "festival"){ wish.add(url.toLowerCase()); save("tf.wish", [...wish]); renderIwic(); }
+    }
+    $("#addMsg").textContent = said === "ok" ? (kind === "festival" ? "Thanks! We'll read the lineup in about 15 minutes. It'll show on your IWIC tab."
+        : kind === "playlist" ? "Thanks! We'll look up every artist in about 15 minutes (big playlists take longer). They'll show under My bands."
+        : `Thanks! We'll check that ${kind}'s site in about 15 minutes.`)
       : said === "bad link" ? "That doesn't look like a website link." : "Couldn't add it right now. Try again later.";
     if (said === "ok"){ $("#addUrl").value = ""; $("#addName").value = ""; }
   } catch { $("#addMsg").textContent = "Couldn't add it right now. Try again later."; }
@@ -356,15 +456,17 @@ $("#addForm").onsubmit = async e => {
 Promise.all([
   fetch("../tourfinder/tours.json", {cache: "no-cache"}).then(r => r.json()),
   fetch("../tourfinder/bands.json", {cache: "no-cache"}).then(r => r.json()),
-  fetch("../tourfinder/venue-shows.json", {cache: "no-cache"}).then(r => r.json()).catch(() => ({shows: []}))
-]).then(([t, b, vs]) => {
-  venueShows = vs.shows || [];
+  fetch("../tourfinder/venue-shows.json", {cache: "no-cache"}).then(r => r.json()).catch(() => ({shows: []})),
+  fetch("../tourfinder/festivals.json", {cache: "no-cache"}).then(r => r.json()).catch(() => ({festivals: []}))
+]).then(([t, b, vs, fs]) => {
+  venueShows = vs.shows || []; venues = vs.venues || []; festivals = fs.festivals || [];
   // Venue calendars also catch your bands whose own sites can't be read (Fruition, Boot Juice...).
   const have = new Set((t.tours || []).map(s => s.band + "|" + s.day));
   const fromVenues = venueShows.filter(s => s.band && !have.has(s.band + "|" + s.day))
     .map(s => ({band: s.band, day: s.day, venue: s.venue, city: s.town, state: s.state, with: [], event: s.act.toLowerCase().replace(/[^a-z]/g, "") === s.band.toLowerCase().replace(/[^a-z]/g, "") ? "" : s.act}));
   tours = [...(t.tours || []), ...fromVenues].sort((a, b) => a.day.localeCompare(b.day));
   bands = (b.bands || []).map(x => x.name);
+  bandInfo = Object.fromEntries((b.bands || []).map(x => [x.name, x]));
   $("#updated").textContent = "Last checked " + new Date(t.updated).toLocaleDateString("en-US", {weekday: "long", month: "short", day: "numeric"}) + ".";
   renderBands(); all();
 }).catch(() => { $("#showList").innerHTML = `<div class="empty">Couldn't load the shows. Try again in a minute.</div>`; });
