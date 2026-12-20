@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T21:43:27.506Z",
+ "updated": "2026-12-20T16:36:03.967Z",
  "venues": [
   {
    "venue": "Saturn",
@@ -224,18 +224,6 @@
    ],
    "also": [
     "The Infamous Stringdusters"
-   ],
-   "shows": 1
-  },
-  {
-   "venue": "Cervantes' Masterpiece Ballroom",
-   "city": "Denver",
-   "state": "CO",
-   "bands": [
-    "Broken Compass Bluegrass"
-   ],
-   "also": [
-    "Billy Failing (Night 2)"
    ],
    "shows": 1
   },
@@ -551,16 +539,6 @@
    ],
    "also": [],
    "shows": 2
-  },
-  {
-   "venue": "The Vogue Theatre",
-   "city": "Indianapolis",
-   "state": "IN",
-   "bands": [
-    "Dogs In A Pile"
-   ],
-   "also": [],
-   "shows": 1
   },
   {
    "venue": "The Coterie",

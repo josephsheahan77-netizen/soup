@@ -1,37 +1,19 @@
 {
- "updated": "2026-12-19T21:43:27.505Z",
+ "updated": "2026-12-20T16:36:03.967Z",
  "report": {
   "Armchair Boogie": 14,
-  "Dogs In A Pile": 33,
+  "Dogs In A Pile": 32,
   "The Brothers Comatose": 32,
-  "The Sam Chase": 1,
+  "The Sam Chase": "error: read 0 shows (kept last scan's 1)",
   "Yonder Mountain String Band": 29,
   "The String Cheese Incident": 17,
-  "Pert Near Sandstone": 8,
-  "Broken Compass Bluegrass": 17,
+  "Pert Near Sandstone": "error: read 0 shows (kept last scan's 8)",
+  "Broken Compass Bluegrass": "error: read 0 shows (kept last scan's 16)",
   "Fruition": "not read (screenshot)",
   "Richy Mitch & The Coal Miners": "not read (screenshot)",
   "Boot Juice": "not read (screenshot)"
  },
  "tours": [
-  {
-   "band": "Dogs In A Pile",
-   "day": "2026-12-19",
-   "venue": "The Vogue Theatre",
-   "city": "Indianapolis",
-   "state": "IN",
-   "with": []
-  },
-  {
-   "band": "Broken Compass Bluegrass",
-   "day": "2026-12-19",
-   "venue": "Cervantes' Masterpiece Ballroom",
-   "city": "Denver",
-   "state": "CO",
-   "with": [
-    "Billy Failing (Night 2)"
-   ]
-  },
   {
    "band": "The Brothers Comatose",
    "day": "2026-12-31",

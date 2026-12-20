@@ -1,0 +1,12 @@
+{
+ "https://www.theruins.org/music-calendar": {
+  "kind": "venue",
+  "checked": "2026-12-20",
+  "result": "already on the list"
+ },
+ "https://www.troutlakehall.com/": {
+  "kind": "venue",
+  "checked": "2026-12-20",
+  "result": "already on the list"
+ }
+}
