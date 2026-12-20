@@ -274,8 +274,26 @@ function renderShows(){
     const label = st ? (STATES[st] || st) : region;
     html = here.length ? byMonth(here)
       : `<div class="empty">None of your bands are playing ${esc(label)} yet.${view === "home" ? " Pick Everywhere above to see the rest." : ""}</div>`;
+    html += alsoNear(s => st ? s.state === st : regionOf(s.state) === region, label);
   }
   $("#showList").innerHTML = html || `<div class="empty">No shows yet.</div>`;
+}
+
+// "Also near you": everything else on the venue calendars in this area, next 60 days.
+// Your genres by default; "Everything" shows the lot. The choice stays on the phone.
+let nearAll = load("tf.nearAll", false);
+function alsoNear(inArea, label){
+  const until = new Date(Date.now() + 60 * 864e5).toLocaleDateString("en-CA", {timeZone: "America/Los_Angeles"});
+  const area = venueShows.filter(s => s.day >= today && s.day <= until && inArea(s) && !(s.band && on(s.band)));
+  if (!area.length) return "";
+  const mineG = area.filter(s => (s.styles || []).some(g => myGenres.includes(g)));
+  const list = nearAll ? area : mineG;
+  return `<h2 class="split">Also near you<small>${esc(label)} venues · next 60 days</small></h2>
+    <div class="bar" id="nearBar"><button class="chip" data-near="0" aria-pressed="${!nearAll}">My genres (${mineG.length})</button>
+    <button class="chip" data-near="1" aria-pressed="${nearAll}">Everything (${area.length})</button></div>` +
+    (list.length ? (() => { let h = "", m = ""; for (const s of list){ const mm = day(s.day).toLocaleDateString("en-US", {month: "long"}); if (mm !== m){ h += `<h3>${mm}</h3>`; m = mm; } h += venueCard(s); } return h; })()
+      : `<div class="empty">Nothing tagged with your genres in the next 60 days. Tap Everything to see all ${area.length}.</div>`) +
+    `<p class="sub" style="margin-top:10px">More on the <a class="link" href="#" data-goto="venues">Venues tab</a>.</p>`;
 }
 
 function renderVenues(){
@@ -397,6 +415,12 @@ function tab(name){
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => { tab(b.dataset.tab); scrollTo({top: 0}); });
 $("#home").onchange = e => { home = e.target.value; save("tf.home", home); view = "home"; all(); };
 $("#view").onchange = e => { view = e.target.value; renderShows(); };
+$("#showList").onclick = e => {
+  const c = e.target.closest("[data-near]");
+  if (c){ nearAll = c.dataset.near === "1"; save("tf.nearAll", nearAll); renderShows(); return; }
+  const g = e.target.closest("[data-goto]");
+  if (g){ e.preventDefault(); tab(g.dataset.goto); scrollTo({top: 0}); }
+};
 $("#venuePick").onchange = e => { venuePick = e.target.value; save("tf.venue", venuePick); renderVenueShows(); };
 $("#styleBar").onclick = e => { const c = e.target.closest(".chip"); if (!c) return; style = c.dataset.style; renderVenueShows(); };
 $("#bandList").onchange = e => {
@@ -408,7 +432,7 @@ $("#genrePick").onclick = e => {
   const c = e.target.closest(".chip"); if (!c) return;
   const g = c.dataset.genre;
   myGenres = myGenres.includes(g) ? myGenres.filter(x => x !== g) : [...myGenres, g];
-  save("tf.genres", myGenres); renderBands(); renderVenueShows();
+  save("tf.genres", myGenres); renderBands(); renderVenueShows(); renderShows();
 };
 $("#iwic").onclick = e => {
   const b = e.target.closest("[data-wish]"); if (!b) return;
