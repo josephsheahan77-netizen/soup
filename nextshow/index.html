@@ -53,6 +53,14 @@ h3{font:600 13px "Work Sans",sans-serif;text-transform:uppercase;letter-spacing:
 label.pick{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
 label.pick input{width:22px;height:22px;accent-color:var(--home)}
 label.pick small{display:block;color:var(--soft)}
+.row2{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
+.row2 label.pick{margin:0;flex:0 0 auto;padding:12px 14px}
+.open{flex:1;min-width:0;text-align:left;font:600 16px "Work Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.open small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.open::after{content:"›";float:right;color:var(--soft);font-size:20px;line-height:1;transition:transform .15s}
+.open[aria-expanded=true]::after{transform:rotate(90deg)}
+.drawer{margin:0 0 14px 10px;padding-left:10px;border-left:2px solid var(--line)}
+button.venue{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
 form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 form label{display:grid;gap:6px;font-weight:600}
 form label span{font-weight:400;color:var(--soft);font-size:14px}
@@ -281,7 +289,7 @@ function renderShows(){
 
 // "Also near you": everything else on the venue calendars in this area, next 60 days.
 // Your genres by default; "Everything" shows the lot. The choice stays on the phone.
-let nearAll = load("tf.nearAll", false);
+let nearAll = load("tf.nearAll", false), openBand = "", openVenue = "";
 function alsoNear(inArea, label){
   const until = new Date(Date.now() + 60 * 864e5).toLocaleDateString("en-CA", {timeZone: "America/Los_Angeles"});
   const area = venueShows.filter(s => s.day >= today && s.day <= until && inArea(s) && !(s.band && on(s.band)));
@@ -296,6 +304,15 @@ function alsoNear(inArea, label){
     `<p class="sub" style="margin-top:10px">More on the <a class="link" href="#" data-goto="venues">Venues tab</a>.</p>`;
 }
 
+// Every upcoming show at a venue: your bands' tours plus the venue's own calendar.
+const vkey = t => String(t || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+function venueDates(venue, city){
+  const fromTours = tours.filter(s => s.day >= today && vkey(s.venue) === vkey(venue) && (!city || vkey(s.city) === vkey(city)));
+  const fromCal = venueShows.filter(s => s.day >= today && vkey(s.venue) === vkey(venue)).map(s => ({band: s.act, day: s.day, venue: s.venue, city: s.town, state: s.state, with: []}));
+  const seen = new Set(), all = [];
+  for (const s of [...fromTours, ...fromCal].sort((a, b) => a.day.localeCompare(b.day))){ const k = s.day + vkey(s.band); if (!seen.has(k)){ seen.add(k); all.push(s); } }
+  return all;
+}
 function renderVenues(){
   const by = new Map();
   for (const s of mine()){
@@ -309,7 +326,9 @@ function renderVenues(){
     const here = all.filter(v => regionOf(v.state) === r).sort((a, b) => a.state.localeCompare(b.state) || a.city.localeCompare(b.city));
     if (!here.length) continue;
     html += `<h2>${esc(r)}<small>${here.length} venue${here.length > 1 ? "s" : ""}</small></h2>`;
-    html += here.map(v => `<div class="venue"><div class="n">${esc(v.venue)}</div><div class="where">${esc(place(v))} · ${esc([...v.bands].join(", "))}</div></div>`).join("");
+    html += here.map(v => { const k = (v.venue + "|" + v.city).toLowerCase(), open = openVenue === k;
+      return `<button class="venue open" data-open-venue="${esc(k)}" aria-expanded="${open}"><div class="n">${esc(v.venue)}</div><small>${esc(place(v))} · ${esc([...v.bands].join(", "))}</small></button>` +
+        (open ? `<div class="drawer">${byMonth(venueDates(v.venue, v.city))}</div>` : ""); }).join("");
   }
   $("#venueList").innerHTML = html || `<div class="empty">No venues yet.</div>`;
 }
@@ -348,10 +367,15 @@ function renderVenueShows(){
 
 function renderBands(){
   const count = b => tours.filter(s => s.band === b && s.day >= today).length;
-  const row = b => `<label class="pick"><input type="checkbox" data-band="${esc(b)}" ${on(b) ? "checked" : ""}>
-    <span>${esc(b)}<small>${[count(b) ? count(b) + " upcoming shows" : "No dates on their site right now",
+  // Tap the checkbox to follow; tap the name to see every upcoming show.
+  const row = b => {
+    const list = tours.filter(s => s.band === b && s.day >= today), open = openBand === b;
+    return `<div class="row2"><label class="pick" aria-label="Follow ${esc(b)}"><input type="checkbox" data-band="${esc(b)}" ${on(b) ? "checked" : ""}></label>
+    <button class="open" data-open-band="${esc(b)}" aria-expanded="${open}">${esc(b)}<small>${[list.length ? list.length + " upcoming shows" : "No dates on their site right now",
       (bandInfo[b]?.genres || []).filter(g => GENRE_NAMES[g]).map(g => GENRE_NAMES[g]).join(", "),
-      bandInfo[b]?.from || ""].filter(Boolean).join(" · ")}</small></span></label>`;
+      bandInfo[b]?.from || ""].filter(Boolean).join(" · ")}</small></button></div>` +
+    (open ? `<div class="drawer">${list.length ? byMonth(list) : `<div class="empty">No upcoming dates.</div>`}${bandInfo[b]?.site ? `<a class="link" href="${esc(bandInfo[b].site)}" target="_blank" rel="noopener">Band's site ↗</a>` : ""}</div>` : "");
+  };
   const yes = bands.filter(on), no = bands.filter(b => !on(b));
   $("#bandList").innerHTML = (yes.map(row).join("") || `<div class="empty">You're not following anyone yet. Check some below, or add a playlist on the Add tab.</div>`) +
     (no.length ? `<h3>Others added · check to follow</h3>` + no.map(row).join("") : "");
@@ -361,7 +385,7 @@ function renderBands(){
 function renderBoxOffices(){
   const order = regionOrder();
   $("#boxList").innerHTML = venues.filter(v => v.boxOffice).sort((a, b) => a.town.localeCompare(b.town) || a.name.localeCompare(b.name))
-    .map(v => `<div class="box"><span>${esc(v.name)}<small class="where" style="display:block">${esc(v.town)}</small></span><a href="${esc(v.boxOffice)}" target="_blank" rel="noopener">Box office ↗</a></div>`).join("")
+    .map(v => `<div class="box"><button class="open" style="border:0;padding:0;background:none" data-pick-venue="${esc(v.name)}">${esc(v.name)}<small>${esc(v.town)} · see all shows</small></button><a href="${esc(v.boxOffice)}" target="_blank" rel="noopener">Box office ↗</a></div>`).join("")
     || `<div class="empty">No venues yet.</div>`;
 }
 
@@ -423,6 +447,16 @@ $("#showList").onclick = e => {
 };
 $("#venuePick").onchange = e => { venuePick = e.target.value; save("tf.venue", venuePick); renderVenueShows(); };
 $("#styleBar").onclick = e => { const c = e.target.closest(".chip"); if (!c) return; style = c.dataset.style; renderVenueShows(); };
+$("#bandList").onclick = e => {
+  const b = e.target.closest("[data-open-band]"); if (!b) return;
+  openBand = openBand === b.dataset.openBand ? "" : b.dataset.openBand; renderBands();
+};
+$("#venues").addEventListener("click", e => {
+  const v = e.target.closest("[data-open-venue]");
+  if (v){ openVenue = openVenue === v.dataset.openVenue ? "" : v.dataset.openVenue; renderVenues(); return; }
+  const p = e.target.closest("[data-pick-venue]");
+  if (p){ venuePick = p.dataset.pickVenue; save("tf.venue", venuePick); style = ""; renderVenueShows(); $("#venuePick").scrollIntoView({block: "start"}); scrollBy(0, -70); }
+});
 $("#bandList").onchange = e => {
   const b = e.target.dataset.band; if (!b) return;
   if (e.target.checked){ hidden.delete(b); shown.add(b); } else { hidden.add(b); shown.delete(b); }
