@@ -118,7 +118,7 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
     <button data-tab="bands" aria-pressed="true">My bands</button>
     <button data-tab="shows" aria-pressed="false">Shows</button>
     <button data-tab="venues" aria-pressed="false">Venues</button>
-    <button data-tab="iwic" aria-pressed="false" title="I wish I could">IWIC</button>
+    <button data-tab="iwic" aria-pressed="false" title="Festivals I wish I could go to">Wish list</button>
     <button data-tab="add" aria-pressed="false">Add</button>
   </nav>
 
@@ -141,7 +141,7 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
   </section>
 
   <section id="iwic" hidden>
-    <h2 style="margin-top:4px">I wish I could…</h2>
+    <h2 style="margin-top:4px">Wish list</h2>
     <p class="sub">Festivals you'd love to go to but can't. We read each lineup, then show you when those bands play near your home base.</p>
     <div id="festList"></div>
     <h2 class="split">Other festivals people added</h2>
@@ -187,7 +187,7 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
     <div class="tips">
       <p><b>Best link:</b> the band's own tour or shows page, not a ticket site.</p>
       <p><b>Playlist:</b> a Spotify, Apple Music, YouTube or Amazon Music playlist link. We find each artist's own website and follow the ones that post tour dates (up to 40 a playlist). Amazon works some of the time.</p>
-      <p><b>Festival:</b> the festival's lineup page. If its lineup is pictures, also paste the band names in the box. Its bands go on your IWIC tab.</p>
+      <p><b>Festival:</b> the festival's lineup page. If its lineup is pictures, also paste the band names in the box. Its bands go on your Wish list tab.</p>
       <p><b>iPhone:</b> on the band's site tap Share, then Copy. Come back here and tap Paste.</p>
       <p><b>Android:</b> add this page to your home screen. Then on any band's site tap Share and pick Next Show.</p>
     </div>
@@ -408,7 +408,7 @@ function renderBoxOffices(){
     || `<div class="empty">No venues yet.</div>`;
 }
 
-// IWIC: "I wish I could" go to these festivals. When do their bands play near home?
+// Wish list: festivals you wish you could go to. When do their bands play near home?
 const squash = t => String(t).toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
 function festCard(f, mineToo){
   const names = new Set((f.lineup || []).map(squash));
@@ -646,7 +646,7 @@ $("#addForm").onsubmit = async e => {
       myLinks.add(url.toLowerCase()); save("tf.mine", [...myLinks]);
       if (kind === "festival"){ wish.add(url.toLowerCase()); save("tf.wish", [...wish]); renderIwic(); }
     }
-    $("#addMsg").textContent = said === "ok" ? (kind === "festival" ? "Thanks! We'll read the lineup early tomorrow morning. It'll show on your IWIC tab."
+    $("#addMsg").textContent = said === "ok" ? (kind === "festival" ? "Thanks! We'll read the lineup early tomorrow morning. It'll show on your Wish list tab."
         : kind === "playlist" ? "Thanks! We'll look up every artist early tomorrow morning. They'll show under My bands."
         : `Thanks! We'll check that ${kind}'s site early tomorrow morning.`)
       : said === "bad link" ? "That doesn't look like a website link." : "Couldn't add it right now. Try again later.";
