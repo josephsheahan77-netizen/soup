@@ -28,7 +28,13 @@ nav{display:flex;gap:6px;margin:10px 0 12px;position:sticky;top:0;background:var
 nav button{flex:1;min-width:0;font:600 13px "Work Sans",sans-serif;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 2px;cursor:pointer}
 nav button[aria-pressed=true]{color:var(--ground);background:var(--ink);border-color:var(--ink)}
 textarea{width:100%;resize:vertical}
-select,textarea,input[type=url],input[type=text]{font:600 15px "Work Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;max-width:100%}
+input[type=search]{-webkit-appearance:none}
+.hit{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+.hit:first-child{border-top:0}
+.hit small{display:block;color:var(--soft);font-size:14px}
+.hit .btn{white-space:nowrap}
+#findOut:empty{display:none}
+select,textarea,input[type=search],input[type=url],input[type=text]{font:600 15px "Work Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;max-width:100%}
 #view,#venuePick{width:100%;margin-bottom:8px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .chip{font:600 14px "Work Sans",sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}
@@ -109,14 +115,14 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
   <label class="home">Home base <select id="home" aria-label="Home base"></select></label>
 
   <nav>
-    <button data-tab="shows" aria-pressed="true">Shows</button>
+    <button data-tab="bands" aria-pressed="true">My bands</button>
+    <button data-tab="shows" aria-pressed="false">Shows</button>
     <button data-tab="venues" aria-pressed="false">Venues</button>
     <button data-tab="iwic" aria-pressed="false" title="I wish I could">IWIC</button>
-    <button data-tab="bands" aria-pressed="false">My bands</button>
     <button data-tab="add" aria-pressed="false">Add</button>
   </nav>
 
-  <section id="shows">
+  <section id="shows" hidden>
     <select id="view" aria-label="Where to look"></select>
     <div id="showList"></div>
   </section>
@@ -143,13 +149,20 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
     <p class="sub" style="margin-top:14px">Add a festival from the <a class="link" href="#" id="toAddFest">Add tab</a>: paste its lineup page and pick Festival.</p>
   </section>
 
-  <section id="bands" hidden>
-    <h2 style="margin-top:4px">My genres</h2>
-    <p class="sub">Pick what you like. These become the filters on the Venues tab.</p>
-    <div class="genres" id="genrePick"></div>
+  <section id="bands">
+    <form id="findForm" role="search">
+      <label>Find a band
+        <div class="row"><input type="search" id="findQ" placeholder="Band name" autocomplete="off" autocapitalize="words" enterkeyhint="search">
+        <button class="btn go" id="findGo">Search</button></div>
+      </label>
+      <div id="findOut" role="status"></div>
+    </form>
     <h2 class="split">My bands</h2>
-    <p class="sub">Check the bands you want to follow. This stays on your phone. Bands you add are checked for you.</p>
+    <p class="sub">Check the bands you want to follow. This stays on your phone. Tap a name to see all its shows.</p>
     <div id="bandList"></div>
+    <h2 class="split">My genres</h2>
+    <p class="sub">Pick what you like. These become the filters on the Venues tab and under "Also near you".</p>
+    <div class="genres" id="genrePick"></div>
   </section>
 
   <section id="add" hidden>
@@ -438,10 +451,135 @@ function fillMenus(){
 
 function all(){ fillMenus(); renderShows(); renderVenues(); renderVenueShows(); renderBoxOffices(); renderIwic(); }
 
+const TABS = ["bands","shows","venues","iwic","add"];
+let currentTab = "bands";
 function tab(name){
+  currentTab = name;
   document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.tab === name)));
-  ["shows","venues","iwic","bands","add"].forEach(id => $("#" + id).hidden = id !== name);
+  TABS.forEach(id => $("#" + id).hidden = id !== name);
 }
+
+/* Swipe between tabs, like Soups and Tunes in Gorge Bowl: the page follows your finger;
+   let go past about a quarter of the screen (or flick) and it slides to the next tab.
+   Scrolling, typing and the phone's own edge-swipe (Back) are left alone. */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let st = null;
+  const reset = el => { el.style.transition = el.style.transform = el.style.opacity = ""; };
+  document.addEventListener("touchstart", e => {
+    st = null;
+    if (e.touches.length !== 1 || !document.documentElement.classList.contains("open")) return;
+    if (e.target.closest("input, textarea, select, .bar, .genres, [data-noswipe]")) return;
+    const t = e.touches[0];
+    if (t.clientX < 20 || t.clientX > innerWidth - 20) return;
+    st = {x0: t.clientX, y0: t.clientY, el: $("#" + currentTab), mode: null, dx: 0, lastX: t.clientX, lastT: e.timeStamp, v: 0};
+  }, {passive: true});
+  document.addEventListener("touchmove", e => {
+    if (!st || st.mode === "v") return;
+    const t = e.touches[0], dx = t.clientX - st.x0, dy = t.clientY - st.y0;
+    if (!st.mode){
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      st.mode = Math.abs(dx) > Math.abs(dy) * 1.2 ? "h" : "v";
+      if (st.mode === "v") return;
+      st.el.style.transition = "none";
+    }
+    if (e.cancelable) e.preventDefault();
+    const dt = Math.max(1, e.timeStamp - st.lastT);
+    st.v = 0.8 * ((t.clientX - st.lastX) / dt) + 0.2 * st.v; st.lastX = t.clientX; st.lastT = e.timeStamp;
+    const i = TABS.indexOf(currentTab);
+    st.to = dx < 0 ? TABS[i + 1] || null : TABS[i - 1] || null;
+    st.dx = st.to ? dx : dx * 0.25;
+    st.el.style.transform = `translateX(${st.dx}px)`;
+    st.el.style.opacity = st.to ? String(1 - Math.min(0.5, Math.abs(dx) / innerWidth)) : "";
+  }, {passive: false});
+  const end = () => {
+    if (!st || st.mode !== "h"){ st = null; return; }
+    const {el, dx, to, v} = st, W = innerWidth, dir = dx < 0 ? -1 : 1;
+    st = null;
+    const go = to && (Math.abs(dx) > W * 0.22 || (Math.abs(dx) > 30 && Math.abs(v) > 0.35 && Math.sign(v) === dir));
+    if (!go){
+      el.style.transition = "transform .2s ease-out, opacity .2s";
+      el.style.transform = "translateX(0)"; el.style.opacity = "1";
+      setTimeout(() => reset(el), 220);
+      return;
+    }
+    const out = reduce ? 0 : 150;
+    el.style.transition = `transform ${out}ms ease-in, opacity ${out}ms`;
+    el.style.transform = `translateX(${dir * W}px)`; el.style.opacity = "0.2";
+    setTimeout(() => {
+      reset(el); tab(to); scrollTo({top: 0});
+      const n = $("#" + to);
+      if (reduce) return;
+      n.style.transition = "none"; n.style.transform = `translateX(${-dir * W * 0.5}px)`; n.style.opacity = "0.3";
+      void n.offsetWidth;
+      n.style.transition = "transform .22s ease-out, opacity .22s";
+      n.style.transform = "translateX(0)"; n.style.opacity = "1";
+      setTimeout(() => reset(n), 240);
+    }, out);
+  };
+  document.addEventListener("touchend", end, {passive: true});
+  document.addEventListener("touchcancel", end, {passive: true});
+})();
+
+/* Find a band by name. The search goes from this phone straight to MusicBrainz (a free,
+   open music database) and finds the band's own website. Following a band we don't have yet
+   adds its site for the morning check, the same as pasting it on the Add tab. */
+const MB = "https://musicbrainz.org/ws/2/";
+// MusicBrainz is sometimes busy (503); wait a moment and try again, up to three times.
+const mbGet = async path => {
+  for (let i = 0; i < 3; i++){
+    const r = await fetch(MB + path + (path.includes("?") ? "&" : "?") + "fmt=json").catch(() => null);
+    if (r?.ok) return r.json();
+    await new Promise(ok => setTimeout(ok, 1500 * (i + 1)));
+  }
+  throw new Error("busy");
+};
+const sq = t => String(t || "").toLowerCase().replace(/&/g, "and").replace(/^the\s+/, "").replace(/[^a-z0-9]/g, "");
+let hits = [];
+function renderHits(note){
+  $("#findOut").innerHTML = (note ? `<p class="where">${note}</p>` : "") + hits.map((h, i) => {
+    const have = bands.find(b => sq(b) === sq(h.name));
+    const label = have ? (on(have) ? "Following" : "Follow") : h.state === "added" ? "Added" : h.state === "nosite" ? "No site" : "Follow";
+    return `<div class="hit"><span><b>${esc(h.name)}</b><small>${esc([h.disambiguation, h.area?.name, (h.tags || []).sort((a, b) => b.count - a.count).slice(0, 3).map(t => t.name).join(", ")].filter(Boolean).join(" · "))}</small>
+      ${h.msg ? `<small style="color:var(--ink)">${h.msg}</small>` : ""}</span>
+      <button type="button" class="btn${label === "Follow" ? " go" : ""}" data-hit="${i}" ${label === "Follow" ? "" : "disabled"}>${label}</button></div>`;
+  }).join("");
+}
+$("#findForm").onsubmit = async e => {
+  e.preventDefault();
+  const q = $("#findQ").value.trim(); if (!q) return;
+  $("#findGo").disabled = true; hits = []; renderHits("Searching…");
+  try {
+    const r = await mbGet(`artist/?query=${encodeURIComponent(q)}&limit=6`);
+    hits = (r.artists || []).filter(a => a.score >= 60);
+    renderHits(hits.length ? "" : "No bands found by that name. Try the Add tab with their website.");
+  } catch { renderHits("Search isn't answering right now. Try again in a minute."); }
+  $("#findGo").disabled = false;
+};
+$("#findOut").onclick = async e => {
+  const b = e.target.closest("[data-hit]"); if (!b) return;
+  const h = hits[+b.dataset.hit];
+  const have = bands.find(x => sq(x) === sq(h.name));
+  if (have){ hidden.delete(have); shown.add(have); save("tf.hidden", [...hidden]); save("tf.shown", [...shown]); renderBands(); all(); renderHits(); return; }
+  b.disabled = true; b.textContent = "…";
+  try {
+    const d = await mbGet(`artist/${h.id}?inc=url-rels`);
+    const site = (d.relations || []).filter(r => r.type === "official homepage" && !r.ended).map(r => r.url.resource)
+      .find(u => !/facebook|instagram|twitter|bandcamp|myspace|linktr|youtube|spotify/i.test(u));
+    if (!site){ h.state = "nosite"; h.msg = `No website on file. If you know it, paste it on the <a class="link" href="#" data-goto-add="${esc(h.name)}">Add tab</a>.`; renderHits(); return; }
+    const r = await fetch(`${SUPABASE}/rest/v1/rpc/tf_add`, {method: "POST",
+      headers: {apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json"},
+      body: JSON.stringify({p_url: site, p_kind: "band", p_name: h.name})});
+    if (!r.ok || await r.json() !== "ok") throw new Error();
+    myLinks.add(site.toLowerCase()); save("tf.mine", [...myLinks]);
+    h.state = "added"; h.msg = "Added. We'll read their tour dates early tomorrow morning.";
+  } catch { h.msg = "Couldn't add right now. Try again in a minute."; }
+  renderHits();
+};
+$("#findOut").addEventListener("click", e => {
+  const a = e.target.closest("[data-goto-add]"); if (!a) return;
+  e.preventDefault(); tab("add"); $("#addName").value = a.dataset.gotoAdd; $("#addUrl").focus(); scrollTo({top: 0});
+});
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => { tab(b.dataset.tab); scrollTo({top: 0}); });
 $("#home").onchange = e => { home = e.target.value; save("tf.home", home); view = "home"; all(); };
 $("#view").onchange = e => { view = e.target.value; renderShows(); };
