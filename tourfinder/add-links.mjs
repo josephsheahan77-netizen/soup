@@ -50,7 +50,12 @@ function siteName(html, url) {
 // Look in the page and, if needed, in the rendered page and its frames.
 async function findTour(url) {
   let html = "";
-  try { html = await get(url); } catch (e) { return { html, why: e.message }; }
+  try { html = await get(url); }
+  catch (e) {
+    // Many sites (and old MusicBrainz links) say http:// but only answer on https://.
+    if (!/^http:/.test(url)) return { html, why: e.message };
+    return findTour(url.replace(/^http:/, "https:"));
+  }
   const seated = html.match(/data-artist-id=["']([0-9a-f-]{36})["']/i);
   if (seated && /seated/i.test(html)) return { html, tour: { type: "seated", id: seated[1] } };
   if (/bit-widget|bandsintown\.com\/(widget|artist)/i.test(html)) return { html, tour: { type: "bitwidget", url } };
