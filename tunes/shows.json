@@ -1,71 +1,15 @@
 {
- "updated": "2026-12-19T17:36:41.459Z",
+ "updated": "2026-12-20T17:43:39.386Z",
  "sources": {
   "Double Mountain": 1,
-  "Walking Man": 7,
-  "Trout Lake Hall": 38,
-  "McMenamins Edgefield": 48,
+  "Walking Man": 6,
+  "Trout Lake Hall": 37,
+  "McMenamins Edgefield": 45,
   "Everybody's Brewing": 2,
   "Hood Crest Winery": 10,
   "The Ruins": 10
  },
  "shows": [
-  {
-   "act": "Patrik's Banjo Band",
-   "venue": "Hood Crest Winery",
-   "town": "Hood River",
-   "day": "2026-12-19",
-   "time": "14:00",
-   "url": "https://www.hoodcrestwinery.com/music"
-  },
-  {
-   "act": "Tess Barr Band",
-   "venue": "Hood Crest Winery",
-   "town": "Hood River",
-   "day": "2026-12-19",
-   "time": "16:00",
-   "url": "https://www.hoodcrestwinery.com/music"
-  },
-  {
-   "act": "Frank Goodman with Rose Esposito",
-   "venue": "Walking Man",
-   "town": "Stevenson",
-   "day": "2026-12-19",
-   "time": "18:00",
-   "url": "https://www.walkingmanbeer.com/music/2026/12/19/frank-goodman-with-rose-esposito"
-  },
-  {
-   "act": "Chicken $#!t Gamblers",
-   "venue": "Trout Lake Hall",
-   "town": "Trout Lake",
-   "day": "2026-12-19",
-   "time": "18:00",
-   "url": "https://troutlakehall.eventcalendarapp.com/december-19-2026-10yr"
-  },
-  {
-   "act": "Dickens Carolers",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-19",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279143-dickens-carolers"
-  },
-  {
-   "act": "Batwater Trio",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-19",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279768-batwater-trio"
-  },
-  {
-   "act": "The Talbott Brothers",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-19",
-   "time": "20:00",
-   "url": "https://www.mcmenamins.com/events/279655-the-talbott-brothers"
-  },
   {
    "act": "Willie and Nelson Duo",
    "venue": "Hood Crest Winery",
@@ -665,6 +609,14 @@
    "day": "2027-02-14",
    "time": "15:00",
    "url": "https://troutlakehall.eventcalendarapp.com/february-14-2027"
+  },
+  {
+   "act": "Eddie 9V",
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "day": "2027-02-18",
+   "time": "18:00",
+   "url": "https://www.theruins.org/event-details/eddie-9v-2"
   }
  ],
  "regulars": []
