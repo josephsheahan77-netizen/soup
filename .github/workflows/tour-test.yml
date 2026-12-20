@@ -1,0 +1,37 @@
+# Throwaway test: can GitHub's servers read Bandsintown plug-ins inside Wix band sites?
+# Runs only on pushes to the tour-test branch. Never on main.
+name: Tour plug-in test
+on:
+  push:
+    branches: [tour-test]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Read the plug-ins
+        run: |
+          node --input-type=module -e '
+          import { READ } from "./tourfinder/readers.mjs";
+          import { createRequire } from "node:module";
+          const { chromium } = createRequire(import.meta.url)("playwright");
+          for (const url of ["https://www.coffisbrothers.com/tour", "https://www.pertnearsandstone.com/tour", "https://www.brokencompassbluegrass.com/tour", "https://thesamchase.com"]) {
+            const b = await chromium.launch(); const p = await b.newPage(); const failed = new Set();
+            p.on("requestfailed", r => failed.add(new URL(r.url()).hostname + " " + (r.failure()?.errorText || "")));
+            await p.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 }).catch(e => console.log("goto", e.message));
+            await p.waitForTimeout(8000);
+            for (let i = 0; i < 10; i++) { await p.mouse.wheel(0, 900); await p.waitForTimeout(600); }
+            let widgets = 0; for (const f of p.frames()) widgets += await f.locator(".bit-widget").count().catch(() => 0);
+            console.log("==", url, "| frames:", p.frames().map(f => f.url().slice(0, 70)).join(" , "));
+            console.log("   .bit-widget found:", widgets, "| failed requests:", [...failed].slice(0, 6).join(" ; "));
+            await b.close();
+            try { const s = await READ.bitwidget({ type: "bitwidget", url }); console.log("   reader:", s.length, "shows", s.slice(0, 2).map(x => x.day + " " + x.venue).join(" | ")); }
+            catch (e) { console.log("   reader error:", e.message.split("\n")[0]); }
+          }'
