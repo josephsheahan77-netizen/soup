@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:09:10.062Z",
+ "updated": "2026-12-21T23:29:24.333Z",
  "report": {
   "The Get Down": 24,
   "Revolution Hall": 28,
@@ -215,7 +215,13 @@
    "day": "2026-12-23",
    "time": "19:00",
    "act": "Lexie",
-   "url": "https://www.mcmenamins.com/events/279772-lexie"
+   "url": "https://www.mcmenamins.com/events/279772-lexie",
+   "styles": [
+    "americana",
+    "rock",
+    "hiphop",
+    "blues"
+   ]
   },
   {
    "venue": "Grand Lodge",
@@ -543,7 +549,10 @@
    "day": "2027-01-02",
    "time": "19:00",
    "act": "Mark Seymour",
-   "url": "https://www.mcmenamins.com/events/280741-mark-seymour"
+   "url": "https://www.mcmenamins.com/events/280741-mark-seymour",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Edgefield",
@@ -831,7 +840,10 @@
    "day": "2027-01-11",
    "time": "",
    "act": "Anna von Hausswolff: Iconoclasts Tour",
-   "url": "https://www.etix.com/ticket/p/32782327/annavonhausswolfficonoclasts-tour-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/32782327/annavonhausswolfficonoclasts-tour-portland-wonder-ballroom",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -1248,7 +1260,10 @@
    "day": "2027-01-22",
    "time": "18:00",
    "act": "Glitterfox",
-   "url": "https://www.theruins.org/event-details/glitterfox-3"
+   "url": "https://www.theruins.org/event-details/glitterfox-3",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -1345,7 +1360,10 @@
    "day": "2027-01-23",
    "time": "18:00",
    "act": "BARN BURNER: Moon Music / Far Out West",
-   "url": "https://troutlakehall.eventcalendarapp.com/january-23-2027"
+   "url": "https://troutlakehall.eventcalendarapp.com/january-23-2027",
+   "styles": [
+    "metal"
+   ]
   },
   {
    "venue": "Volcanic Theatre Pub",
@@ -1445,7 +1463,12 @@
    "time": "20:00",
    "act": "FRUITION - SOMETHING MORE - THE FINAL TOUR w/ THE RAINBOW GIRLS",
    "url": "https://www.tixr.com/groups/volcanictheatre/events/fruition-something-more-the-final-tour-w-the-rainbow-girls-205078",
-   "band": "Fruition"
+   "band": "Fruition",
+   "styles": [
+    "americana",
+    "rock",
+    "blues"
+   ]
   },
   {
    "venue": "Crystal Ballroom",
@@ -1521,7 +1544,10 @@
    "day": "2027-01-28",
    "time": "20:00",
    "act": "Greylan James - Wedding Season",
-   "url": "https://www.tixr.com/groups/volcanictheatre/events/greylan-james-wedding-season-218825"
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/greylan-james-wedding-season-218825",
+   "styles": [
+    "country"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -1799,7 +1825,13 @@
    "day": "2027-02-01",
    "time": "19:30",
    "act": "Alien Ant Farm",
-   "url": "https://wowhall.org/event/alien-ant-farm/"
+   "url": "https://wowhall.org/event/alien-ant-farm/",
+   "styles": [
+    "rock",
+    "metal",
+    "hiphop",
+    "blues"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -1859,7 +1891,10 @@
    "day": "2027-02-03",
    "time": "",
    "act": "Rare Americans – Welcome to Crooked City Tour",
-   "url": "https://www.etix.com/ticket/p/74129427/rare-americans-welcome-to-crooked-city-tour-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/74129427/rare-americans-welcome-to-crooked-city-tour-portland-wonder-ballroom",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -1966,7 +2001,10 @@
    "day": "2027-02-05",
    "time": "18:00",
    "act": "BARN BURNER: SuperWave",
-   "url": "https://troutlakehall.eventcalendarapp.com/february-5-2027"
+   "url": "https://troutlakehall.eventcalendarapp.com/february-5-2027",
+   "styles": [
+    "metal"
+   ]
   },
   {
    "venue": "Volcanic Theatre Pub",
@@ -1984,7 +2022,12 @@
    "day": "2027-02-05",
    "time": "",
    "act": "Whitey Morgan and the 78s",
-   "url": "https://www.etix.com/ticket/p/66286427/whiteymorgan-and-the-78s-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/66286427/whiteymorgan-and-the-78s-portland-wonder-ballroom",
+   "styles": [
+    "americana",
+    "country",
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -2112,7 +2155,10 @@
    "day": "2027-02-09",
    "time": "",
    "act": "Wolves In The Throne Room",
-   "url": "https://www.etix.com/ticket/p/55643425/wolves-in-the-throne-room-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/55643425/wolves-in-the-throne-room-portland-wonder-ballroom",
+   "styles": [
+    "metal"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -2440,7 +2486,11 @@
    "day": "2027-02-17",
    "time": "20:00",
    "act": "Reverend Horton Heat",
-   "url": "https://www.tixr.com/groups/volcanictheatre/events/reverend-horton-heat-210194"
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/reverend-horton-heat-210194",
+   "styles": [
+    "country",
+    "rock"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -2458,7 +2508,11 @@
    "day": "2027-02-18",
    "time": "18:00",
    "act": "Eddie 9V",
-   "url": "https://www.theruins.org/event-details/eddie-9v-2"
+   "url": "https://www.theruins.org/event-details/eddie-9v-2",
+   "styles": [
+    "rock",
+    "blues"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -2479,7 +2533,12 @@
    "day": "2027-02-19",
    "time": "",
    "act": "Trampled By Turtles",
-   "url": "https://www.etix.com/ticket/p/33865479/trampled-by-turtles-portland-crystal-ballroom-"
+   "url": "https://www.etix.com/ticket/p/33865479/trampled-by-turtles-portland-crystal-ballroom-",
+   "styles": [
+    "bluegrass",
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -2539,7 +2598,11 @@
    "day": "2027-02-19",
    "time": "",
    "act": "THE MOVEMENT TOUR: WINTER 2027",
-   "url": "https://www.etix.com/ticket/p/52972807/the-movement-tourwinter-2027-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/52972807/the-movement-tourwinter-2027-portland-wonder-ballroom",
+   "styles": [
+    "rock",
+    "reggae"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -2566,7 +2629,10 @@
    "day": "2027-02-20",
    "time": "19:00",
    "act": "Alt Bloom",
-   "url": "https://www.mcmenamins.com/events/279440-alt-bloom"
+   "url": "https://www.mcmenamins.com/events/279440-alt-bloom",
+   "styles": [
+    "blues"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -2705,7 +2771,10 @@
    "day": "2027-02-26",
    "time": "19:00",
    "act": "Grieves",
-   "url": "https://www.mcmenamins.com/events/279997-grieves"
+   "url": "https://www.mcmenamins.com/events/279997-grieves",
+   "styles": [
+    "hiphop"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -2741,7 +2810,12 @@
    "day": "2027-02-26",
    "time": "20:00",
    "act": "CODEFENDANTS + Jakob Nowell and THE CASTLE",
-   "url": "https://wowhall.org/event/codefendants-nowell-castle/"
+   "url": "https://wowhall.org/event/codefendants-nowell-castle/",
+   "styles": [
+    "americana",
+    "rock",
+    "hiphop"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -2789,7 +2863,12 @@
    "day": "2027-02-27",
    "time": "20:00",
    "act": "CODEFENDANTS + Jakob Nowell and THE CASTLE",
-   "url": "https://www.tixr.com/groups/volcanictheatre/events/codefendants-jakob-nowell-and-the-castle-212551"
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/codefendants-jakob-nowell-and-the-castle-212551",
+   "styles": [
+    "americana",
+    "rock",
+    "hiphop"
+   ]
   },
   {
    "venue": "Wonder Ballroom",
@@ -2876,7 +2955,12 @@
    "day": "2027-03-02",
    "time": "",
    "act": "CAROLINE ROSE",
-   "url": "https://www.etix.com/ticket/p/88452422/caroline-rose-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/88452422/caroline-rose-portland-wonder-ballroom",
+   "styles": [
+    "americana",
+    "country",
+    "rock"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -2962,7 +3046,10 @@
    "day": "2027-03-05",
    "time": "08:00",
    "act": "Beach Weather",
-   "url": "https://wowhall.org/event/beach-weather/"
+   "url": "https://wowhall.org/event/beach-weather/",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -3258,7 +3345,11 @@
    "day": "2027-03-16",
    "time": "18:30",
    "act": "Escape the Fate - The Last Goodbye Tour",
-   "url": "https://www.tixr.com/groups/volcanictheatre/events/escape-the-fate-the-last-goodbye-tour-216672"
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/escape-the-fate-the-last-goodbye-tour-216672",
+   "styles": [
+    "rock",
+    "metal"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -3310,7 +3401,10 @@
    "day": "2027-03-18",
    "time": "20:00",
    "act": "The Garcia Project – Night 1",
-   "url": "https://wowhall.org/event/the-garcia-project-night-1/"
+   "url": "https://wowhall.org/event/the-garcia-project-night-1/",
+   "styles": [
+    "jam"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -3341,7 +3435,10 @@
    "day": "2027-03-19",
    "time": "20:00",
    "act": "The Garcia Project – Night 2",
-   "url": "https://wowhall.org/event/the-garcia-project-night-2/"
+   "url": "https://wowhall.org/event/the-garcia-project-night-2/",
+   "styles": [
+    "jam"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -3368,7 +3465,10 @@
    "day": "2027-03-20",
    "time": "19:00",
    "act": "The Garcia Project",
-   "url": "https://www.mcmenamins.com/events/280476-the-garcia-project"
+   "url": "https://www.mcmenamins.com/events/280476-the-garcia-project",
+   "styles": [
+    "jam"
+   ]
   },
   {
    "venue": "The Belfry",
@@ -3377,7 +3477,11 @@
    "day": "2027-03-20",
    "time": "19:00",
    "act": "Griffin House",
-   "url": "https://belfryevents.com/event/griffin-house/"
+   "url": "https://belfryevents.com/event/griffin-house/",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Volcanic Theatre Pub",
@@ -3492,7 +3596,10 @@
    "day": "2027-03-25",
    "time": "19:00",
    "act": "Bella White",
-   "url": "https://wowhall.org/event/bella-white/"
+   "url": "https://wowhall.org/event/bella-white/",
+   "styles": [
+    "americana"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -3528,7 +3635,10 @@
    "day": "2027-03-26",
    "time": "18:00",
    "act": "Bella White with special guest Max Bien Kahn",
-   "url": "https://troutlakehall.eventcalendarapp.com/march-26-2027"
+   "url": "https://troutlakehall.eventcalendarapp.com/march-26-2027",
+   "styles": [
+    "americana"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -3608,7 +3718,11 @@
    "day": "2027-03-30",
    "time": "19:00",
    "act": "Sarah Julia",
-   "url": "https://www.mcmenamins.com/events/279408-sarah-julia"
+   "url": "https://www.mcmenamins.com/events/279408-sarah-julia",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -3708,7 +3822,11 @@
    "day": "2027-04-01",
    "time": "20:00",
    "act": "Monophonics",
-   "url": "https://www.tixr.com/groups/volcanictheatre/events/monophonics-218856"
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/monophonics-218856",
+   "styles": [
+    "rock",
+    "blues"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -3800,7 +3918,10 @@
    "day": "2027-04-03",
    "time": "",
    "act": "Gang of Youths",
-   "url": "https://www.etix.com/ticket/p/57091682/gang-of-youths-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/57091682/gang-of-youths-portland-wonder-ballroom",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -3841,7 +3962,12 @@
    "day": "2027-04-06",
    "time": "",
    "act": "Sleaford Mods",
-   "url": "https://www.etix.com/ticket/p/41494787/sleaford-mods-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/41494787/sleaford-mods-portland-wonder-ballroom",
+   "styles": [
+    "rock",
+    "edm",
+    "hiphop"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -3886,7 +4012,10 @@
    "day": "2027-04-08",
    "time": "",
    "act": "Sadurn",
-   "url": "https://www.etix.com/ticket/p/43186261/sadurn-portland-mississippi-studios"
+   "url": "https://www.etix.com/ticket/p/43186261/sadurn-portland-mississippi-studios",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "The Get Down",
@@ -3934,7 +4063,10 @@
    "day": "2027-04-10",
    "time": "",
    "act": "Gus Dapperton: 4 Dear Life Tour",
-   "url": "https://www.etix.com/ticket/p/99922294/gus-dapperton4-dear-life-tour-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/99922294/gus-dapperton4-dear-life-tour-portland-wonder-ballroom",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -3979,7 +4111,10 @@
    "day": "2027-04-12",
    "time": "",
    "act": "DESTROY BOYS",
-   "url": "https://www.etix.com/ticket/p/39373519/destroy-boys-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/39373519/destroy-boys-portland-wonder-ballroom",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Mission Theater",
@@ -4024,7 +4159,11 @@
    "day": "2027-04-16",
    "time": "19:00",
    "act": "Under The Rug",
-   "url": "https://www.mcmenamins.com/events/280996-under-the-rug"
+   "url": "https://www.mcmenamins.com/events/280996-under-the-rug",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -4045,7 +4184,10 @@
    "day": "2027-04-16",
    "time": "",
    "act": "Slow Crush",
-   "url": "https://www.etix.com/ticket/p/90548682/slow-crush-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/90548682/slow-crush-portland-wonder-ballroom",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -4108,7 +4250,11 @@
    "time": "18:00",
    "act": "Richy Mitch & The Coal Miners",
    "url": "https://troutlakehall.eventcalendarapp.com/april-23-2027",
-   "band": "Richy Mitch & The Coal Miners"
+   "band": "Richy Mitch & The Coal Miners",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -4139,7 +4285,11 @@
    "time": "20:00",
    "act": "Richy Mitch & The Coal Miners",
    "url": "https://www.tixr.com/groups/volcanictheatre/events/richy-mitch-the-coal-miners-215166",
-   "band": "Richy Mitch & The Coal Miners"
+   "band": "Richy Mitch & The Coal Miners",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -4148,7 +4298,10 @@
    "day": "2027-04-24",
    "time": "20:00",
    "act": "The California Honeydrops",
-   "url": "https://wowhall.org/event/the-california-honeydrops/"
+   "url": "https://wowhall.org/event/the-california-honeydrops/",
+   "styles": [
+    "blues"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -4175,7 +4328,10 @@
    "day": "2027-04-25",
    "time": "",
    "act": "GETDOWN SERVICES",
-   "url": "https://www.etix.com/ticket/p/75604102/getdown-services-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/75604102/getdown-services-portland-wonder-ballroom",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -4185,7 +4341,11 @@
    "time": "20:00",
    "act": "Richy Mitch & The Coal Miners",
    "url": "https://wowhall.org/event/richy-mitch-and-coal-miners/",
-   "band": "Richy Mitch & The Coal Miners"
+   "band": "Richy Mitch & The Coal Miners",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -4194,7 +4354,12 @@
    "day": "2027-04-26",
    "time": "",
    "act": "Mei Semones",
-   "url": "https://www.etix.com/ticket/p/58671767/mei-semones-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/58671767/mei-semones-portland-aladdin-theater",
+   "styles": [
+    "americana",
+    "rock",
+    "jazz"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -4290,7 +4455,10 @@
    "day": "2027-05-05",
    "time": "18:30",
    "act": "CARNIFEX",
-   "url": "https://www.tixr.com/groups/volcanictheatre/events/carnifex-217844"
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/carnifex-217844",
+   "styles": [
+    "metal"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -4366,7 +4534,10 @@
    "day": "2027-05-13",
    "time": "",
    "act": "Cleopatrick",
-   "url": "https://www.etix.com/ticket/p/56883326/cleopatrick-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/56883326/cleopatrick-portland-aladdin-theater",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Mission Theater",
@@ -4525,7 +4696,11 @@
    "day": "2027-05-28",
    "time": "",
    "act": "Hazlett",
-   "url": "https://www.etix.com/ticket/p/96188290/hazlett-portland-wonder-ballroom"
+   "url": "https://www.etix.com/ticket/p/96188290/hazlett-portland-wonder-ballroom",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -4534,7 +4709,11 @@
    "day": "2027-05-29",
    "time": "20:00",
    "act": "Hazlett",
-   "url": "https://wowhall.org/event/hazlett-come-back-tour/"
+   "url": "https://wowhall.org/event/hazlett-come-back-tour/",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
