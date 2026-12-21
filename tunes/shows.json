@@ -1,31 +1,15 @@
 {
- "updated": "2026-12-20T17:43:39.386Z",
+ "updated": "2026-12-21T21:39:17.238Z",
  "sources": {
   "Double Mountain": 1,
   "Walking Man": 6,
   "Trout Lake Hall": 37,
-  "McMenamins Edgefield": 45,
-  "Everybody's Brewing": 2,
+  "McMenamins Edgefield": 44,
+  "Everybody's Brewing": 6,
   "Hood Crest Winery": 10,
   "The Ruins": 10
  },
  "shows": [
-  {
-   "act": "Willie and Nelson Duo",
-   "venue": "Hood Crest Winery",
-   "town": "Hood River",
-   "day": "2026-12-20",
-   "time": "15:30",
-   "url": "https://www.hoodcrestwinery.com/music"
-  },
-  {
-   "act": "Mark MacMinn",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-20",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279769-mark-macminn"
-  },
   {
    "act": "Jeff Minnick",
    "venue": "Hood Crest Winery",
@@ -259,6 +243,14 @@
    "url": "https://www.mcmenamins.com/events/280742-tracy-kim"
   },
   {
+   "act": "Matt Mitchell",
+   "venue": "Everybody's Brewing",
+   "town": "White Salmon",
+   "day": "2027-01-04",
+   "time": "18:00",
+   "url": "https://everybodysbrewing.com/pages/locations-white-salmon"
+  },
+  {
    "act": "Ben Larsen",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
@@ -313,6 +305,14 @@
    "day": "2027-01-10",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/280746-lewi-longmire"
+  },
+  {
+   "act": "Mike Frazier",
+   "venue": "Everybody's Brewing",
+   "town": "White Salmon",
+   "day": "2027-01-11",
+   "time": "18:00",
+   "url": "https://everybodysbrewing.com/pages/locations-white-salmon"
   },
   {
    "act": "Sonny Hess",
@@ -377,6 +377,14 @@
    "day": "2027-01-18",
    "time": "17:00",
    "url": "https://troutlakehall.eventcalendarapp.com/january-18-2027"
+  },
+  {
+   "act": "MLK Day",
+   "venue": "Everybody's Brewing",
+   "town": "White Salmon",
+   "day": "2027-01-18",
+   "time": "18:00",
+   "url": "https://everybodysbrewing.com/pages/locations-white-salmon"
   },
   {
    "act": "Blair Borax",
@@ -457,6 +465,14 @@
    "day": "2027-01-25",
    "time": "16:30",
    "url": "https://troutlakehall.eventcalendarapp.com/january-25-2027"
+  },
+  {
+   "act": "The Lobbyists",
+   "venue": "Everybody's Brewing",
+   "town": "White Salmon",
+   "day": "2027-01-25",
+   "time": "18:00",
+   "url": "https://everybodysbrewing.com/pages/locations-white-salmon"
   },
   {
    "act": "Kris Deelane Full Moon Celebration Series",
@@ -617,6 +633,22 @@
    "day": "2027-02-18",
    "time": "18:00",
    "url": "https://www.theruins.org/event-details/eddie-9v-2"
+  },
+  {
+   "act": "FREE! Abrazo with Nick Jaina",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-02-19",
+   "time": "18:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-19-2027"
+  },
+  {
+   "act": "Garcia Birthday Band (Night One of Two)",
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "day": "2027-02-19",
+   "time": "18:00",
+   "url": "https://www.theruins.org/event-details/garcia-birthday-band-night-one-of-two"
   }
  ],
  "regulars": []
