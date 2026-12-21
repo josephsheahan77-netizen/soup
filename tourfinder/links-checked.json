@@ -8,5 +8,25 @@
   "kind": "venue",
   "checked": "2026-12-20",
   "result": "already on the list"
+ },
+ "https://open.spotify.com/playlist/37i9dqzf1e4lwzxbjwts2x?si=1kxuqqgfqqs__z8o5x8-9a&utm_source=copy-link&pi=eqj47wzirf6yc": {
+  "kind": "band",
+  "checked": "2026-12-21",
+  "result": "needs a look: no tour dates found on the page"
+ },
+ "https://www.coffisbrothers.com/tour": {
+  "kind": "band",
+  "checked": "2026-12-21",
+  "result": "needs a look: no tour dates found on the page"
+ },
+ "http://www.thewoodbrothers.com/": {
+  "kind": "band",
+  "checked": "2026-12-21",
+  "result": "added as \"The Wood Brothers\" (19 upcoming shows)"
+ },
+ "https://www.goosetheband.com/home": {
+  "kind": "band",
+  "checked": "2026-12-21",
+  "result": "added as \"Goose\" (8 upcoming shows)"
  }
 }

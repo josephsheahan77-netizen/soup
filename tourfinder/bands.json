@@ -88,6 +88,38 @@
     "type": "screenshot",
     "note": "Only a Bandcamp page, which blocks automated reads."
    }
+  },
+  {
+   "name": "The Wood Brothers",
+   "site": "http://www.thewoodbrothers.com",
+   "tour": {
+    "type": "seated",
+    "id": "6750da9a-3aab-4f2f-8b5b-028d7bcd58d9"
+   },
+   "added": "2026-12-21",
+   "genres": [
+    "bluegrass",
+    "americana",
+    "jam",
+    "rock",
+    "blues"
+   ],
+   "via": "http://www.thewoodbrothers.com/"
+  },
+  {
+   "name": "Goose",
+   "site": "https://www.goosetheband.com",
+   "tour": {
+    "type": "seated",
+    "id": "fe8f12bb-393b-4746-a9c3-11b276c68b5d"
+   },
+   "added": "2026-12-21",
+   "genres": [
+    "jam",
+    "rock",
+    "blues"
+   ],
+   "via": "https://www.goosetheband.com/home"
   }
  ]
 }

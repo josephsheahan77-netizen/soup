@@ -1,17 +1,19 @@
 {
- "updated": "2026-12-20T16:36:03.967Z",
+ "updated": "2026-12-21T21:49:17.383Z",
  "report": {
   "Armchair Boogie": 14,
   "Dogs In A Pile": 32,
   "The Brothers Comatose": 32,
-  "The Sam Chase": "error: read 0 shows (kept last scan's 1)",
+  "The Sam Chase": 1,
   "Yonder Mountain String Band": 29,
   "The String Cheese Incident": 17,
   "Pert Near Sandstone": "error: read 0 shows (kept last scan's 8)",
   "Broken Compass Bluegrass": "error: read 0 shows (kept last scan's 16)",
   "Fruition": "not read (screenshot)",
   "Richy Mitch & The Coal Miners": "not read (screenshot)",
-  "Boot Juice": "not read (screenshot)"
+  "Boot Juice": "not read (screenshot)",
+  "The Wood Brothers": 19,
+  "Goose": 8
  },
  "tours": [
   {
@@ -158,6 +160,14 @@
    "venue": "Durham Performing Arts Center",
    "city": "Durham",
    "state": "NC",
+   "with": []
+  },
+  {
+   "band": "Goose",
+   "day": "2027-01-20",
+   "venue": "Moon Palace Cancun",
+   "city": "Cancún",
+   "state": "Q.R.",
    "with": []
   },
   {
@@ -443,6 +453,14 @@
    "with": []
   },
   {
+   "band": "The Wood Brothers",
+   "day": "2027-02-04",
+   "venue": "Duling Hall",
+   "city": "Jackson",
+   "state": "MS",
+   "with": []
+  },
+  {
    "band": "Yonder Mountain String Band",
    "day": "2027-02-05",
    "venue": "Variety Playhouse",
@@ -451,10 +469,34 @@
    "with": []
   },
   {
+   "band": "The Wood Brothers",
+   "day": "2027-02-05",
+   "venue": "Chelsea's Live",
+   "city": "Baton Rouge",
+   "state": "LA",
+   "with": []
+  },
+  {
    "band": "Yonder Mountain String Band",
    "day": "2027-02-06",
    "venue": "Ocala Citizens' Circle",
    "city": "Ocala",
+   "state": "FL",
+   "with": []
+  },
+  {
+   "band": "The Wood Brothers",
+   "day": "2027-02-06",
+   "venue": "Soul Kitchen Music Hall",
+   "city": "Mobile",
+   "state": "AL",
+   "with": []
+  },
+  {
+   "band": "The Wood Brothers",
+   "day": "2027-02-07",
+   "venue": "Ponte Vedra Concert Hall",
+   "city": "Ponte Vedra Beach",
    "state": "FL",
    "with": []
   },
@@ -467,11 +509,27 @@
    "with": []
   },
   {
+   "band": "The Wood Brothers",
+   "day": "2027-02-09",
+   "venue": "Culture Room",
+   "city": "Fort Lauderdale",
+   "state": "FL",
+   "with": []
+  },
+  {
    "band": "Broken Compass Bluegrass",
    "day": "2027-02-10",
    "venue": "Volcanic Theatre Pub",
    "city": "Bend",
    "state": "OR",
+   "with": []
+  },
+  {
+   "band": "The Wood Brothers",
+   "day": "2027-02-10",
+   "venue": "Heartwood Soundstage",
+   "city": "Gainesville",
+   "state": "FL",
    "with": []
   },
   {
@@ -483,11 +541,35 @@
    "with": []
   },
   {
+   "band": "The Wood Brothers",
+   "day": "2027-02-11",
+   "venue": "Variety Playhouse",
+   "city": "Atlanta",
+   "state": "GA",
+   "with": []
+  },
+  {
    "band": "Broken Compass Bluegrass",
    "day": "2027-02-12",
    "venue": "Wow Hall",
    "city": "Eugene",
    "state": "OR",
+   "with": []
+  },
+  {
+   "band": "The Wood Brothers",
+   "day": "2027-02-12",
+   "venue": "Coach Music Factory",
+   "city": "Greenville",
+   "state": "SC",
+   "with": []
+  },
+  {
+   "band": "The Wood Brothers",
+   "day": "2027-02-13",
+   "venue": "The Pyrle",
+   "city": "Greensboro",
+   "state": "NC",
    "with": []
   },
   {
@@ -637,6 +719,14 @@
    "with": []
   },
   {
+   "band": "The Wood Brothers",
+   "day": "2027-03-05",
+   "venue": "Beech Mountain Brewing Co",
+   "city": "Beech Mountain",
+   "state": "NC",
+   "with": []
+  },
+  {
    "band": "Yonder Mountain String Band",
    "day": "2027-03-06",
    "venue": "The Freight",
@@ -650,6 +740,14 @@
    "venue": "Belly Up Aspen",
    "city": "Aspen",
    "state": "CO",
+   "with": []
+  },
+  {
+   "band": "The Wood Brothers",
+   "day": "2027-03-06",
+   "venue": "The Lyric Baltimore",
+   "city": "Baltimore",
+   "state": "MD",
    "with": []
   },
   {
@@ -669,11 +767,27 @@
    "with": []
   },
   {
+   "band": "The Wood Brothers",
+   "day": "2027-03-07",
+   "venue": "Infinity Music Hall - Hartford",
+   "city": "Hartford",
+   "state": "CT",
+   "with": []
+  },
+  {
    "band": "Yonder Mountain String Band",
    "day": "2027-03-09",
    "venue": "The Waiting Room Lounge",
    "city": "Omaha",
    "state": "NE",
+   "with": []
+  },
+  {
+   "band": "The Wood Brothers",
+   "day": "2027-03-09",
+   "venue": "Paramount Theatre",
+   "city": "Rutland",
+   "state": "VT",
    "with": []
   },
   {
@@ -685,6 +799,14 @@
    "with": []
   },
   {
+   "band": "The Wood Brothers",
+   "day": "2027-03-10",
+   "venue": "State Theatre",
+   "city": "Portland",
+   "state": "ME",
+   "with": []
+  },
+  {
    "band": "Yonder Mountain String Band",
    "day": "2027-03-11",
    "venue": "Knuckleheads",
@@ -693,11 +815,27 @@
    "with": []
   },
   {
+   "band": "The Wood Brothers",
+   "day": "2027-03-11",
+   "venue": "The Wilbur",
+   "city": "Boston",
+   "state": "MA",
+   "with": []
+  },
+  {
    "band": "Yonder Mountain String Band",
    "day": "2027-03-12",
    "venue": "The Sheldon Concert Hall and Galleries",
    "city": "St. Louis",
    "state": "MO",
+   "with": []
+  },
+  {
+   "band": "The Wood Brothers",
+   "day": "2027-03-12",
+   "venue": "Tarrytown Music Hall",
+   "city": "Tarrytown",
+   "state": "NY",
    "with": []
   },
   {
@@ -714,6 +852,14 @@
    "venue": "Auburn Lodge #7, Independent Order Of Odd Fellows",
    "city": "Auburn",
    "state": "CA",
+   "with": []
+  },
+  {
+   "band": "The Wood Brothers",
+   "day": "2027-03-13",
+   "venue": "Rome Capitol Theatre",
+   "city": "Rome",
+   "state": "NY",
    "with": []
   },
   {
@@ -887,6 +1033,14 @@
    "with": []
   },
   {
+   "band": "Goose",
+   "day": "2027-04-09",
+   "venue": "Ameris Bank Amphitheatre",
+   "city": "Alpharetta",
+   "state": "GA",
+   "with": []
+  },
+  {
    "band": "Armchair Boogie",
    "day": "2027-04-10",
    "venue": "The Argo",
@@ -903,6 +1057,14 @@
    "with": []
   },
   {
+   "band": "Goose",
+   "day": "2027-04-10",
+   "venue": "Ameris Bank Amphitheatre",
+   "city": "Alpharetta",
+   "state": "GA",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-04-11",
    "venue": "The Funky Biscuit",
@@ -916,6 +1078,14 @@
    "venue": "The Charleston Pour House",
    "city": "Charleston",
    "state": "SC",
+   "with": []
+  },
+  {
+   "band": "Goose",
+   "day": "2027-04-13",
+   "venue": "Seminole Hard Rock Hotel & Casino",
+   "city": "Hollywood",
+   "state": "FL",
    "with": []
   },
   {
@@ -943,6 +1113,14 @@
    "with": []
   },
   {
+   "band": "Goose",
+   "day": "2027-04-15",
+   "venue": "The St. Augustine Amphitheatre",
+   "city": "St. Augustine",
+   "state": "FL",
+   "with": []
+  },
+  {
    "band": "Armchair Boogie",
    "day": "2027-04-16",
    "venue": "Avogadro's Number",
@@ -967,11 +1145,35 @@
    "with": []
   },
   {
+   "band": "Goose",
+   "day": "2027-04-16",
+   "venue": "The St. Augustine Amphitheatre",
+   "city": "St. Augustine",
+   "state": "FL",
+   "with": []
+  },
+  {
    "band": "The Brothers Comatose",
    "day": "2027-04-17",
    "venue": "New Harmony Inn",
    "city": "New Harmony",
    "state": "IN",
+   "with": []
+  },
+  {
+   "band": "Goose",
+   "day": "2027-04-17",
+   "venue": "The St. Augustine Amphitheatre",
+   "city": "St. Augustine",
+   "state": "FL",
+   "with": []
+  },
+  {
+   "band": "Goose",
+   "day": "2027-04-18",
+   "venue": "The BayCare Sound",
+   "city": "Clearwater",
+   "state": "FL",
    "with": []
   },
   {
@@ -1135,6 +1337,14 @@
    "with": []
   },
   {
+   "band": "The Wood Brothers",
+   "day": "2027-06-24",
+   "venue": "Blue Ox Music Festival",
+   "city": "Eau Claire",
+   "state": "WI",
+   "with": []
+  },
+  {
    "band": "The Sam Chase",
    "day": "2027-06-25",
    "venue": "Ten Mile Creek Revival 2027",
@@ -1188,6 +1398,14 @@
    "venue": "Flood City Music Festival",
    "city": "Johnstown",
    "state": "PA",
+   "with": []
+  },
+  {
+   "band": "The Wood Brothers",
+   "day": "2027-08-06",
+   "venue": "Grand Targhee Bluegrass Festival",
+   "city": "Alta",
+   "state": "WY",
    "with": []
   },
   {

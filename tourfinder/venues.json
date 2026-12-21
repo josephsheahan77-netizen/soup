@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T16:36:03.967Z",
+ "updated": "2026-12-21T21:49:17.383Z",
  "venues": [
   {
    "venue": "Saturn",
@@ -7,6 +7,16 @@
    "state": "AL",
    "bands": [
     "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Soul Kitchen Music Hall",
+   "city": "Mobile",
+   "state": "AL",
+   "bands": [
+    "The Wood Brothers"
    ],
    "also": [],
    "shows": 1
@@ -329,6 +339,16 @@
    "shows": 1
   },
   {
+   "venue": "Infinity Music Hall - Hartford",
+   "city": "Hartford",
+   "state": "CT",
+   "bands": [
+    "The Wood Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "The Funky Biscuit",
    "city": "Boca Raton",
    "state": "FL",
@@ -359,6 +379,16 @@
    "shows": 1
   },
   {
+   "venue": "The BayCare Sound",
+   "city": "Clearwater",
+   "state": "FL",
+   "bands": [
+    "Goose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Tigre Island Room",
    "city": "Fernandina Beach",
    "state": "FL",
@@ -375,6 +405,36 @@
    "state": "FL",
    "bands": [
     "The String Cheese Incident"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Culture Room",
+   "city": "Fort Lauderdale",
+   "state": "FL",
+   "bands": [
+    "The Wood Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Heartwood Soundstage",
+   "city": "Gainesville",
+   "state": "FL",
+   "bands": [
+    "The Wood Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Seminole Hard Rock Hotel & Casino",
+   "city": "Hollywood",
+   "state": "FL",
+   "bands": [
+    "Goose"
    ],
    "also": [],
    "shows": 1
@@ -420,6 +480,26 @@
    "shows": 1
   },
   {
+   "venue": "Ponte Vedra Concert Hall",
+   "city": "Ponte Vedra Beach",
+   "state": "FL",
+   "bands": [
+    "The Wood Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The St. Augustine Amphitheatre",
+   "city": "St. Augustine",
+   "state": "FL",
+   "bands": [
+    "Goose"
+   ],
+   "also": [],
+   "shows": 3
+  },
+  {
    "venue": "Jannus Live",
    "city": "St. Petersburg",
    "state": "FL",
@@ -440,6 +520,16 @@
    "shows": 1
   },
   {
+   "venue": "Ameris Bank Amphitheatre",
+   "city": "Alpharetta",
+   "state": "GA",
+   "bands": [
+    "Goose"
+   ],
+   "also": [],
+   "shows": 2
+  },
+  {
    "venue": "Tabernacle",
    "city": "Atlanta",
    "state": "GA",
@@ -454,10 +544,11 @@
    "city": "Atlanta",
    "state": "GA",
    "bands": [
-    "Yonder Mountain String Band"
+    "Yonder Mountain String Band",
+    "The Wood Brothers"
    ],
    "also": [],
-   "shows": 1
+   "shows": 2
   },
   {
    "venue": "Westside Motor Lounge",
@@ -581,11 +672,31 @@
    "shows": 1
   },
   {
+   "venue": "Chelsea's Live",
+   "city": "Baton Rouge",
+   "state": "LA",
+   "bands": [
+    "The Wood Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "The Cabot",
    "city": "Beverly",
    "state": "MA",
    "bands": [
     "Yonder Mountain String Band"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Wilbur",
+   "city": "Boston",
+   "state": "MA",
+   "bands": [
+    "The Wood Brothers"
    ],
    "also": [],
    "shows": 1
@@ -599,6 +710,16 @@
    ],
    "also": [],
    "shows": 2
+  },
+  {
+   "venue": "The Lyric Baltimore",
+   "city": "Baltimore",
+   "state": "MD",
+   "bands": [
+    "The Wood Brothers"
+   ],
+   "also": [],
+   "shows": 1
   },
   {
    "venue": "Allegany County Fairgrounds",
@@ -626,6 +747,16 @@
    "state": "MD",
    "bands": [
     "Yonder Mountain String Band"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "State Theatre",
+   "city": "Portland",
+   "state": "ME",
+   "bands": [
+    "The Wood Brothers"
    ],
    "also": [],
    "shows": 1
@@ -731,6 +862,16 @@
    "shows": 1
   },
   {
+   "venue": "Duling Hall",
+   "city": "Jackson",
+   "state": "MS",
+   "bands": [
+    "The Wood Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Eulogy at Burial Beer Co",
    "city": "Asheville",
    "state": "NC",
@@ -741,11 +882,31 @@
    "shows": 2
   },
   {
+   "venue": "Beech Mountain Brewing Co",
+   "city": "Beech Mountain",
+   "state": "NC",
+   "bands": [
+    "The Wood Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Durham Performing Arts Center",
    "city": "Durham",
    "state": "NC",
    "bands": [
     "The String Cheese Incident"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Pyrle",
+   "city": "Greensboro",
+   "state": "NC",
+   "bands": [
+    "The Wood Brothers"
    ],
    "also": [],
    "shows": 1
@@ -861,6 +1022,26 @@
    "shows": 1
   },
   {
+   "venue": "Rome Capitol Theatre",
+   "city": "Rome",
+   "state": "NY",
+   "bands": [
+    "The Wood Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Tarrytown Music Hall",
+   "city": "Tarrytown",
+   "state": "NY",
+   "bands": [
+    "The Wood Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Beachland Ballroom & Tavern",
    "city": "Cleveland",
    "state": "OH",
@@ -943,6 +1124,16 @@
    "shows": 2
   },
   {
+   "venue": "Moon Palace Cancun",
+   "city": "Cancún",
+   "state": "Q.R.",
+   "bands": [
+    "Goose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Charleston Pour House",
    "city": "Charleston",
    "state": "SC",
@@ -968,6 +1159,16 @@
    "state": "SC",
    "bands": [
     "The String Cheese Incident"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Coach Music Factory",
+   "city": "Greenville",
+   "state": "SC",
+   "bands": [
+    "The Wood Brothers"
    ],
    "also": [],
    "shows": 1
@@ -1073,6 +1274,16 @@
    "shows": 1
   },
   {
+   "venue": "Paramount Theatre",
+   "city": "Rutland",
+   "state": "VT",
+   "bands": [
+    "The Wood Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Neptune Theatre",
    "city": "Seattle",
    "state": "WA",
@@ -1149,10 +1360,11 @@
    "city": "Eau Claire",
    "state": "WI",
    "bands": [
-    "The Brothers Comatose"
+    "The Brothers Comatose",
+    "The Wood Brothers"
    ],
    "also": [],
-   "shows": 1
+   "shows": 2
   },
   {
    "venue": "Blue Ox Music Festival 2027",
@@ -1241,10 +1453,11 @@
    "city": "Alta",
    "state": "WY",
    "bands": [
+    "The Wood Brothers",
     "The String Cheese Incident"
    ],
    "also": [],
-   "shows": 1
+   "shows": 2
   }
  ]
 }

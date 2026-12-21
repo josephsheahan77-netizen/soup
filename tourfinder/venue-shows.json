@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-20T17:04:19.368Z",
+ "updated": "2026-12-21T22:09:10.062Z",
  "report": {
   "The Get Down": 24,
   "Revolution Hall": 28,
   "Mississippi Studios": 103,
   "Aladdin Theater": 74,
   "Wonder Ballroom": 28,
-  "Crystal Ballroom": "error: read 0 shows (kept last 7)",
+  "Crystal Ballroom": 7,
   "Mission Theater": 18,
-  "Edgefield": 42,
+  "Edgefield": 41,
   "Grand Lodge": 25,
   "The Ruins": 10,
   "Double Mountain": 1,
   "Trout Lake Hall": 37,
-  "Volcanic Theatre Pub": 21,
-  "The Belfry": "error: Unexpected token '<', \"<html><hea\"... is not valid JSON (kept last 9)",
+  "Volcanic Theatre Pub": 20,
+  "The Belfry": 10,
   "WOW Hall": 25
  },
  "venues": [
@@ -181,49 +181,6 @@
   }
  ],
  "shows": [
-  {
-   "venue": "Edgefield",
-   "town": "Troutdale",
-   "state": "OR",
-   "day": "2026-12-20",
-   "time": "19:00",
-   "act": "Mark MacMinn",
-   "url": "https://www.mcmenamins.com/events/279769-mark-macminn"
-  },
-  {
-   "venue": "Mississippi Studios",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2026-12-20",
-   "time": "",
-   "act": "The Shivas",
-   "url": "https://www.etix.com/ticket/p/91055154/the-shivas-portland-mississippi-studios"
-  },
-  {
-   "venue": "Revolution Hall",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2026-12-20",
-   "time": "",
-   "act": "An Evening with Patterson Hood (of Drive-By Truckers)",
-   "url": "https://www.etix.com/ticket/p/30431441/an-evening-with-patterson-hood-of-driveby-truckers-portland-show-bar-at-revolution-hall",
-   "styles": [
-    "country",
-    "rock"
-   ]
-  },
-  {
-   "venue": "Volcanic Theatre Pub",
-   "town": "Bend",
-   "state": "OR",
-   "day": "2026-12-20",
-   "time": "19:00",
-   "act": "School of Rock: Rockin' Around the Holidays",
-   "url": "https://www.tixr.com/groups/volcanictheatre/events/school-of-rock-rockin-around-the-holidays-216080",
-   "styles": [
-    "rock"
-   ]
-  },
   {
    "venue": "Edgefield",
    "town": "Troutdale",
@@ -471,20 +428,6 @@
    "url": "https://belfryevents.com/event/new-years-eve-with-kota-dosa/"
   },
   {
-   "venue": "The Get Down",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "20:30",
-   "act": "The Motet: New Year's Eve",
-   "url": "https://www.tixr.com/groups/thegetdownpdx/events/the-motet-new-year-s-eve-208944",
-   "styles": [
-    "rock",
-    "jazz",
-    "blues"
-   ]
-  },
-  {
    "venue": "The Ruins",
    "town": "Hood River",
    "state": "OR",
@@ -557,7 +500,11 @@
    "day": "2027-01-01",
    "time": "",
    "act": "The Disco Biscuits",
-   "url": "https://www.etix.com/ticket/p/55578509/the-disco-biscuits-portland-revolution-hall"
+   "url": "https://www.etix.com/ticket/p/55578509/the-disco-biscuits-portland-revolution-hall",
+   "styles": [
+    "jam",
+    "edm"
+   ]
   },
   {
    "venue": "The Belfry",
@@ -801,7 +748,7 @@
    "day": "2027-01-09",
    "time": "",
    "act": "Lil' Lilith Fair",
-   "url": "https://www.etix.com/ticket/p/69296420/lillilith-fair-portland-mississippi-studios"
+   "url": "https://www.etix.com/ticket/p/69296420/sold-outlillilith-fair-portland-mississippi-studios"
   },
   {
    "venue": "Revolution Hall",
@@ -811,7 +758,11 @@
    "time": "",
    "act": "Dogs in a Pile",
    "url": "https://www.etix.com/ticket/p/99668038/dogs-in-a-pile-portland-revolution-hall",
-   "band": "Dogs In A Pile"
+   "band": "Dogs In A Pile",
+   "styles": [
+    "jam",
+    "rock"
+   ]
   },
   {
    "venue": "Revolution Hall",
@@ -928,7 +879,11 @@
    "day": "2027-01-14",
    "time": "",
    "act": "Five For Fighting With String Quartet",
-   "url": "https://www.etix.com/ticket/p/93170768/five-for-fighting-with-string-quartet-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/93170768/five-for-fighting-with-string-quartet-portland-aladdin-theater",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Edgefield",
@@ -1123,7 +1078,11 @@
    "day": "2027-01-17",
    "time": "",
    "act": "True Widow",
-   "url": "https://www.etix.com/ticket/p/45431061/true-widow-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/45431061/true-widow-portland-aladdin-theater",
+   "styles": [
+    "rock",
+    "metal"
+   ]
   },
   {
    "venue": "Edgefield",
@@ -1909,7 +1868,10 @@
    "day": "2027-02-04",
    "time": "",
    "act": "The Piano Guys",
-   "url": "https://www.etix.com/ticket/p/48937056/the-piano-guys-portland-keller-auditorium-"
+   "url": "https://www.etix.com/ticket/p/48937056/the-piano-guys-portland-keller-auditorium-",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -2159,7 +2121,11 @@
    "day": "2027-02-10",
    "time": "",
    "act": "Jess Williamson",
-   "url": "https://www.etix.com/ticket/p/96546512/jess-williamson-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/96546512/jess-williamson-portland-aladdin-theater",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -2195,6 +2161,15 @@
    "band": "Broken Compass Bluegrass"
   },
   {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-11",
+   "time": "",
+   "act": "Death Parade (Album Release)",
+   "url": "https://www.etix.com/ticket/p/68302471/death-parade-album-release-portland-mississippi-studios"
+  },
+  {
    "venue": "Revolution Hall",
    "town": "Portland",
    "state": "OR",
@@ -2225,7 +2200,14 @@
    "day": "2027-02-12",
    "time": "",
    "act": "Los Lobos",
-   "url": "https://www.etix.com/ticket/p/70698019/los-lobos-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/70698019/los-lobos-portland-aladdin-theater",
+   "styles": [
+    "americana",
+    "country",
+    "rock",
+    "blues",
+    "latin"
+   ]
   },
   {
    "venue": "Mission Theater",
@@ -2246,7 +2228,10 @@
    "day": "2027-02-12",
    "time": "",
    "act": "Ages and Ages",
-   "url": "https://www.etix.com/ticket/p/59294158/ages-and-ages-portland-polaris-hall"
+   "url": "https://www.etix.com/ticket/p/59294158/ages-and-ages-portland-polaris-hall",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Revolution Hall",
@@ -2310,7 +2295,14 @@
    "day": "2027-02-13",
    "time": "",
    "act": "Los Lobos",
-   "url": "https://www.etix.com/ticket/p/36455150/los-lobos-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/36455150/los-lobos-portland-aladdin-theater",
+   "styles": [
+    "americana",
+    "country",
+    "rock",
+    "blues",
+    "latin"
+   ]
   },
   {
    "venue": "Grand Lodge",
@@ -2475,7 +2467,10 @@
    "day": "2027-02-19",
    "time": "",
    "act": "Ladysmith Black Mambazo",
-   "url": "https://www.etix.com/ticket/p/80770165/ladysmith-black-mambazo-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/80770165/ladysmith-black-mambazo-portland-aladdin-theater",
+   "styles": [
+    "americana"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -2583,6 +2578,15 @@
    "url": "https://www.etix.com/ticket/p/47998328/ryan-conner-portland-mississippi-studios"
   },
   {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-20",
+   "time": "",
+   "act": "CHARLIE BERENS: THE LOST AND FOUND TOUR (EARLY SHOW)",
+   "url": "https://www.etix.com/ticket/p/74724244/charlie-berensthe-lost-and-found-tour-early-show-portland-revolution-hall"
+  },
+  {
    "venue": "The Belfry",
    "town": "Sisters",
    "state": "OR",
@@ -2628,7 +2632,11 @@
    "day": "2027-02-21",
    "time": "",
    "act": "Mike Gordon",
-   "url": "https://www.etix.com/ticket/p/88596530/mike-gordon-portland-crystal-ballroom-"
+   "url": "https://www.etix.com/ticket/p/88596530/mike-gordon-portland-crystal-ballroom-",
+   "styles": [
+    "jam",
+    "rock"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -2671,6 +2679,15 @@
    "time": "",
    "act": "Leroy From the North",
    "url": "https://www.etix.com/ticket/p/73485614/leroy-from-the-north-portland-mississippi-studios"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-25",
+   "time": "19:30",
+   "act": "You Should Be Dancing - Bee Gees Tribute",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/you-should-be-dancing-bee-gees-tribute-219303"
   },
   {
    "venue": "Aladdin Theater",
@@ -2742,7 +2759,10 @@
    "day": "2027-02-27",
    "time": "",
    "act": "Cut Worms",
-   "url": "https://www.etix.com/ticket/p/72747116/cut-worms-portland-polaris-hall"
+   "url": "https://www.etix.com/ticket/p/72747116/cut-worms-portland-polaris-hall",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "The Get Down",
@@ -2839,6 +2859,15 @@
    "time": "",
    "act": "Claud and the Live Music",
    "url": "https://www.etix.com/ticket/p/47231395/claud-and-the-live-music-portland-polaris-hall"
+  },
+  {
+   "venue": "The Get Down",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-03-02",
+   "time": "20:00",
+   "act": "Dusk Dept.",
+   "url": "https://www.tixr.com/groups/thegetdownpdx/events/dusk-dept--219482"
   },
   {
    "venue": "Wonder Ballroom",
@@ -2951,7 +2980,10 @@
    "day": "2027-03-06",
    "time": "",
    "act": "Bobby Rush: An Intimate Night of Stories & Songs",
-   "url": "https://www.etix.com/ticket/p/86110925/bobby-rushan-intimate-night-of-stories-songs-portland-mississippi-studios"
+   "url": "https://www.etix.com/ticket/p/86110925/bobby-rushan-intimate-night-of-stories-songs-portland-mississippi-studios",
+   "styles": [
+    "blues"
+   ]
   },
   {
    "venue": "The Ruins",
@@ -3039,7 +3071,11 @@
    "day": "2027-03-10",
    "time": "",
    "act": "Holy Fawn",
-   "url": "https://www.etix.com/ticket/p/67958557/holy-fawn-portland-mississippi-studios"
+   "url": "https://www.etix.com/ticket/p/67958557/holy-fawn-portland-mississippi-studios",
+   "styles": [
+    "rock",
+    "metal"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -3058,15 +3094,6 @@
    "time": "",
    "act": "The Body & Cel Genesis",
    "url": "https://www.etix.com/ticket/p/59855681/the-body-cel-genesis-portland-mississippi-studios"
-  },
-  {
-   "venue": "The Get Down",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2027-03-11",
-   "time": "20:00",
-   "act": "Surfer Girl - The Midnight Tour",
-   "url": "https://www.tixr.com/groups/thegetdownpdx/events/surfer-girl-the-midnight-tour-209108"
   },
   {
    "venue": "Trout Lake Hall",
@@ -3124,7 +3151,12 @@
    "day": "2027-03-13",
    "time": "",
    "act": "Larry Carlton",
-   "url": "https://www.etix.com/ticket/p/97238538/larry-carlton-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/97238538/larry-carlton-portland-aladdin-theater",
+   "styles": [
+    "rock",
+    "jazz",
+    "blues"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -3244,7 +3276,10 @@
    "day": "2027-03-18",
    "time": "",
    "act": "S. Carey",
-   "url": "https://www.etix.com/ticket/p/35075352/scarey-portland-mississippi-studios"
+   "url": "https://www.etix.com/ticket/p/35075352/scarey-portland-mississippi-studios",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "The Ruins",
@@ -3542,7 +3577,11 @@
    "day": "2027-03-28",
    "time": "",
    "act": "Karen y Los Remedios",
-   "url": "https://www.etix.com/ticket/p/44145418/karen-y-los-remedios-portland-mississippi-studios"
+   "url": "https://www.etix.com/ticket/p/44145418/karen-y-los-remedios-portland-mississippi-studios",
+   "styles": [
+    "rock",
+    "latin"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -3629,7 +3668,11 @@
    "day": "2027-04-01",
    "time": "",
    "act": "Black Belt Eagle Scout",
-   "url": "https://www.etix.com/ticket/p/73062450/black-belt-eagle-scout-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/73062450/black-belt-eagle-scout-portland-aladdin-theater",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Mission Theater",
@@ -3683,7 +3726,10 @@
    "day": "2027-04-02",
    "time": "",
    "act": "Midrift",
-   "url": "https://www.etix.com/ticket/p/33938580/midrift-portland-polaris-hall"
+   "url": "https://www.etix.com/ticket/p/33938580/midrift-portland-polaris-hall",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "The Get Down",
@@ -3722,7 +3768,12 @@
    "day": "2027-04-03",
    "time": "",
    "act": "Iceage",
-   "url": "https://www.etix.com/ticket/p/74384514/iceage-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/74384514/iceage-portland-aladdin-theater",
+   "styles": [
+    "rock",
+    "metal",
+    "blues"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -3767,7 +3818,12 @@
    "day": "2027-04-05",
    "time": "",
    "act": "Bruce Cockburn With Jeff Pevar And Inger Nova",
-   "url": "https://www.etix.com/ticket/p/57495192/bruce-cockburn-with-jeff-pevar-and-inger-nova-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/57495192/bruce-cockburn-with-jeff-pevar-and-inger-nova-portland-aladdin-theater",
+   "styles": [
+    "americana",
+    "rock",
+    "jazz"
+   ]
   },
   {
    "venue": "Wonder Ballroom",
@@ -3944,6 +4000,15 @@
    "url": "https://www.etix.com/ticket/p/58446890/peel-dream-magazine-north-america-2027-portland-polaris-hall"
   },
   {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2027-04-15",
+   "time": "19:00",
+   "act": "The Coffis Brothers with Ashleigh Flynn & The Riveters",
+   "url": "https://belfryevents.com/event/the-coffis-brothers-with-ashleigh-flynn-the-riveters/"
+  },
+  {
    "venue": "Aladdin Theater",
    "town": "Portland",
    "state": "OR",
@@ -3968,7 +4033,10 @@
    "day": "2027-04-16",
    "time": "",
    "act": "Clap Your Hands Say Yeah",
-   "url": "https://www.etix.com/ticket/p/92934349/clap-your-hands-say-yeah-portland-mississippi-studios"
+   "url": "https://www.etix.com/ticket/p/92934349/clap-your-hands-say-yeah-portland-mississippi-studios",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Wonder Ballroom",
@@ -4058,7 +4126,10 @@
    "day": "2027-04-24",
    "time": "",
    "act": "An Evening with Matt Nathanson - To The Point Solo Tour 2027 (Night 1)",
-   "url": "https://www.etix.com/ticket/p/95096640/sold-outan-evening-with-matt-nathanson-to-the-point-solo-tour-2027-night-1-portland-polaris-hall"
+   "url": "https://www.etix.com/ticket/p/95096640/sold-outan-evening-with-matt-nathanson-to-the-point-solo-tour-2027-night-1-portland-polaris-hall",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Volcanic Theatre Pub",
@@ -4132,7 +4203,10 @@
    "day": "2027-04-26",
    "time": "",
    "act": "An Evening with Matt Nathanson - To The Point Solo Tour 2027 (Night 3)",
-   "url": "https://www.etix.com/ticket/p/45683875/sold-outan-evening-with-matt-nathanson-to-the-point-solo-tour-2027-night-3-portland-polaris-hall"
+   "url": "https://www.etix.com/ticket/p/45683875/sold-outan-evening-with-matt-nathanson-to-the-point-solo-tour-2027-night-3-portland-polaris-hall",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -4141,7 +4215,10 @@
    "day": "2027-04-27",
    "time": "",
    "act": "Ron Gallo",
-   "url": "https://www.etix.com/ticket/p/71590476/ron-gallo-portland-mississippi-studios"
+   "url": "https://www.etix.com/ticket/p/71590476/ron-gallo-portland-mississippi-studios",
+   "styles": [
+    "americana"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -4150,7 +4227,10 @@
    "day": "2027-04-28",
    "time": "",
    "act": "Gurriers",
-   "url": "https://www.etix.com/ticket/p/45287656/gurriers-portland-polaris-hall"
+   "url": "https://www.etix.com/ticket/p/45287656/gurriers-portland-polaris-hall",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -4198,7 +4278,10 @@
    "day": "2027-05-04",
    "time": "",
    "act": "The Chameleons",
-   "url": "https://www.etix.com/ticket/p/48850758/the-chameleons-portland-mississippi-studios"
+   "url": "https://www.etix.com/ticket/p/48850758/the-chameleons-portland-mississippi-studios",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Volcanic Theatre Pub",
@@ -4234,7 +4317,11 @@
    "day": "2027-05-08",
    "time": "",
    "act": "Laura Gibson with full band",
-   "url": "https://www.etix.com/ticket/p/54814591/laura-gibson-with-full-band-portland-mississippi-studios"
+   "url": "https://www.etix.com/ticket/p/54814591/laura-gibson-with-full-band-portland-mississippi-studios",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Grand Lodge",
@@ -4342,7 +4429,11 @@
    "day": "2027-05-19",
    "time": "",
    "act": "Madra Salach",
-   "url": "https://www.etix.com/ticket/p/56194896/sold-outmadra-salach-portland-mississippi-studios"
+   "url": "https://www.etix.com/ticket/p/56194896/sold-outmadra-salach-portland-mississippi-studios",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -4351,7 +4442,11 @@
    "day": "2027-05-20",
    "time": "",
    "act": "The Felice Brothers",
-   "url": "https://www.etix.com/ticket/p/51053739/the-felice-brothers-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/51053739/the-felice-brothers-portland-aladdin-theater",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -4369,7 +4464,10 @@
    "day": "2027-05-20",
    "time": "",
    "act": "Dirty Projectors (Solo)",
-   "url": "https://www.etix.com/ticket/p/84434265/dirty-projectors-solo-portland-polaris-hall"
+   "url": "https://www.etix.com/ticket/p/84434265/dirty-projectors-solo-portland-polaris-hall",
+   "styles": [
+    "rock"
+   ]
   },
   {
    "venue": "Trout Lake Hall",
@@ -4378,7 +4476,11 @@
    "day": "2027-05-21",
    "time": "18:00",
    "act": "The Felice Brothers",
-   "url": "https://troutlakehall.eventcalendarapp.com/may-21-2027"
+   "url": "https://troutlakehall.eventcalendarapp.com/may-21-2027",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",

@@ -1,18 +1,34 @@
 [
  {
-  "url": "https://www.theruins.org/music-calendar",
-  "kind": "venue",
-  "name": "The Ruins",
+  "url": "https://open.spotify.com/playlist/37i9dQZF1E4lWzXbjwtS2x?si=1kxuqQGFQqS__z8O5X8-9A&utm_source=copy-link&pi=eqJ47wZiRf6yC",
+  "kind": "band",
+  "name": null,
   "names": null,
-  "added": "2026-12-19",
-  "result": "already on the list"
+  "added": "2026-12-20",
+  "result": "needs a look: no tour dates found on the page"
  },
  {
-  "url": "https://www.troutlakehall.com/",
-  "kind": "venue",
-  "name": "Trout Lake Hall",
+  "url": "https://www.coffisbrothers.com/tour",
+  "kind": "band",
+  "name": "Coffis Brothers",
   "names": null,
-  "added": "2026-12-19",
-  "result": "already on the list"
+  "added": "2026-12-20",
+  "result": "needs a look: no tour dates found on the page"
+ },
+ {
+  "url": "http://www.thewoodbrothers.com/",
+  "kind": "band",
+  "name": "The Wood Brothers",
+  "names": null,
+  "added": "2026-12-20",
+  "result": "added as \"The Wood Brothers\" (19 upcoming shows)"
+ },
+ {
+  "url": "https://www.goosetheband.com/home",
+  "kind": "band",
+  "name": "Goose",
+  "names": null,
+  "added": "2026-12-21",
+  "result": "added as \"Goose\" (8 upcoming shows)"
  }
 ]
