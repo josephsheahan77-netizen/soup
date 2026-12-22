@@ -1,39 +1,15 @@
 {
- "updated": "2026-12-21T21:39:17.238Z",
+ "updated": "2026-12-22T19:54:50.687Z",
  "sources": {
   "Double Mountain": 1,
   "Walking Man": 6,
   "Trout Lake Hall": 37,
-  "McMenamins Edgefield": 44,
+  "McMenamins Edgefield": 43,
   "Everybody's Brewing": 6,
   "Hood Crest Winery": 10,
   "The Ruins": 10
  },
  "shows": [
-  {
-   "act": "Jeff Minnick",
-   "venue": "Hood Crest Winery",
-   "town": "Hood River",
-   "day": "2026-12-21",
-   "time": "15:30",
-   "url": "https://www.hoodcrestwinery.com/music"
-  },
-  {
-   "act": "Three Rivers Jazz Group",
-   "venue": "Everybody's Brewing",
-   "town": "White Salmon",
-   "day": "2026-12-21",
-   "time": "18:00",
-   "url": "https://everybodysbrewing.com/pages/locations-white-salmon"
-  },
-  {
-   "act": "Kris Deelane Full Moon Celebration Series",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-21",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279770-kris-deelane-full-moon-celebration-series"
-  },
   {
    "act": "Arbielle",
    "venue": "McMenamins Edgefield",
@@ -649,6 +625,30 @@
    "day": "2027-02-19",
    "time": "18:00",
    "url": "https://www.theruins.org/event-details/garcia-birthday-band-night-one-of-two"
+  },
+  {
+   "act": "Molly Starr and Fred Stephenson",
+   "venue": "Walking Man",
+   "town": "Stevenson",
+   "day": "2027-02-20",
+   "time": "18:00",
+   "url": "https://www.walkingmanbeer.com/music/2027/2/20/molly-starr-and-fred-stephenson"
+  },
+  {
+   "act": "Garcia Birthday Band (Night Two of Two)",
+   "venue": "The Ruins",
+   "town": "Hood River",
+   "day": "2027-02-20",
+   "time": "18:00",
+   "url": "https://www.theruins.org/event-details/garcia-birthday-band-night-two-of-two"
+  },
+  {
+   "act": "Bullet Boys",
+   "venue": "Granada Theatre",
+   "town": "The Dalles",
+   "day": "2027-02-20",
+   "time": "19:00",
+   "url": "https://www.granadatheatrethedalles.com"
   }
  ],
  "regulars": []
