@@ -1,23 +1,15 @@
 {
- "updated": "2026-12-23T19:34:50.228Z",
+ "updated": "2026-12-24T19:30:08.478Z",
  "sources": {
   "Double Mountain": 1,
   "Walking Man": 6,
   "Trout Lake Hall": 38,
-  "McMenamins Edgefield": 43,
+  "McMenamins Edgefield": 42,
   "Everybody's Brewing": 6,
   "Hood Crest Winery": 10,
   "The Ruins": 11
  },
  "shows": [
-  {
-   "act": "Lexie",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-23",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279772-lexie"
-  },
   {
    "act": "Maurice Spencer",
    "venue": "McMenamins Edgefield",
@@ -235,12 +227,12 @@
    "url": "https://www.mcmenamins.com/events/280744-kendall-lujan"
   },
   {
-   "act": "Uncle Mary and The Juke Joint",
+   "act": "Uncle Mary and The Juke Joint Revival",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
    "day": "2027-01-08",
    "time": "18:00",
-   "url": "https://www.mcmenamins.com/events/281033-uncle-mary-and-the-juke-joint"
+   "url": "https://www.mcmenamins.com/events/281033-uncle-mary-and-the-juke-joint-revival"
   },
   {
    "act": "Lucid Fusion",
@@ -571,12 +563,12 @@
    "url": "https://troutlakehall.eventcalendarapp.com/february-12-2027"
   },
   {
-   "act": "Y2K Valentine's Dance Party",
+   "act": "Y2K Valentine's Dance Party with DJ Spinitch",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
    "day": "2027-02-12",
    "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/281082-y2k-valentines-dance-party"
+   "url": "https://www.mcmenamins.com/events/281082-y2k-valentines-dance-party-with-dj-spinitch"
   },
   {
    "act": "❤️ SIDEBOOB). Galentine’s ❤️",
