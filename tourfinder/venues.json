@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:46:21.900Z",
+ "updated": "2026-12-24T19:39:47.478Z",
  "venues": [
   {
    "venue": "Saturn",
@@ -22,6 +22,16 @@
    "shows": 1
   },
   {
+   "venue": "The Van Buren",
+   "city": "Phoenix",
+   "state": "AZ",
+   "bands": [
+    "Grateful Shred"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Marquee Theatre",
    "city": "Tempe",
    "state": "AZ",
@@ -37,6 +47,16 @@
    "state": "AZ",
    "bands": [
     "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Commodore Ballroom",
+   "city": "Vancouver",
+   "state": "BC",
+   "bands": [
+    "Grateful Shred"
    ],
    "also": [],
    "shows": 1
@@ -70,6 +90,16 @@
    ],
    "also": [],
    "shows": 2
+  },
+  {
+   "venue": "Felton Music Hall",
+   "city": "Felton",
+   "state": "CA",
+   "bands": [
+    "Grateful Shred"
+   ],
+   "also": [],
+   "shows": 1
   },
   {
    "venue": "The Center For The Arts",
@@ -147,10 +177,11 @@
    "city": "Pioneertown",
    "state": "CA",
    "bands": [
-    "The Brothers Comatose"
+    "The Brothers Comatose",
+    "Grateful Shred"
    ],
    "also": [],
-   "shows": 1
+   "shows": 2
   },
   {
    "venue": "Harlow's",
@@ -167,10 +198,11 @@
    "city": "San Francisco",
    "state": "CA",
    "bands": [
-    "Dogs In A Pile"
+    "Dogs In A Pile",
+    "Grateful Shred"
    ],
    "also": [],
-   "shows": 1
+   "shows": 3
   },
   {
    "venue": "The Independent",
@@ -226,6 +258,16 @@
    "shows": 2
   },
   {
+   "venue": "Vilar Performing Arts Center",
+   "city": "Beaver Creek",
+   "state": "CO",
+   "bands": [
+    "Grateful Shred"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Boulder Theater",
    "city": "Boulder",
    "state": "CO",
@@ -246,6 +288,16 @@
    ],
    "also": [],
    "shows": 2
+  },
+  {
+   "venue": "Ogden Theatre",
+   "city": "Denver",
+   "state": "CO",
+   "bands": [
+    "Grateful Shred"
+   ],
+   "also": [],
+   "shows": 1
   },
   {
    "venue": "Gothic Theatre",
@@ -591,6 +643,16 @@
    "shows": 1
   },
   {
+   "venue": "Treefort Music Hall",
+   "city": "Boise",
+   "state": "ID",
+   "bands": [
+    "Grateful Shred"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Sawtooth Valley Gathering",
    "city": "Stanley",
    "state": "ID",
@@ -872,6 +934,16 @@
    "shows": 1
   },
   {
+   "venue": "The ELM",
+   "city": "Bozeman",
+   "state": "MT",
+   "bands": [
+    "Grateful Shred"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Eulogy at Burial Beer Co",
    "city": "Asheville",
    "state": "NC",
@@ -967,6 +1039,16 @@
    "state": "NV",
    "bands": [
     "Dogs In A Pile"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Crystal Bay Club Casino",
+   "city": "Crystal Bay",
+   "state": "NV",
+   "bands": [
+    "Grateful Shred"
    ],
    "also": [],
    "shows": 1
@@ -1093,14 +1175,25 @@
    "shows": 1
   },
   {
+   "venue": "McDonald Theatre",
+   "city": "Eugene",
+   "state": "OR",
+   "bands": [
+    "Grateful Shred"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Revolution Hall",
    "city": "Portland",
    "state": "OR",
    "bands": [
-    "Dogs In A Pile"
+    "Dogs In A Pile",
+    "Grateful Shred"
    ],
    "also": [],
-   "shows": 1
+   "shows": 3
   },
   {
    "venue": "Mississippi Studios",
@@ -1118,10 +1211,11 @@
    "state": "PA",
    "bands": [
     "Dogs In A Pile",
-    "The String Cheese Incident"
+    "The String Cheese Incident",
+    "Grateful Shred"
    ],
    "also": [],
-   "shows": 2
+   "shows": 3
   },
   {
    "venue": "Moon Palace Cancun",
@@ -1224,6 +1318,16 @@
    "shows": 1
   },
   {
+   "venue": "The Caverns",
+   "city": "Pelham",
+   "state": "TN",
+   "bands": [
+    "Grateful Shred"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Ogden Music Fest",
    "city": "Ogden",
    "state": "UT",
@@ -1242,6 +1346,16 @@
    ],
    "also": [],
    "shows": 2
+  },
+  {
+   "venue": "Metro Music Hall",
+   "city": "Salt Lake City",
+   "state": "UT",
+   "bands": [
+    "Grateful Shred"
+   ],
+   "also": [],
+   "shows": 1
   },
   {
    "venue": "Jefferson Theater",
@@ -1284,6 +1398,16 @@
    "shows": 1
   },
   {
+   "venue": "Wild Buffalo",
+   "city": "Bellingham",
+   "state": "WA",
+   "bands": [
+    "Grateful Shred"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Neptune Theatre",
    "city": "Seattle",
    "state": "WA",
@@ -1312,6 +1436,16 @@
    ],
    "also": [],
    "shows": 2
+  },
+  {
+   "venue": "The Showbox",
+   "city": "Seattle",
+   "state": "WA",
+   "bands": [
+    "Grateful Shred"
+   ],
+   "also": [],
+   "shows": 1
   },
   {
    "venue": "Hilton Appleton Paper Valley",

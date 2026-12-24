@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T22:46:21.900Z",
+ "updated": "2026-12-24T19:39:47.478Z",
  "report": {
   "Armchair Boogie": 14,
   "Dogs In A Pile": 32,
@@ -13,7 +13,8 @@
   "Richy Mitch & The Coal Miners": "not read (screenshot)",
   "Boot Juice": "not read (screenshot)",
   "The Wood Brothers": 19,
-  "Goose": 8
+  "Goose": 8,
+  "Grateful Shred": 19
  },
  "tours": [
   {
@@ -751,6 +752,14 @@
    "with": []
   },
   {
+   "band": "Grateful Shred",
+   "day": "2027-03-06",
+   "venue": "The Crystal Bay Club Casino",
+   "city": "Crystal Bay",
+   "state": "NV",
+   "with": []
+  },
+  {
    "band": "Yonder Mountain String Band",
    "day": "2027-03-07",
    "venue": "Harlow's",
@@ -775,6 +784,14 @@
    "with": []
   },
   {
+   "band": "Grateful Shred",
+   "day": "2027-03-07",
+   "venue": "Felton Music Hall",
+   "city": "Felton",
+   "state": "CA",
+   "with": []
+  },
+  {
    "band": "Yonder Mountain String Band",
    "day": "2027-03-09",
    "venue": "The Waiting Room Lounge",
@@ -788,6 +805,14 @@
    "venue": "Paramount Theatre",
    "city": "Rutland",
    "state": "VT",
+   "with": []
+  },
+  {
+   "band": "Grateful Shred",
+   "day": "2027-03-09",
+   "venue": "McDonald Theatre",
+   "city": "Eugene",
+   "state": "OR",
    "with": []
   },
   {
@@ -807,6 +832,14 @@
    "with": []
   },
   {
+   "band": "Grateful Shred",
+   "day": "2027-03-10",
+   "venue": "Wild Buffalo",
+   "city": "Bellingham",
+   "state": "WA",
+   "with": []
+  },
+  {
    "band": "Yonder Mountain String Band",
    "day": "2027-03-11",
    "venue": "Knuckleheads",
@@ -823,6 +856,14 @@
    "with": []
   },
   {
+   "band": "Grateful Shred",
+   "day": "2027-03-11",
+   "venue": "Commodore Ballroom",
+   "city": "Vancouver",
+   "state": "BC",
+   "with": []
+  },
+  {
    "band": "Yonder Mountain String Band",
    "day": "2027-03-12",
    "venue": "The Sheldon Concert Hall and Galleries",
@@ -836,6 +877,14 @@
    "venue": "Tarrytown Music Hall",
    "city": "Tarrytown",
    "state": "NY",
+   "with": []
+  },
+  {
+   "band": "Grateful Shred",
+   "day": "2027-03-12",
+   "venue": "The Showbox",
+   "city": "Seattle",
+   "state": "WA",
    "with": []
   },
   {
@@ -863,6 +912,46 @@
    "with": []
   },
   {
+   "band": "Grateful Shred",
+   "day": "2027-03-13",
+   "venue": "Revolution Hall",
+   "city": "Portland",
+   "state": "OR",
+   "with": []
+  },
+  {
+   "band": "Grateful Shred",
+   "day": "2027-03-14",
+   "venue": "Revolution Hall",
+   "city": "Portland",
+   "state": "OR",
+   "with": []
+  },
+  {
+   "band": "Grateful Shred",
+   "day": "2027-03-16",
+   "venue": "The ELM",
+   "city": "Bozeman",
+   "state": "MT",
+   "with": []
+  },
+  {
+   "band": "Grateful Shred",
+   "day": "2027-03-17",
+   "venue": "Treefort Music Hall",
+   "city": "Boise",
+   "state": "ID",
+   "with": []
+  },
+  {
+   "band": "Grateful Shred",
+   "day": "2027-03-18",
+   "venue": "Metro Music Hall",
+   "city": "Salt Lake City",
+   "state": "UT",
+   "with": []
+  },
+  {
    "band": "Armchair Boogie",
    "day": "2027-03-19",
    "venue": "SHENANIGANS",
@@ -887,6 +976,14 @@
    "with": []
   },
   {
+   "band": "Grateful Shred",
+   "day": "2027-03-19",
+   "venue": "Vilar Performing Arts Center",
+   "city": "Beaver Creek",
+   "state": "CO",
+   "with": []
+  },
+  {
    "band": "Dogs In A Pile",
    "day": "2027-03-20",
    "venue": "The Capitol Theatre",
@@ -900,6 +997,14 @@
    "venue": "Back Porch Festival",
    "city": "Northampton",
    "state": "MA",
+   "with": []
+  },
+  {
+   "band": "Grateful Shred",
+   "day": "2027-03-20",
+   "venue": "Ogden Theatre",
+   "city": "Denver",
+   "state": "CO",
    "with": []
   },
   {
@@ -951,6 +1056,14 @@
    "with": []
   },
   {
+   "band": "Grateful Shred",
+   "day": "2027-03-26",
+   "venue": "The Van Buren",
+   "city": "Phoenix",
+   "state": "AZ",
+   "with": []
+  },
+  {
    "band": "Armchair Boogie",
    "day": "2027-03-27",
    "venue": "High Noon Saloon",
@@ -974,6 +1087,14 @@
    "venue": "Charleston Pour House",
    "city": "Charleston",
    "state": "SC",
+   "with": []
+  },
+  {
+   "band": "Grateful Shred",
+   "day": "2027-03-27",
+   "venue": "Pappy + Harriet's",
+   "city": "Pioneertown",
+   "state": "CA",
    "with": []
   },
   {
@@ -1001,6 +1122,14 @@
    "with": []
   },
   {
+   "band": "Grateful Shred",
+   "day": "2027-04-02",
+   "venue": "The Fillmore",
+   "city": "San Francisco",
+   "state": "CA",
+   "with": []
+  },
+  {
    "band": "The Brothers Comatose",
    "day": "2027-04-03",
    "venue": "WinterWonderGrass Tahoe",
@@ -1013,6 +1142,14 @@
    "day": "2027-04-03",
    "venue": "Double Dose Of Wonder Grass",
    "city": "Olympic Valley",
+   "state": "CA",
+   "with": []
+  },
+  {
+   "band": "Grateful Shred",
+   "day": "2027-04-03",
+   "venue": "The Fillmore",
+   "city": "San Francisco",
    "state": "CA",
    "with": []
   },
@@ -1273,6 +1410,14 @@
    "with": []
   },
   {
+   "band": "Grateful Shred",
+   "day": "2027-05-08",
+   "venue": "The Caverns",
+   "city": "Pelham",
+   "state": "TN",
+   "with": []
+  },
+  {
    "band": "The Brothers Comatose",
    "day": "2027-05-21",
    "venue": "Tico Time Bluegrass Festival",
@@ -1394,6 +1539,14 @@
   },
   {
    "band": "The String Cheese Incident",
+   "day": "2027-07-24",
+   "venue": "Flood City Music Festival",
+   "city": "Johnstown",
+   "state": "PA",
+   "with": []
+  },
+  {
+   "band": "Grateful Shred",
    "day": "2027-07-24",
    "venue": "Flood City Music Festival",
    "city": "Johnstown",

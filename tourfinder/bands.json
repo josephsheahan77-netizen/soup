@@ -120,6 +120,16 @@
     "blues"
    ],
    "via": "https://www.goosetheband.com/home"
+  },
+  {
+   "name": "Grateful Shred",
+   "site": "https://gratefulshredmusic.com",
+   "tour": {
+    "type": "seated",
+    "id": "bf394b4f-7571-48b4-867f-bfd177c8e7c8"
+   },
+   "added": "2026-12-24",
+   "via": "https://gratefulshredmusic.com/"
   }
  ]
 }
