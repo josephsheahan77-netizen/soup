@@ -1,23 +1,15 @@
 {
- "updated": "2026-12-24T19:30:08.478Z",
+ "updated": "2026-12-25T19:18:09.373Z",
  "sources": {
   "Double Mountain": 1,
   "Walking Man": 6,
   "Trout Lake Hall": 38,
-  "McMenamins Edgefield": 42,
+  "McMenamins Edgefield": 41,
   "Everybody's Brewing": 6,
   "Hood Crest Winery": 10,
   "The Ruins": 11
  },
  "shows": [
-  {
-   "act": "Maurice Spencer",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-24",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279773-maurice-spencer"
-  },
   {
    "act": "Patrik's Banjo Band",
    "venue": "Hood Crest Winery",
