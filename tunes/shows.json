@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T18:27:58.840Z",
+ "updated": "2026-12-28T23:20:44.829Z",
  "sources": {
   "Double Mountain": 1,
   "Walking Man": 6,
@@ -10,22 +10,6 @@
   "The Ruins": 11
  },
  "shows": [
-  {
-   "act": "Alonso Garbonzo",
-   "venue": "Hood Crest Winery",
-   "town": "Hood River",
-   "day": "2026-12-27",
-   "time": "15:30",
-   "url": "https://www.hoodcrestwinery.com/music"
-  },
-  {
-   "act": "Darci Phenix",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-27",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279775-darci-phenix"
-  },
   {
    "act": "Rick Campbell",
    "venue": "Hood Crest Winery",
@@ -347,6 +331,14 @@
    "url": "https://www.mcmenamins.com/events/280754-mad-love"
   },
   {
+   "act": "Happy 41st Birthday, Hammerhead!",
+   "venue": "McMenamins Edgefield",
+   "town": "Troutdale",
+   "day": "2027-01-22",
+   "time": "",
+   "url": "https://www.mcmenamins.com/events/281109-happy-41st-birthday-hammerhead"
+  },
+  {
    "act": "BARN BURNER: Moon Music / Far Out West",
    "venue": "Trout Lake Hall",
    "town": "Trout Lake",
@@ -617,6 +609,14 @@
    "day": "2027-02-20",
    "time": "19:00",
    "url": "https://www.granadatheatrethedalles.com"
+  },
+  {
+   "act": "Damien Jurado and Alela Diane",
+   "venue": "Trout Lake Hall",
+   "town": "Trout Lake",
+   "day": "2027-02-26",
+   "time": "18:00",
+   "url": "https://troutlakehall.eventcalendarapp.com/february-26-2027"
   }
  ],
  "regulars": []
