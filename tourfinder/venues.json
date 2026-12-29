@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T19:39:47.478Z",
+ "updated": "2026-12-29T00:19:48.302Z",
  "venues": [
   {
    "venue": "Saturn",
@@ -347,6 +347,34 @@
     "The String Cheese Incident"
    ],
    "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Palisade",
+   "city": "Palisade",
+   "state": "CO",
+   "bands": [
+    "Armchair Boogie"
+   ],
+   "also": [
+    "Dandelion Delivery Service",
+    "Front Row Locomotive",
+    "Twine",
+    "The Steppers",
+    "The Pickpockets",
+    "Stray Grass",
+    "AIRSHOW",
+    "Liver Down the River",
+    "North Fork Crossing",
+    "The River Arkansas",
+    "Still House String Band",
+    "High Country Hustle",
+    "Buffalo Galaxy",
+    "Saltydog",
+    "Humbletown",
+    "80 Proof Alice",
+    "John Inghram"
+   ],
    "shows": 1
   },
   {

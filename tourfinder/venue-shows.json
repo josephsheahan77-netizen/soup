@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-24T19:47:11.082Z",
+ "updated": "2026-12-29T00:21:28.180Z",
  "report": {
   "The Get Down": 24,
-  "Revolution Hall": 28,
+  "Revolution Hall": 27,
   "Mississippi Studios": 102,
   "Aladdin Theater": 74,
   "Wonder Ballroom": 28,
   "Crystal Ballroom": 7,
   "Mission Theater": 20,
-  "Edgefield": 40,
-  "Grand Lodge": 25,
+  "Edgefield": 38,
+  "Grand Lodge": 23,
   "The Ruins": 11,
   "Double Mountain": 1,
-  "Trout Lake Hall": 38,
+  "Trout Lake Hall": 37,
   "Volcanic Theatre Pub": 20,
-  "The Belfry": 10,
+  "The Belfry": 11,
   "WOW Hall": 27
  },
  "venues": [
@@ -181,69 +181,6 @@
   }
  ],
  "shows": [
-  {
-   "venue": "Edgefield",
-   "town": "Troutdale",
-   "state": "OR",
-   "day": "2026-12-24",
-   "time": "19:00",
-   "act": "Maurice Spencer",
-   "url": "https://www.mcmenamins.com/events/279773-maurice-spencer"
-  },
-  {
-   "venue": "Grand Lodge",
-   "town": "Forest Grove",
-   "state": "OR",
-   "day": "2026-12-24",
-   "time": "19:30",
-   "act": "Jet Black Pearl",
-   "url": "https://www.mcmenamins.com/events/279792-jet-black-pearl"
-  },
-  {
-   "venue": "Grand Lodge",
-   "town": "Forest Grove",
-   "state": "OR",
-   "day": "2026-12-25",
-   "time": "19:30",
-   "act": "Tracy Kim Duo",
-   "url": "https://www.mcmenamins.com/events/279793-tracy-kim-duo"
-  },
-  {
-   "venue": "Edgefield",
-   "town": "Troutdale",
-   "state": "OR",
-   "day": "2026-12-26",
-   "time": "19:00",
-   "act": "Nicholas James & The Giant Peach",
-   "url": "https://www.mcmenamins.com/events/279774-nicholas-james-the-giant-peach"
-  },
-  {
-   "venue": "Grand Lodge",
-   "town": "Forest Grove",
-   "state": "OR",
-   "day": "2026-12-26",
-   "time": "19:30",
-   "act": "Kenny Lavitz",
-   "url": "https://www.mcmenamins.com/events/279794-kenny-lavitz"
-  },
-  {
-   "venue": "Trout Lake Hall",
-   "town": "Trout Lake",
-   "state": "WA",
-   "day": "2026-12-26",
-   "time": "16:30",
-   "act": "FREE! BARN BURNER: Contra Dance",
-   "url": "https://troutlakehall.eventcalendarapp.com/december-26-2026-dance"
-  },
-  {
-   "venue": "Edgefield",
-   "town": "Troutdale",
-   "state": "OR",
-   "day": "2026-12-27",
-   "time": "19:00",
-   "act": "Darci Phenix",
-   "url": "https://www.mcmenamins.com/events/279775-darci-phenix"
-  },
   {
    "venue": "Edgefield",
    "town": "Troutdale",
@@ -1171,6 +1108,15 @@
    "town": "Troutdale",
    "state": "OR",
    "day": "2027-01-22",
+   "time": "",
+   "act": "Happy 41st Birthday, Hammerhead!",
+   "url": "https://www.mcmenamins.com/events/281109-happy-41st-birthday-hammerhead"
+  },
+  {
+   "venue": "Edgefield",
+   "town": "Troutdale",
+   "state": "OR",
+   "day": "2027-01-22",
    "time": "19:00",
    "act": "Mad Love",
    "url": "https://www.mcmenamins.com/events/280754-mad-love"
@@ -1183,6 +1129,15 @@
    "time": "18:00",
    "act": "Tony Smiley",
    "url": "https://www.mcmenamins.com/events/280814-tony-smiley"
+  },
+  {
+   "venue": "Grand Lodge",
+   "town": "Forest Grove",
+   "state": "OR",
+   "day": "2027-01-22",
+   "time": "",
+   "act": "Happy 41st Birthday, Hammerhead!",
+   "url": "https://www.mcmenamins.com/events/281109-happy-41st-birthday-hammerhead"
   },
   {
    "venue": "Grand Lodge",
@@ -1859,6 +1814,15 @@
    "time": "",
    "act": "Celebrating the 100th Birthday of Stan Getz and Antonio Carlos Jobim",
    "url": "https://www.etix.com/ticket/p/54210181/celebrating-the-100th-birthday-of-stan-getz-and-antonio-carlos-jobim-portland-revolution-hall"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-03",
+   "time": "",
+   "act": "Info",
+   "url": "https://www.etix.com/ticket/p/66400691/the-peoples-jam-free-portland-show-bar-at-revolution-hall"
   },
   {
    "venue": "The Get Down",
@@ -2665,24 +2629,6 @@
    "url": "https://www.etix.com/ticket/p/47998328/ryan-conner-portland-mississippi-studios"
   },
   {
-   "venue": "Revolution Hall",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2027-02-20",
-   "time": "",
-   "act": "CHARLIE BERENS: THE LOST AND FOUND TOUR (EARLY SHOW)",
-   "url": "https://www.etix.com/ticket/p/74724244/charlie-berensthe-lost-and-found-tour-early-show-portland-revolution-hall"
-  },
-  {
-   "venue": "Revolution Hall",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2027-02-20",
-   "time": "",
-   "act": "CHARLIE BERENS: THE LOST AND FOUND TOUR",
-   "url": "https://www.etix.com/ticket/p/83277371/charlie-berensthe-lost-and-found-tour-portland-revolution-hall"
-  },
-  {
    "venue": "The Belfry",
    "town": "Sisters",
    "state": "OR",
@@ -2876,6 +2822,15 @@
    "styles": [
     "rock"
    ]
+  },
+  {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2027-02-27",
+   "time": "19:00",
+   "act": "Thunderstorm Artis",
+   "url": "https://belfryevents.com/event/thunderstorm-artis-4/"
   },
   {
    "venue": "The Get Down",
@@ -4642,12 +4597,8 @@
    "state": "OR",
    "day": "2027-05-20",
    "time": "",
-   "act": "The Felice Brothers",
-   "url": "https://www.etix.com/ticket/p/51053739/the-felice-brothers-portland-aladdin-theater",
-   "styles": [
-    "americana",
-    "rock"
-   ]
+   "act": "Eric Andre Subtle",
+   "url": "https://www.etix.com/ticket/p/66430813/eric-andre-subtle-portland-arlene-schnitzer-concert-hall"
   },
   {
    "venue": "Aladdin Theater",
@@ -4655,8 +4606,12 @@
    "state": "OR",
    "day": "2027-05-20",
    "time": "",
-   "act": "Eric Andre Subtle",
-   "url": "https://www.etix.com/ticket/p/66430813/eric-andre-subtle-portland-arlene-schnitzer-concert-hall"
+   "act": "The Felice Brothers",
+   "url": "https://www.etix.com/ticket/p/51053739/the-felice-brothers-portland-aladdin-theater",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -4717,7 +4672,10 @@
    "day": "2027-05-27",
    "time": "",
    "act": "John Splithoff 2027 Tour",
-   "url": "https://www.etix.com/ticket/p/91810152/john-splithoff-2027-tour-portland-aladdin-theater"
+   "url": "https://www.etix.com/ticket/p/91810152/john-splithoff-2027-tour-portland-aladdin-theater",
+   "styles": [
+    "blues"
+   ]
   },
   {
    "venue": "Wonder Ballroom",

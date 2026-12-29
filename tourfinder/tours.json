@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-24T19:39:47.478Z",
+ "updated": "2026-12-29T00:19:48.302Z",
  "report": {
-  "Armchair Boogie": 14,
+  "Armchair Boogie": 15,
   "Dogs In A Pile": 32,
   "The Brothers Comatose": 32,
   "The Sam Chase": 1,
@@ -1232,6 +1232,32 @@
    "city": "Kansas City",
    "state": "MO",
    "with": []
+  },
+  {
+   "band": "Armchair Boogie",
+   "day": "2027-04-15",
+   "venue": "Palisade",
+   "city": "Palisade",
+   "state": "CO",
+   "with": [
+    "Dandelion Delivery Service",
+    "Front Row Locomotive",
+    "Twine",
+    "The Steppers",
+    "The Pickpockets",
+    "Stray Grass",
+    "AIRSHOW",
+    "Liver Down the River",
+    "North Fork Crossing",
+    "The River Arkansas",
+    "Still House String Band",
+    "High Country Hustle",
+    "Buffalo Galaxy",
+    "Saltydog",
+    "Humbletown",
+    "80 Proof Alice",
+    "John Inghram"
+   ]
   },
   {
    "band": "Dogs In A Pile",

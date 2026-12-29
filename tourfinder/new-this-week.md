@@ -1,19 +1,15 @@
-# New this week (2026-12-21)
+# New this week (2026-12-28)
 
-0 new shows since 2026-12-21.
+1 new shows since 2026-12-24.
 
 ## Northwest
 None this week.
 
 ## Everywhere else
+- 2027-04-15 · **Armchair Boogie** · Palisade, Palisade, CO (with Dandelion Delivery Service, Front Row Locomotive, Twine, The Steppers, The Pickpockets, Stray Grass, AIRSHOW, Liver Down the River, North Fork Crossing, The River Arkansas, Still House String Band, High Country Hustle, Buffalo Galaxy, Saltydog, Humbletown, 80 Proof Alice, John Inghram)
 
 ## Added from the page
-- venue: https://www.theruins.org/music-calendar → already on the list
-- venue: https://www.troutlakehall.com/ → already on the list
-- band: https://open.spotify.com/playlist/37i9dqzf1e4lwzxbjwts2x?si=1kxuqqgfqqs__z8o5x8-9a&utm_source=copy-link&pi=eqj47wzirf6yc → needs a look: no tour dates found on the page
-- band: https://www.coffisbrothers.com/tour → needs a look: no tour dates found on the page
-- band: http://www.thewoodbrothers.com/ → added as "The Wood Brothers" (19 upcoming shows)
-- band: https://www.goosetheband.com/home → added as "Goose" (8 upcoming shows)
+- band: https://gratefulshredmusic.com/ → added as "Grateful Shred" (19 upcoming shows)
 
 ## Bands on the same bill to look up
 - The Infamous Stringdusters (with Broken Compass Bluegrass)
@@ -26,6 +22,23 @@ None this week.
 - Maygen & The Birdwatcher (with Armchair Boogie)
 - Scott Gates (with Broken Compass Bluegrass)
 - Arkansauce (with Armchair Boogie)
+- Dandelion Delivery Service (with Armchair Boogie)
+- Front Row Locomotive (with Armchair Boogie)
+- Twine (with Armchair Boogie)
+- The Steppers (with Armchair Boogie)
+- The Pickpockets (with Armchair Boogie)
+- Stray Grass (with Armchair Boogie)
+- AIRSHOW (with Armchair Boogie)
+- Liver Down the River (with Armchair Boogie)
+- North Fork Crossing (with Armchair Boogie)
+- The River Arkansas (with Armchair Boogie)
+- Still House String Band (with Armchair Boogie)
+- High Country Hustle (with Armchair Boogie)
+- Buffalo Galaxy (with Armchair Boogie)
+- Saltydog (with Armchair Boogie)
+- Humbletown (with Armchair Boogie)
+- 80 Proof Alice (with Armchair Boogie)
+- John Inghram (with Armchair Boogie)
 
 ## Couldn't read this week
 - Pert Near Sandstone: error: read 0 shows (kept last scan's 8)
