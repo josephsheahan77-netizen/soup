@@ -180,7 +180,7 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
       <div id="findOut" role="status"></div>
     </form>
     <h2 class="split">My bands</h2>
-    <p class="sub">Check the bands you want to follow. This stays on your phone. Tap a name to see all its shows.</p>
+    <p class="sub">Search above to follow a band. Your list stays on this phone only. Tap a name to see all its shows; uncheck to stop following.</p>
     <div id="bandList"></div>
     <h2 class="split">My genres</h2>
     <p class="sub">Pick what you like. These become the filters on the Venues tab and under "Also near you".</p>
@@ -261,8 +261,8 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 let tours = [], venueShows = [], venues = [], festivals = [], bands = [], bandInfo = {};
-// Which bands this phone follows. Bands you added (or that came from your playlist) are on;
-// bands other people added are off until you check them. Nothing leaves the phone.
+// Which bands this phone follows: only the ones you picked or added yourself.
+// A new phone starts with none. Nothing leaves the phone.
 const hidden = new Set(load("tf.hidden", [])), shown = new Set(load("tf.shown", []));
 const myLinks = new Set(load("tf.mine", [])), wish = new Set(load("tf.wish", []));
 const GENRE_NAMES = {bluegrass: "Bluegrass", americana: "Americana", jam: "Jam", country: "Country", rock: "Rock", metal: "Metal",
@@ -272,9 +272,20 @@ function on(name){
   if (hidden.has(name)) return false;
   if (shown.has(name)) return true;
   const b = bandInfo[name];
-  if (!b) return false;                                   // only on a festival lineup
-  return !b.via || myLinks.has(b.via.toLowerCase()) || (!b.from && !!b.starter);
+  return !!(b?.via && myLinks.has(b.via.toLowerCase()));  // you added it (or your playlist did)
 }
+// Phones that used Next Show before this change keep the bands they had on.
+function keepOldPicks(){
+  if (load("tf.v2", false)) return;
+  save("tf.v2", true);
+  if (!hidden.size && !shown.size && !myLinks.size) return;   // brand-new phone: start empty
+  for (const n of bands){
+    const b = bandInfo[n];
+    if (!hidden.has(n) && (!b.via || myLinks.has(b.via.toLowerCase()))) shown.add(n);
+  }
+  save("tf.shown", [...shown]);
+}
+let dropped = "";   // last band you stopped following, for Undo
 let home = load("tf.home", "Northwest"), view = "home", venuePick = load("tf.venue", ""), style = "";   // view: home | all | r:<region> | s:<state>
 
 const day = iso => new Date(iso + "T12:00:00");
@@ -417,9 +428,9 @@ function renderBands(){
       bandInfo[b]?.from || ""].filter(Boolean).join(" · ")}</small></button></div>` +
     (open ? `<div class="drawer">${list.length ? byMonth(list) : `<div class="empty">No upcoming dates.</div>`}${bandInfo[b]?.site ? `<a class="link" href="${esc(bandInfo[b].site)}" target="_blank" rel="noopener">Band's site ↗</a>` : ""}</div>` : "");
   };
-  const yes = bands.filter(on), no = bands.filter(b => !on(b));
-  $("#bandList").innerHTML = (yes.map(row).join("") || `<div class="empty">You're not following anyone yet. Check some below, or add a playlist on the Add tab.</div>`) +
-    (no.length ? `<h3>Others added · check to follow</h3>` + no.map(row).join("") : "");
+  const yes = bands.filter(on);
+  $("#bandList").innerHTML = (dropped ? `<p class="where">Stopped following ${esc(dropped)}. <a class="link" href="#" data-undo>Undo</a></p>` : "") +
+    (yes.map(row).join("") || `<div class="empty">You're not following anyone yet. Search for a band above.</div>`);
   $("#genrePick").innerHTML = Object.entries(GENRE_NAMES).map(([g, n]) => `<button class="chip" data-genre="${g}" aria-pressed="${myGenres.includes(g)}">${esc(n)}</button>`).join("");
 }
 
@@ -604,12 +615,14 @@ function renderHits(note){
 $("#findForm").onsubmit = async e => {
   e.preventDefault();
   const q = $("#findQ").value.trim(); if (!q) return;
-  $("#findGo").disabled = true; hits = []; renderHits("Searching…");
+  $("#findGo").disabled = true;
+  const local = bands.filter(b => sq(b).includes(sq(q))).map(b => ({name: b, area: {name: bandInfo[b]?.from || ""}}));
+  hits = local; renderHits("Searching…");
   try {
     const r = await mbGet(`artist/?query=${encodeURIComponent(q)}&limit=6`);
-    hits = (r.artists || []).filter(a => a.score >= 60);
+    hits = [...local, ...(r.artists || []).filter(a => a.score >= 60 && !local.some(l => sq(l.name) === sq(a.name)))];
     renderHits(hits.length ? "" : "No bands found by that name. Try the Add tab with their website.");
-  } catch { renderHits("Search isn't answering right now. Try again in a minute."); }
+  } catch { renderHits(local.length ? "" : "Search isn't answering right now. Try again in a minute."); }
   $("#findGo").disabled = false;
 };
 $("#findOut").onclick = async e => {
@@ -650,6 +663,8 @@ $("#showList").onclick = e => {
 $("#venuePick").onchange = e => { venuePick = e.target.value; save("tf.venue", venuePick); renderVenueShows(); };
 $("#styleBar").onclick = e => { const c = e.target.closest(".chip"); if (!c) return; style = c.dataset.style; renderVenueShows(); };
 $("#bandList").onclick = e => {
+  const u = e.target.closest("[data-undo]");
+  if (u){ e.preventDefault(); hidden.delete(dropped); shown.add(dropped); dropped = ""; save("tf.hidden", [...hidden]); save("tf.shown", [...shown]); all(); renderBands(); return; }
   const b = e.target.closest("[data-open-band]"); if (!b) return;
   openBand = openBand === b.dataset.openBand ? "" : b.dataset.openBand; renderBands();
 };
@@ -661,7 +676,7 @@ $("#venues").addEventListener("click", e => {
 });
 $("#bandList").onchange = e => {
   const b = e.target.dataset.band; if (!b) return;
-  if (e.target.checked){ hidden.delete(b); shown.add(b); } else { hidden.add(b); shown.delete(b); }
+  if (e.target.checked){ hidden.delete(b); shown.add(b); dropped = ""; } else { hidden.add(b); shown.delete(b); dropped = b; if (openBand === b) openBand = ""; }
   save("tf.hidden", [...hidden]); save("tf.shown", [...shown]); all(); renderBands();
 };
 $("#genrePick").onclick = e => {
@@ -733,6 +748,7 @@ Promise.all([
   tours = [...(t.tours || []), ...fromVenues].sort((a, b) => a.day.localeCompare(b.day));
   bands = (b.bands || []).map(x => x.name);
   bandInfo = Object.fromEntries((b.bands || []).map(x => [x.name, x]));
+  keepOldPicks();
   $("#updated").textContent = "Last checked " + new Date(t.updated).toLocaleDateString("en-US", {weekday: "long", month: "short", day: "numeric"}) + ".";
   renderBands(); all();
 }).catch(() => { $("#showList").innerHTML = `<div class="empty">Couldn't load the shows. Try again in a minute.</div>`; });
