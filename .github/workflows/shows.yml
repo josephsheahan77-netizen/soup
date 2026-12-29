@@ -32,4 +32,4 @@ jobs:
           git add tunes/shows.json tunes/venues.json
           git diff --cached --quiet && exit 0
           git commit -m "Update shows"
-          git push
+          git pull --rebase && git push
