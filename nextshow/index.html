@@ -104,6 +104,29 @@ html.open #gate{display:none}
 input[type=date]{font:600 15px "Work Sans",sans-serif;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:9px 10px;width:100%;color-scheme:dark}
 #tripList:empty{display:none}
 #tripList{margin-bottom:18px}
+/* Welcome: first visit, no bands yet. One accent color. */
+html:not(.welcome) #welcome, html:not(.open) #welcome, html.welcome.open main{display:none}
+#welcome{max-width:520px;margin:0 auto;padding:12vh 18px calc(40px + env(safe-area-inset-bottom));background:#111923;min-height:100vh}
+html.welcome body{background:#111923}
+#welcome h1{font-size:38px;margin:8px 0 6px}
+#welcome .sub{font-size:16px}
+#wQ{width:100%;font-size:19px;padding:15px 16px;border-radius:14px;background:#1b2634;border:2px solid var(--line);margin-top:14px}
+#wQ:focus{outline:none;border-color:var(--accent)}
+#wSug{margin-top:6px}
+#wSug button{display:block;width:100%;text-align:left;font:600 16px "Work Sans",sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:11px 4px;cursor:pointer}
+#wSug button small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+#wSug p{color:var(--soft);font-size:14px;margin:8px 4px}
+#wChips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#wChips:empty{display:none}
+.wchip{display:inline-flex;align-items:center;gap:4px;font:600 15px "Work Sans",sans-serif;color:#111923;background:var(--accent);border-radius:99px;padding:6px 6px 6px 13px}
+.wchip button{font:600 17px/1 "Work Sans",sans-serif;color:#111923;background:rgba(0,0,0,.12);border:0;border-radius:99px;width:26px;height:26px;cursor:pointer}
+.wimport{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.wimport button{font:600 14px "Work Sans",sans-serif;color:var(--soft);background:none;border:1px dashed var(--line);border-radius:12px;padding:11px 6px;cursor:default}
+.wimport small{display:block;font-weight:400;font-size:12px}
+#wGo{width:100%;font:600 18px "Work Sans",sans-serif;color:#111923;background:var(--accent);border:0;border-radius:14px;padding:16px;cursor:pointer}
+#wGo:disabled{background:var(--line);color:var(--soft);cursor:default}
+#wSkip{display:block;margin:14px auto 0;font:400 15px "Work Sans",sans-serif;color:var(--soft);background:none;border:0;text-decoration:underline;cursor:pointer}
+#newNote{background:var(--card);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:15px}
 footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 </style>
 </head>
@@ -117,6 +140,19 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
     <button class="btn go">Open</button>
     <p id="gateMsg" role="status"></p>
   </form>
+</div>
+<div id="welcome">
+  <h1>Who do you love seeing live?</h1>
+  <p class="sub">Pick a few bands and we'll show you where they're playing. Your picks stay on this phone.</p>
+  <input type="search" id="wQ" placeholder="Search for a band" autocomplete="off" aria-label="Search for a band">
+  <div id="wSug" role="listbox"></div>
+  <div id="wChips"></div>
+  <div class="wimport">
+    <button type="button" disabled>Import from Spotify<small>Coming soon</small></button>
+    <button type="button" disabled>Import from Apple Music<small>Coming soon</small></button>
+  </div>
+  <button type="button" id="wGo" disabled>Pick 3 bands to start</button>
+  <button type="button" id="wSkip">Skip for now</button>
 </div>
 <main>
   <span class="tag">Private preview</span>
@@ -133,6 +169,7 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
   </nav>
 
   <section id="shows" hidden>
+    <p id="newNote" hidden></p>
     <details id="trip" class="trip">
       <summary>Going somewhere? <span id="tripSum"></span></summary>
       <form id="tripForm">
@@ -734,6 +771,75 @@ $("#addForm").onsubmit = async e => {
   }
 }
 
+// Welcome screen: shows when this phone follows no one yet.
+let wPicks = [], wSugs = [], wTimer = 0, wSeq = 0;
+const upcoming = b => tours.filter(s => s.band === b && s.day >= today).length;
+function renderWelcome(note){
+  const q = $("#wQ").value.trim();
+  $("#wSug").innerHTML = wSugs.map((h, i) => `<button type="button" data-sug="${i}">${esc(h.name)}<small>${esc(h.note || "")}</small></button>`).join("") +
+    (note ? `<p>${note}</p>` : "");
+  $("#wChips").innerHTML = wPicks.map((h, i) => `<span class="wchip">${esc(h.name)}<button type="button" data-unpick="${i}" aria-label="Remove ${esc(h.name)}">×</button></span>`).join("");
+  const n = wPicks.length;
+  $("#wGo").disabled = n < 3;
+  $("#wGo").textContent = n >= 3 ? "Show me where they're playing" : `Pick ${3 - n} more band${3 - n > 1 ? "s" : ""}`;
+}
+function wSearch(){
+  const q = $("#wQ").value.trim(), seq = ++wSeq;
+  const picked = h => wPicks.some(p => sq(p.name) === sq(h.name));
+  // Bands already on Next Show come up instantly.
+  const local = q ? bands.filter(b => sq(b).includes(sq(q))).map(b => ({name: b, local: true,
+    note: [upcoming(b) ? upcoming(b) + " upcoming shows" : "", bandInfo[b]?.from].filter(Boolean).join(" · ")})).filter(h => !picked(h)).slice(0, 5) : [];
+  wSugs = local; renderWelcome(q.length >= 3 ? "Looking for more…" : "");
+  clearTimeout(wTimer);
+  if (q.length < 3) return;
+  // Then the music database, after a short pause in typing.
+  wTimer = setTimeout(async () => {
+    try {
+      const r = await mbGet(`artist/?query=${encodeURIComponent(q)}&limit=6`);
+      if (seq !== wSeq) return;
+      const more = (r.artists || []).filter(a => a.score >= 60 && !local.some(l => sq(l.name) === sq(a.name)) && !picked(a))
+        .map(a => ({name: a.name, id: a.id, note: [a.disambiguation, a.area?.name].filter(Boolean).join(" · ")}));
+      wSugs = [...local, ...more]; renderWelcome(wSugs.length ? "" : "No bands found by that name.");
+    } catch { if (seq === wSeq) renderWelcome(local.length ? "" : "Search is busy. Try again in a moment."); }
+  }, 600);
+}
+$("#wQ").addEventListener("input", wSearch);
+$("#wSug").onclick = e => {
+  const b = e.target.closest("[data-sug]"); if (!b) return;
+  wPicks.push(wSugs[+b.dataset.sug]); wSugs = []; wSeq++; clearTimeout(wTimer);
+  $("#wQ").value = ""; $("#wQ").focus(); renderWelcome();
+};
+$("#wChips").onclick = e => {
+  const b = e.target.closest("[data-unpick]"); if (!b) return;
+  wPicks.splice(+b.dataset.unpick, 1); renderWelcome();
+};
+const leaveWelcome = () => { document.documentElement.classList.remove("welcome"); scrollTo({top: 0}); };
+$("#wSkip").onclick = () => { save("tf.skipWelcome", true); leaveWelcome(); };
+$("#wGo").onclick = async () => {
+  $("#wGo").disabled = true; $("#wGo").textContent = "Saving your bands…";
+  const added = [], nosite = [];
+  for (const h of wPicks){
+    if (h.local){ hidden.delete(h.name); shown.add(h.name); continue; }
+    // A band new to Next Show: find its website and add it, like the Add tab does.
+    try {
+      const d = await mbGet(`artist/${h.id}?inc=url-rels`);
+      const site = (d.relations || []).filter(r => r.type === "official homepage" && !r.ended).map(r => r.url.resource)
+        .find(u => !/facebook|instagram|twitter|bandcamp|myspace|linktr|youtube|spotify/i.test(u));
+      if (!site){ nosite.push(h.name); continue; }
+      const r = await fetch(`${SUPABASE}/rest/v1/rpc/tf_add`, {method: "POST",
+        headers: {apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json"},
+        body: JSON.stringify({p_url: site, p_kind: "band", p_name: h.name})});
+      if (!r.ok || await r.json() !== "ok") throw new Error();
+      myLinks.add(site.toLowerCase()); added.push(h.name);
+    } catch { nosite.push(h.name); }
+  }
+  save("tf.hidden", [...hidden]); save("tf.shown", [...shown]); save("tf.mine", [...myLinks]);
+  const note = [added.length ? `New to Next Show: ${added.join(", ")}. We'll read their tour dates early tomorrow morning.` : "",
+    nosite.length ? `Couldn't find a website for ${nosite.join(", ")}. If you know it, paste it on the Add tab.` : ""].filter(Boolean).join(" ");
+  $("#newNote").textContent = note; $("#newNote").hidden = !note;
+  wPicks = []; renderBands(); all(); tab("shows"); leaveWelcome();
+};
+
 Promise.all([
   fetch("../tourfinder/tours.json", {cache: "no-cache"}).then(r => r.json()),
   fetch("../tourfinder/bands.json", {cache: "no-cache"}).then(r => r.json()),
@@ -751,6 +857,7 @@ Promise.all([
   keepOldPicks();
   $("#updated").textContent = "Last checked " + new Date(t.updated).toLocaleDateString("en-US", {weekday: "long", month: "short", day: "numeric"}) + ".";
   renderBands(); all();
+  if (!bands.some(on) && !load("tf.skipWelcome", false)){ document.documentElement.classList.add("welcome"); renderWelcome(); }
 }).catch(() => { $("#showList").innerHTML = `<div class="empty">Couldn't load the shows. Try again in a minute.</div>`; });
 </script>
 </body>
