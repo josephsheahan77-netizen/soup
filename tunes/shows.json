@@ -1,23 +1,15 @@
 {
- "updated": "2026-12-30T23:31:32.224Z",
+ "updated": "2026-12-31T20:31:14.473Z",
  "sources": {
   "Double Mountain": 1,
   "Walking Man": 6,
   "Trout Lake Hall": 36,
-  "McMenamins Edgefield": 38,
+  "McMenamins Edgefield": 37,
   "Everybody's Brewing": 6,
   "Hood Crest Winery": 10,
   "The Ruins": 11
  },
  "shows": [
-  {
-   "act": "Tony Smiley",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-30",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279778-tony-smiley"
-  },
   {
    "act": "New Year's Eve in the Winery",
    "venue": "McMenamins Edgefield",

@@ -223,6 +223,14 @@
    "status": "new",
    "firstSeen": "2026-12-11",
    "flagged": "2026-12-11"
+  },
+  {
+   "name": "White salmon",
+   "town": "White Salmon",
+   "website": "",
+   "status": "new",
+   "firstSeen": "2026-12-31",
+   "flagged": "2026-12-31"
   }
  ]
 }
