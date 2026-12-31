@@ -181,6 +181,18 @@
     "jam",
     "rock"
    ]
+  },
+  {
+   "name": "The Coffis Brothers",
+   "site": "https://www.coffisbrothers.com",
+   "tour": {
+    "type": "bitwidget",
+    "url": "https://www.coffisbrothers.com/tour"
+   },
+   "genres": [
+    "americana",
+    "rock"
+   ]
   }
  ]
 }

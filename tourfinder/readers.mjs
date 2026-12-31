@@ -60,7 +60,22 @@ export async function readBitWidget({ url }) {
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
     await page.waitForTimeout(6000);
     for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 800); await page.waitForTimeout(700); }
+    // Wix only loads a plug-in's frame once it's on screen, so bring each frame into view.
+    for (const fr of await page.$$("iframe")) { await fr.scrollIntoViewIfNeeded().catch(() => {}); await page.waitForTimeout(1500); }
     await page.waitForSelector(".bit-widget", { timeout: 30000 }).catch(() => {});
+    // The Bandsintown app for Wix sites lays each show out in labeled pieces: day, month, venue, town (no year).
+    for (const f of page.frames().filter(f => /bandsintown/i.test(f.url()))) {
+      await f.waitForSelector(".bth-day", { timeout: 8000 }).catch(() => {});
+      const rows = await f.$$eval("bit-hr", els => els.map(e => ["bth-day", "bth-month", "bth-venue", "bth-location"]
+        .map(c => e.querySelector("." + c)?.textContent.trim() || ""))).catch(() => []);
+      if (!rows.length) continue;
+      const now = new Date();
+      return rows.map(([d, mon, venue, where]) => {
+        const m = MONTHS[mon.slice(0, 3).toLowerCase()], [city, state = ""] = where.split(/,\s*/);
+        if (!m || !/^\d+$/.test(d) || !city) return null;
+        return { day: iso(m < now.getMonth() + 1 ? now.getFullYear() + 1 : now.getFullYear(), m, d), venue: clean(venue), city: title(clean(city)), state: clean(state), with: [] };
+      }).filter(Boolean);
+    }
     // The plug-in can sit inside a frame (Wix sites), so look in every frame.
     let text = "";
     for (const f of page.frames()) {
