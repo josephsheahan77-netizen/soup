@@ -7,7 +7,11 @@
    "tour": {
     "type": "page",
     "url": "https://armchairboogiemusic.com/tour"
-   }
+   },
+   "genres": [
+    "bluegrass",
+    "jam"
+   ]
   },
   {
    "name": "Dogs In A Pile",
@@ -15,7 +19,11 @@
    "tour": {
     "type": "seated",
     "id": "b0e1493c-34ca-405f-8dc2-90c08fd96137"
-   }
+   },
+   "genres": [
+    "jam",
+    "rock"
+   ]
   },
   {
    "name": "The Brothers Comatose",
@@ -23,7 +31,11 @@
    "tour": {
     "type": "seated",
     "id": "c64ee7bb-4416-4438-bdf0-3a356e984ab7"
-   }
+   },
+   "genres": [
+    "bluegrass",
+    "americana"
+   ]
   },
   {
    "name": "The Sam Chase",
@@ -31,7 +43,11 @@
    "tour": {
     "type": "bitwidget",
     "url": "https://thesamchase.com"
-   }
+   },
+   "genres": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "name": "Yonder Mountain String Band",
@@ -39,7 +55,11 @@
    "tour": {
     "type": "bitwidget",
     "url": "https://www.yondermountain.com/tour/"
-   }
+   },
+   "genres": [
+    "bluegrass",
+    "jam"
+   ]
   },
   {
    "name": "The String Cheese Incident",
@@ -47,7 +67,14 @@
    "tour": {
     "type": "seated",
     "id": "0d975a96-3e67-4bc5-9a1d-b05585b66ce6"
-   }
+   },
+   "genres": [
+    "bluegrass",
+    "americana",
+    "jam",
+    "rock",
+    "blues"
+   ]
   },
   {
    "name": "Pert Near Sandstone",
@@ -55,7 +82,11 @@
    "tour": {
     "type": "bitwidget",
     "url": "https://www.pertnearsandstone.com/tour"
-   }
+   },
+   "genres": [
+    "bluegrass",
+    "americana"
+   ]
   },
   {
    "name": "Broken Compass Bluegrass",
@@ -63,7 +94,10 @@
    "tour": {
     "type": "bitwidget",
     "url": "https://www.brokencompassbluegrass.com/tour"
-   }
+   },
+   "genres": [
+    "bluegrass"
+   ]
   },
   {
    "name": "Fruition",
@@ -71,7 +105,12 @@
    "tour": {
     "type": "screenshot",
     "note": "fruitionmusic.com is a parked domain; own site not found yet. Final tour ends Jan 29 2027 (Neptune, Seattle)."
-   }
+   },
+   "genres": [
+    "americana",
+    "rock",
+    "blues"
+   ]
   },
   {
    "name": "Richy Mitch & The Coal Miners",
@@ -79,7 +118,11 @@
    "tour": {
     "type": "screenshot",
     "note": "No band website found; only SoundCloud (rmcmband)."
-   }
+   },
+   "genres": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "name": "Boot Juice",
@@ -87,7 +130,11 @@
    "tour": {
     "type": "screenshot",
     "note": "Only a Bandcamp page, which blocks automated reads."
-   }
+   },
+   "genres": [
+    "bluegrass",
+    "jam"
+   ]
   },
   {
    "name": "The Wood Brothers",
@@ -129,7 +176,11 @@
     "id": "bf394b4f-7571-48b4-867f-bfd177c8e7c8"
    },
    "added": "2026-12-24",
-   "via": "https://gratefulshredmusic.com/"
+   "via": "https://gratefulshredmusic.com/",
+   "genres": [
+    "jam",
+    "rock"
+   ]
   }
  ]
 }

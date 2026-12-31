@@ -116,13 +116,17 @@ html.welcome body{background:#111923}
 #wSug button{display:block;width:100%;text-align:left;font:600 16px "Work Sans",sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:11px 4px;cursor:pointer}
 #wSug button small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 #wSug p{color:var(--soft);font-size:14px;margin:8px 4px}
-#wChips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#wChips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 #wChips:empty{display:none}
 .wchip{display:inline-flex;align-items:center;gap:4px;font:600 15px "Work Sans",sans-serif;color:#111923;background:var(--accent);border-radius:99px;padding:6px 6px 6px 13px}
 .wchip button{font:600 17px/1 "Work Sans",sans-serif;color:#111923;background:rgba(0,0,0,.12);border:0;border-radius:99px;width:26px;height:26px;cursor:pointer}
 .wimport{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
 .wimport button{font:600 14px "Work Sans",sans-serif;color:var(--soft);background:none;border:1px dashed var(--line);border-radius:12px;padding:11px 6px;cursor:default}
 .wimport small{display:block;font-weight:400;font-size:12px}
+#welcome h2{font-size:17px;margin:18px 0 2px;color:var(--soft);font-family:"Work Sans",sans-serif;font-weight:600}
+#wGenres{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+#wGenres button{font:600 15px "Work Sans",sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+#wGenres button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#111923}
 #wGo{width:100%;font:600 18px "Work Sans",sans-serif;color:#111923;background:var(--accent);border:0;border-radius:14px;padding:16px;cursor:pointer}
 #wGo:disabled{background:var(--line);color:var(--soft);cursor:default}
 #wSkip{display:block;margin:14px auto 0;font:400 15px "Work Sans",sans-serif;color:var(--soft);background:none;border:0;text-decoration:underline;cursor:pointer}
@@ -143,10 +147,12 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
 </div>
 <div id="welcome">
   <h1>Who do you love seeing live?</h1>
-  <p class="sub">Pick a few bands and we'll show you where they're playing. Your picks stay on this phone.</p>
+  <p class="sub">Tap a kind of music or search for a band. Pick a few and we'll show you where they're playing. Your picks stay on this phone.</p>
+  <h2>What kind of music?</h2>
+  <div id="wGenres"></div>
   <input type="search" id="wQ" placeholder="Search for a band" autocomplete="off" aria-label="Search for a band">
-  <div id="wSug" role="listbox"></div>
   <div id="wChips"></div>
+  <div id="wSug" role="listbox"></div>
   <div class="wimport">
     <button type="button" disabled>Import from Spotify<small>Coming soon</small></button>
     <button type="button" disabled>Import from Apple Music<small>Coming soon</small></button>
@@ -772,13 +778,21 @@ $("#addForm").onsubmit = async e => {
 }
 
 // Welcome screen: shows when this phone follows no one yet.
-let wPicks = [], wSugs = [], wTimer = 0, wSeq = 0;
+let wPicks = [], wSugs = [], wTimer = 0, wSeq = 0, wGenres = [];
+// With the search box empty, tapped genres suggest bands on Next Show in those genres, busiest first.
+function genreSugs(){
+  if (!wGenres.length) return [];
+  return bands.filter(b => (bandInfo[b]?.genres || []).some(g => wGenres.includes(g)) && !wPicks.some(p => sq(p.name) === sq(b)))
+    .sort((a, b) => upcoming(b) - upcoming(a)).slice(0, 6)
+    .map(b => ({name: b, local: true, note: [upcoming(b) ? upcoming(b) + " upcoming shows" : "", (bandInfo[b].genres || []).filter(g => GENRE_NAMES[g]).map(g => GENRE_NAMES[g]).join(", ")].filter(Boolean).join(" · ")}));
+}
 const upcoming = b => tours.filter(s => s.band === b && s.day >= today).length;
 function renderWelcome(note){
   const q = $("#wQ").value.trim();
   $("#wSug").innerHTML = wSugs.map((h, i) => `<button type="button" data-sug="${i}">${esc(h.name)}<small>${esc(h.note || "")}</small></button>`).join("") +
     (note ? `<p>${note}</p>` : "");
   $("#wChips").innerHTML = wPicks.map((h, i) => `<span class="wchip">${esc(h.name)}<button type="button" data-unpick="${i}" aria-label="Remove ${esc(h.name)}">×</button></span>`).join("");
+  $("#wGenres").innerHTML = Object.entries(GENRE_NAMES).map(([g, n]) => `<button type="button" data-wg="${g}" aria-pressed="${wGenres.includes(g)}">${esc(n)}</button>`).join("");
   const n = wPicks.length;
   $("#wGo").disabled = n < 3;
   $("#wGo").textContent = n >= 3 ? "Show me where they're playing" : `Pick ${3 - n} more band${3 - n > 1 ? "s" : ""}`;
@@ -789,7 +803,7 @@ function wSearch(){
   // Bands already on Next Show come up instantly.
   const local = q ? bands.filter(b => sq(b).includes(sq(q))).map(b => ({name: b, local: true,
     note: [upcoming(b) ? upcoming(b) + " upcoming shows" : "", bandInfo[b]?.from].filter(Boolean).join(" · ")})).filter(h => !picked(h)).slice(0, 5) : [];
-  wSugs = local; renderWelcome(q.length >= 3 ? "Looking for more…" : "");
+  wSugs = q ? local : genreSugs(); renderWelcome(q.length >= 3 ? "Looking for more…" : "");
   clearTimeout(wTimer);
   if (q.length < 3) return;
   // Then the music database, after a short pause in typing.
@@ -806,15 +820,25 @@ function wSearch(){
 $("#wQ").addEventListener("input", wSearch);
 $("#wSug").onclick = e => {
   const b = e.target.closest("[data-sug]"); if (!b) return;
-  wPicks.push(wSugs[+b.dataset.sug]); wSugs = []; wSeq++; clearTimeout(wTimer);
-  $("#wQ").value = ""; $("#wQ").focus(); renderWelcome();
+  const fromSearch = !!$("#wQ").value.trim();
+  wPicks.push(wSugs[+b.dataset.sug]); wSeq++; clearTimeout(wTimer);
+  $("#wQ").value = ""; wSugs = genreSugs(); renderWelcome();
+  if (fromSearch) $("#wQ").focus();
 };
+$("#wGenres").onclick = e => {
+  const b = e.target.closest("[data-wg]"); if (!b) return;
+  const g = b.dataset.wg;
+  wGenres = wGenres.includes(g) ? wGenres.filter(x => x !== g) : [...wGenres, g];
+  if (!$("#wQ").value.trim()) wSugs = genreSugs();
+  renderWelcome();
+};
+const saveWGenres = () => { if (wGenres.length){ myGenres = [...wGenres]; save("tf.genres", myGenres); } };
 $("#wChips").onclick = e => {
   const b = e.target.closest("[data-unpick]"); if (!b) return;
-  wPicks.splice(+b.dataset.unpick, 1); renderWelcome();
+  wPicks.splice(+b.dataset.unpick, 1); if (!$("#wQ").value.trim()) wSugs = genreSugs(); renderWelcome();
 };
 const leaveWelcome = () => { document.documentElement.classList.remove("welcome"); scrollTo({top: 0}); };
-$("#wSkip").onclick = () => { save("tf.skipWelcome", true); leaveWelcome(); };
+$("#wSkip").onclick = () => { save("tf.skipWelcome", true); saveWGenres(); renderBands(); all(); leaveWelcome(); };
 $("#wGo").onclick = async () => {
   $("#wGo").disabled = true; $("#wGo").textContent = "Saving your bands…";
   const added = [], nosite = [];
@@ -833,7 +857,7 @@ $("#wGo").onclick = async () => {
       myLinks.add(site.toLowerCase()); added.push(h.name);
     } catch { nosite.push(h.name); }
   }
-  save("tf.hidden", [...hidden]); save("tf.shown", [...shown]); save("tf.mine", [...myLinks]);
+  save("tf.hidden", [...hidden]); save("tf.shown", [...shown]); save("tf.mine", [...myLinks]); saveWGenres();
   const note = [added.length ? `New to Next Show: ${added.join(", ")}. We'll read their tour dates early tomorrow morning.` : "",
     nosite.length ? `Couldn't find a website for ${nosite.join(", ")}. If you know it, paste it on the Add tab.` : ""].filter(Boolean).join(" ");
   $("#newNote").textContent = note; $("#newNote").hidden = !note;
