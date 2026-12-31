@@ -1,0 +1,17 @@
+# Temporary: look at two tour pages from GitHub's computer. Runs only on pushes to tf-debug.
+name: Tour page check (temporary)
+on:
+  push:
+    branches: [tf-debug]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node tourfinder/debug/look.cjs https://www.pertnearsandstone.com/tour https://www.brokencompassbluegrass.com/tour https://www.coffisbrothers.com/tour
