@@ -66,6 +66,8 @@ main{overflow-x:clip}
 ul.soups{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:1px}
 ul.soups li{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
 ul.soups.many h3{font-size:21px;line-height:1.2}
+/* More than one soup: a thin line between each so they read as separate soups */
+ul.soups li+li{border-top:1px solid var(--line);padding-top:7px;margin-top:6px}
 .len{font:600 11px var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--a1)}
 .pastebox{display:grid;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .pastebox label{font-weight:600}.pastebox label small{font-weight:400;color:var(--ink-soft)}
