@@ -33,5 +33,10 @@
   "kind": "band",
   "checked": "2026-12-24",
   "result": "added as \"Grateful Shred\" (19 upcoming shows)"
+ },
+ "https://www.brokencompassbluegrass.com/tour": {
+  "kind": "band",
+  "checked": "2026-12-31",
+  "result": "already on the list"
  }
 }

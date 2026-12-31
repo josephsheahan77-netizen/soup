@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-29T00:21:28.180Z",
+ "updated": "2026-12-31T19:08:06.082Z",
  "report": {
   "The Get Down": 24,
-  "Revolution Hall": 27,
+  "Revolution Hall": 28,
   "Mississippi Studios": 102,
   "Aladdin Theater": 74,
   "Wonder Ballroom": 28,
   "Crystal Ballroom": 7,
   "Mission Theater": 20,
-  "Edgefield": 38,
+  "Edgefield": 35,
   "Grand Lodge": 23,
   "The Ruins": 11,
   "Double Mountain": 1,
-  "Trout Lake Hall": 37,
+  "Trout Lake Hall": 36,
   "Volcanic Theatre Pub": 20,
-  "The Belfry": 11,
-  "WOW Hall": 27
+  "The Belfry": 12,
+  "WOW Hall": 28
  },
  "venues": [
   {
@@ -182,51 +182,6 @@
  ],
  "shows": [
   {
-   "venue": "Edgefield",
-   "town": "Troutdale",
-   "state": "OR",
-   "day": "2026-12-28",
-   "time": "19:00",
-   "act": "Steve Hale",
-   "url": "https://www.mcmenamins.com/events/279776-steve-hale"
-  },
-  {
-   "venue": "Trout Lake Hall",
-   "town": "Trout Lake",
-   "state": "WA",
-   "day": "2026-12-28",
-   "time": "17:00",
-   "act": "Riley Downing / Jess Clemons",
-   "url": "https://troutlakehall.eventcalendarapp.com/december-28-2026"
-  },
-  {
-   "venue": "Edgefield",
-   "town": "Troutdale",
-   "state": "OR",
-   "day": "2026-12-29",
-   "time": "19:00",
-   "act": "Jet Black Pearl",
-   "url": "https://www.mcmenamins.com/events/279777-jet-black-pearl"
-  },
-  {
-   "venue": "Volcanic Theatre Pub",
-   "town": "Bend",
-   "state": "OR",
-   "day": "2026-12-29",
-   "time": "18:00",
-   "act": "Wintervention",
-   "url": "https://www.tixr.com/groups/volcanictheatre/events/wintervention-217003"
-  },
-  {
-   "venue": "Edgefield",
-   "town": "Troutdale",
-   "state": "OR",
-   "day": "2026-12-30",
-   "time": "19:00",
-   "act": "Tony Smiley",
-   "url": "https://www.mcmenamins.com/events/279778-tony-smiley"
-  },
-  {
    "venue": "Aladdin Theater",
    "town": "Portland",
    "state": "OR",
@@ -287,7 +242,7 @@
    "day": "2026-12-31",
    "time": "",
    "act": "New Year's Eve with DJ Anjali and The Incredible Kid",
-   "url": "https://www.etix.com/ticket/p/49920507/new-years-eve-with-dj-anjali-and-the-incredible-kid-portland-polaris-hall",
+   "url": "https://www.etix.com/ticket/p/49920507/sold-outnew-years-eve-with-dj-anjali-and-the-incredible-kid-portland-polaris-hall",
    "styles": [
     "edm"
    ]
@@ -354,7 +309,7 @@
    "town": "Eugene",
    "state": "OR",
    "day": "2026-12-31",
-   "time": "20:00",
+   "time": "19:30",
    "act": "Dyke NYE 2027",
    "url": "https://wowhall.org/event/dyke-night/"
   },
@@ -424,7 +379,7 @@
    "town": "Eugene",
    "state": "OR",
    "day": "2027-01-01",
-   "time": "18:00",
+   "time": "18:30",
    "act": "New Years Party with the Sober Social Club",
    "url": "https://wowhall.org/event/new-years-party-with-the-sober-social-club/"
   },
@@ -488,15 +443,6 @@
    "time": "19:00",
    "act": "Tracy Kim",
    "url": "https://www.mcmenamins.com/events/280742-tracy-kim"
-  },
-  {
-   "venue": "Crystal Ballroom",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2027-01-05",
-   "time": "",
-   "act": "Ninajirachis I Love My Computer And It Loves Me Tour",
-   "url": "https://www.etix.com/ticket/p/79209096/ninajirachis-i-love-my-computer-and-it-loves-me-tour-portland-mcmenamins-crystal-ballroom"
   },
   {
    "venue": "Edgefield",
@@ -988,6 +934,15 @@
    "url": "https://troutlakehall.eventcalendarapp.com/january-16-2027"
   },
   {
+   "venue": "Volcanic Theatre Pub",
+   "town": "Bend",
+   "state": "OR",
+   "day": "2027-01-16",
+   "time": "20:00",
+   "act": "Somuchhouse - Invoke: Earth",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/somuchhouse-invoke-earth-220200"
+  },
+  {
    "venue": "Aladdin Theater",
    "town": "Portland",
    "state": "OR",
@@ -1400,7 +1355,12 @@
    "time": "",
    "act": "Fruition Something More",
    "url": "https://www.etix.com/ticket/p/64136373/fruition-something-more-portland-mcmenamins-crystal-ballroom",
-   "band": "Fruition"
+   "band": "Fruition",
+   "styles": [
+    "americana",
+    "rock",
+    "blues"
+   ]
   },
   {
    "venue": "Edgefield",
@@ -1783,6 +1743,15 @@
    "url": "https://www.etix.com/ticket/p/55592168/science-on-tapthe-counting-of-crows-portland-aladdin-theater"
   },
   {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-02",
+   "time": "",
+   "act": "The Low Bar Chorale",
+   "url": "https://www.etix.com/ticket/p/84046129/the-low-bar-chorale-portland-show-bar-at-revolution-hall"
+  },
+  {
    "venue": "Aladdin Theater",
    "town": "Portland",
    "state": "OR",
@@ -2066,6 +2035,18 @@
    "url": "https://www.etix.com/ticket/p/51400986/the-2027-portland-mardi-gras-ball-portland-wonder-ballroom"
   },
   {
+   "venue": "WOW Hall",
+   "town": "Eugene",
+   "state": "OR",
+   "day": "2027-02-06",
+   "time": "21:00",
+   "act": "Come On, Let’s Go! – a Buddy Holly & Ritchie Valens Tribute by Joshua Josué",
+   "url": "https://wowhall.org/event/josue-come-on-lets-go/",
+   "styles": [
+    "rock"
+   ]
+  },
+  {
    "venue": "Aladdin Theater",
    "town": "Portland",
    "state": "OR",
@@ -2109,7 +2090,10 @@
    "time": "",
    "act": "Broken Compass",
    "url": "https://www.etix.com/ticket/p/62354724/broken-compass-portland-mississippi-studios",
-   "band": "Broken Compass Bluegrass"
+   "band": "Broken Compass Bluegrass",
+   "styles": [
+    "bluegrass"
+   ]
   },
   {
    "venue": "Wonder Ballroom",
@@ -2167,7 +2151,10 @@
    "time": "20:00",
    "act": "Broken Compass",
    "url": "https://www.tixr.com/groups/volcanictheatre/events/broken-compass-218176",
-   "band": "Broken Compass Bluegrass"
+   "band": "Broken Compass Bluegrass",
+   "styles": [
+    "bluegrass"
+   ]
   },
   {
    "venue": "Mississippi Studios",
@@ -2219,6 +2206,15 @@
    ]
   },
   {
+   "venue": "Crystal Ballroom",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-12",
+   "time": "",
+   "act": "Abbie Gamboahave You Ever Looked Around Tour",
+   "url": "https://www.etix.com/ticket/p/98087254/abbie-gamboahave-you-ever-looked-around-tour-portland-mcmenamins-crystal-ballroom"
+  },
+  {
    "venue": "Edgefield",
    "town": "Troutdale",
    "state": "OR",
@@ -2248,11 +2244,8 @@
    "state": "OR",
    "day": "2027-02-12",
    "time": "",
-   "act": "Ages and Ages",
-   "url": "https://www.etix.com/ticket/p/59294158/ages-and-ages-portland-polaris-hall",
-   "styles": [
-    "rock"
-   ]
+   "act": "Your Song: A Valentine’s Singalong Tribute to Elton John",
+   "url": "https://www.etix.com/ticket/p/68828085/your-songa-valentines-singalong-tribute-to-elton-john-portland-mississippi-studios"
   },
   {
    "venue": "Revolution Hall",
@@ -2340,11 +2333,8 @@
    "state": "OR",
    "day": "2027-02-13",
    "time": "",
-   "act": "Generacion Suicida",
-   "url": "https://www.etix.com/ticket/p/41286494/generacion-suicida-portland-polaris-hall",
-   "styles": [
-    "rock"
-   ]
+   "act": "Your Song: A Valentine’s Singalong Tribute to Elton John",
+   "url": "https://www.etix.com/ticket/p/31176809/your-songa-valentines-singalong-tribute-to-elton-john-portland-mississippi-studios"
   },
   {
    "venue": "Revolution Hall",
@@ -2363,7 +2353,10 @@
    "time": "18:00",
    "act": "Broken Compass",
    "url": "https://www.theruins.org/event-details/broken-compass",
-   "band": "Broken Compass Bluegrass"
+   "band": "Broken Compass Bluegrass",
+   "styles": [
+    "bluegrass"
+   ]
   },
   {
    "venue": "Trout Lake Hall",
@@ -2543,8 +2536,8 @@
    "state": "OR",
    "day": "2027-02-19",
    "time": "",
-   "act": "THE BOUNCING SOULS 'Born To Be Tour' with The Suicide Machines",
-   "url": "https://www.etix.com/ticket/p/65714859/the-bouncing-souls-born-to-be-tourwith-the-suicide-machines-portland-revolution-hall"
+   "act": "the Bouncing Souls Born To Be Tourwith The Suicide Machines",
+   "url": "https://www.etix.com/ticket/p/65714859/sold-outthe-bouncing-souls-born-to-be-tourwith-the-suicide-machines-portland-revolution-hall"
   },
   {
    "venue": "The Get Down",
@@ -2613,11 +2606,8 @@
    "state": "OR",
    "day": "2027-02-20",
    "time": "19:00",
-   "act": "Alt Bloom",
-   "url": "https://www.mcmenamins.com/events/279440-alt-bloom",
-   "styles": [
-    "blues"
-   ]
+   "act": "Alt Bloom Doublecamp Camp Bloom Tour",
+   "url": "https://www.mcmenamins.com/events/279440-alt-bloom"
   },
   {
    "venue": "Mississippi Studios",
@@ -2982,7 +2972,11 @@
    "time": "19:00",
    "act": "Boot Juice",
    "url": "https://belfryevents.com/event/boot-juice/",
-   "band": "Boot Juice"
+   "band": "Boot Juice",
+   "styles": [
+    "bluegrass",
+    "jam"
+   ]
   },
   {
    "venue": "WOW Hall",
@@ -3086,7 +3080,11 @@
    "time": "18:00",
    "act": "Hood River Winter Pride Concert, feat. Boot Juice",
    "url": "https://www.theruins.org/event-details/hood-river-winter-pride-concert-feat-boot-juice",
-   "band": "Boot Juice"
+   "band": "Boot Juice",
+   "styles": [
+    "bluegrass",
+    "jam"
+   ]
   },
   {
    "venue": "Trout Lake Hall",
@@ -3718,7 +3716,7 @@
    "state": "OR",
    "day": "2027-03-30",
    "time": "19:00",
-   "act": "Sarah Julia",
+   "act": "Sarah Julia 2027 Tour",
    "url": "https://www.mcmenamins.com/events/279408-sarah-julia",
    "styles": [
     "americana",
@@ -4040,6 +4038,15 @@
    "url": "https://www.etix.com/ticket/p/67935496/jersey-portland-wonder-ballroom"
   },
   {
+   "venue": "The Belfry",
+   "town": "Sisters",
+   "state": "OR",
+   "day": "2027-04-09",
+   "time": "19:00",
+   "act": "The Rebel Eves with Beth Wood",
+   "url": "https://belfryevents.com/event/the-rebel-eves-with-beth-wood/"
+  },
+  {
    "venue": "Aladdin Theater",
    "town": "Portland",
    "state": "OR",
@@ -4133,7 +4140,12 @@
    "day": "2027-04-15",
    "time": "19:00",
    "act": "The Coffis Brothers with Ashleigh Flynn & The Riveters",
-   "url": "https://belfryevents.com/event/the-coffis-brothers-with-ashleigh-flynn-the-riveters/"
+   "url": "https://belfryevents.com/event/the-coffis-brothers-with-ashleigh-flynn-the-riveters/",
+   "band": "The Coffis Brothers",
+   "styles": [
+    "americana",
+    "rock"
+   ]
   },
   {
    "venue": "Aladdin Theater",
@@ -4150,12 +4162,8 @@
    "state": "OR",
    "day": "2027-04-16",
    "time": "19:00",
-   "act": "Under The Rug",
-   "url": "https://www.mcmenamins.com/events/280996-under-the-rug",
-   "styles": [
-    "americana",
-    "rock"
-   ]
+   "act": "Under The Rug Byland",
+   "url": "https://www.mcmenamins.com/events/280996-under-the-rug"
   },
   {
    "venue": "Mississippi Studios",

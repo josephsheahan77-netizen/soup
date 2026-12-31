@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T00:19:48.302Z",
+ "updated": "2026-12-31T19:04:18.137Z",
  "report": {
   "Armchair Boogie": 15,
   "Dogs In A Pile": 32,
@@ -14,7 +14,8 @@
   "Boot Juice": "not read (screenshot)",
   "The Wood Brothers": 19,
   "Goose": 8,
-  "Grateful Shred": 19
+  "Grateful Shred": 19,
+  "The Coffis Brothers": 9
  },
  "tours": [
   {
@@ -34,6 +35,22 @@
    "with": [
     "The Infamous Stringdusters"
    ]
+  },
+  {
+   "band": "The Coffis Brothers",
+   "day": "2026-12-31",
+   "venue": "Crown Hall Inc",
+   "city": "Mendocino",
+   "state": "CA",
+   "with": []
+  },
+  {
+   "band": "The Coffis Brothers",
+   "day": "2027-01-02",
+   "venue": "Old Western Saloon",
+   "city": "Point Reyes Station",
+   "state": "CA",
+   "with": []
   },
   {
    "band": "Dogs In A Pile",
@@ -65,6 +82,14 @@
    "venue": "The Crystal Bay Club Casino Crown Room",
    "city": "Crystal Bay",
    "state": "NV",
+   "with": []
+  },
+  {
+   "band": "The Coffis Brothers",
+   "day": "2027-01-13",
+   "venue": "Tropic of Cancer Music Festival 2027",
+   "city": "Todos Santos",
+   "state": "Mexico",
    "with": []
   },
   {
@@ -760,6 +785,14 @@
    "with": []
   },
   {
+   "band": "The Coffis Brothers",
+   "day": "2027-03-06",
+   "venue": "The Siren",
+   "city": "Morro Bay",
+   "state": "CA",
+   "with": []
+  },
+  {
    "band": "Yonder Mountain String Band",
    "day": "2027-03-07",
    "venue": "Harlow's",
@@ -1008,11 +1041,27 @@
    "with": []
   },
   {
+   "band": "The Coffis Brothers",
+   "day": "2027-03-20",
+   "venue": "Moe's Alley",
+   "city": "Santa Cruz",
+   "state": "CA",
+   "with": []
+  },
+  {
    "band": "Armchair Boogie",
    "day": "2027-03-21",
    "venue": "Warehouse On Broadway",
    "city": "Kansas City",
    "state": "MO",
+   "with": []
+  },
+  {
+   "band": "The Coffis Brothers",
+   "day": "2027-03-21",
+   "venue": "Moe's Alley",
+   "city": "Santa Cruz",
+   "state": "CA",
    "with": []
   },
   {
@@ -1284,6 +1333,14 @@
    "with": []
   },
   {
+   "band": "The Coffis Brothers",
+   "day": "2027-04-15",
+   "venue": "The Belfry",
+   "city": "Sisters",
+   "state": "OR",
+   "with": []
+  },
+  {
    "band": "Armchair Boogie",
    "day": "2027-04-16",
    "venue": "Avogadro's Number",
@@ -1428,6 +1485,14 @@
    "with": []
   },
   {
+   "band": "The Coffis Brothers",
+   "day": "2027-04-30",
+   "venue": "Hopmonk Tavern",
+   "city": "Sebastopol",
+   "state": "CA",
+   "with": []
+  },
+  {
    "band": "Broken Compass Bluegrass",
    "day": "2027-05-08",
    "venue": "Bloomgrass 2027",
@@ -1533,6 +1598,14 @@
   },
   {
    "band": "Broken Compass Bluegrass",
+   "day": "2027-06-25",
+   "venue": "Ten Mile Creek Revival 2027",
+   "city": "Laytonville",
+   "state": "CA",
+   "with": []
+  },
+  {
+   "band": "The Coffis Brothers",
    "day": "2027-06-25",
    "venue": "Ten Mile Creek Revival 2027",
    "city": "Laytonville",

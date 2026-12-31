@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T00:19:48.302Z",
+ "updated": "2026-12-31T19:04:18.137Z",
  "venues": [
   {
    "venue": "Saturn",
@@ -117,10 +117,11 @@
    "state": "CA",
    "bands": [
     "The Sam Chase",
-    "Broken Compass Bluegrass"
+    "Broken Compass Bluegrass",
+    "The Coffis Brothers"
    ],
    "also": [],
-   "shows": 2
+   "shows": 3
   },
   {
    "venue": "Pacific Electric",
@@ -138,6 +139,26 @@
    "state": "CA",
    "bands": [
     "The Brothers Comatose"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "Crown Hall Inc",
+   "city": "Mendocino",
+   "state": "CA",
+   "bands": [
+    "The Coffis Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Siren",
+   "city": "Morro Bay",
+   "state": "CA",
+   "bands": [
+    "The Coffis Brothers"
    ],
    "also": [],
    "shows": 1
@@ -184,6 +205,16 @@
    "shows": 2
   },
   {
+   "venue": "Old Western Saloon",
+   "city": "Point Reyes Station",
+   "state": "CA",
+   "bands": [
+    "The Coffis Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Harlow's",
    "city": "Sacramento",
    "state": "CA",
@@ -224,6 +255,26 @@
    "also": [
     "Special Guest Scott Gates"
    ],
+   "shows": 1
+  },
+  {
+   "venue": "Moe's Alley",
+   "city": "Santa Cruz",
+   "state": "CA",
+   "bands": [
+    "The Coffis Brothers"
+   ],
+   "also": [],
+   "shows": 2
+  },
+  {
+   "venue": "Hopmonk Tavern",
+   "city": "Sebastopol",
+   "state": "CA",
+   "bands": [
+    "The Coffis Brothers"
+   ],
+   "also": [],
    "shows": 1
   },
   {
@@ -872,6 +923,16 @@
    "shows": 1
   },
   {
+   "venue": "Tropic of Cancer Music Festival 2027",
+   "city": "Todos Santos",
+   "state": "Mexico",
+   "bands": [
+    "The Coffis Brothers"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
    "venue": "Flagstar Strand Theatre",
    "city": "Pontiac",
    "state": "MI",
@@ -1229,6 +1290,16 @@
    "state": "OR",
    "bands": [
     "Broken Compass Bluegrass"
+   ],
+   "also": [],
+   "shows": 1
+  },
+  {
+   "venue": "The Belfry",
+   "city": "Sisters",
+   "state": "OR",
+   "bands": [
+    "The Coffis Brothers"
    ],
    "also": [],
    "shows": 1

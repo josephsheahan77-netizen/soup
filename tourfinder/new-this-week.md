@@ -1,15 +1,24 @@
-# New this week (2026-12-28)
+# New this week (2026-12-31)
 
-1 new shows since 2026-12-24.
+9 new shows since 2026-12-29.
 
 ## Northwest
-None this week.
+- 2027-04-15 · **The Coffis Brothers** · The Belfry, Sisters, OR
+
 
 ## Everywhere else
-- 2027-04-15 · **Armchair Boogie** · Palisade, Palisade, CO (with Dandelion Delivery Service, Front Row Locomotive, Twine, The Steppers, The Pickpockets, Stray Grass, AIRSHOW, Liver Down the River, North Fork Crossing, The River Arkansas, Still House String Band, High Country Hustle, Buffalo Galaxy, Saltydog, Humbletown, 80 Proof Alice, John Inghram)
+- 2026-12-31 · **The Coffis Brothers** · Crown Hall Inc, Mendocino, CA
+- 2027-01-02 · **The Coffis Brothers** · Old Western Saloon, Point Reyes Station, CA
+- 2027-01-13 · **The Coffis Brothers** · Tropic of Cancer Music Festival 2027, Todos Santos, Mexico
+- 2027-03-06 · **The Coffis Brothers** · The Siren, Morro Bay, CA
+- 2027-03-20 · **The Coffis Brothers** · Moe's Alley, Santa Cruz, CA
+- 2027-03-21 · **The Coffis Brothers** · Moe's Alley, Santa Cruz, CA
+- 2027-04-30 · **The Coffis Brothers** · Hopmonk Tavern, Sebastopol, CA
+- 2027-06-25 · **The Coffis Brothers** · Ten Mile Creek Revival 2027, Laytonville, CA
 
 ## Added from the page
 - band: https://gratefulshredmusic.com/ → added as "Grateful Shred" (19 upcoming shows)
+- band: https://www.brokencompassbluegrass.com/tour → already on the list
 
 ## Bands on the same bill to look up
 - The Infamous Stringdusters (with Broken Compass Bluegrass)
