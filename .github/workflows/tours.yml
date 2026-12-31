@@ -1,11 +1,11 @@
-# Tour finder, once a week (and whenever you run it by hand from the Actions tab):
+# Tour finder, every 3 days (and whenever you run it by hand from the Actions tab):
 # reads every band's tour from the band's own website (tourfinder/bands.json),
 # writes tourfinder/new-this-week.md, and when there are new shows opens a
 # "New shows booked" issue so GitHub emails you. Separate from Soups & Tunes.
-name: Tour finder weekly
+name: Tour finder
 on:
   schedule:
-    - cron: "41 15 * * 1"   # Mondays about 7:41 am Pacific
+    - cron: "41 15 */3 * *"   # every 3 days (the 1st, 4th, 7th... of the month), about 7:41 am Pacific
   workflow_dispatch:
 permissions:
   contents: write

@@ -130,6 +130,11 @@ html.welcome body{background:#111923}
 #wGo{width:100%;font:600 18px "Work Sans",sans-serif;color:#111923;background:var(--accent);border:0;border-radius:14px;padding:16px;cursor:pointer}
 #wGo:disabled{background:var(--line);color:var(--soft);cursor:default}
 #wSkip{display:block;margin:14px auto 0;font:400 15px "Work Sans",sans-serif;color:var(--soft);background:none;border:0;text-decoration:underline;cursor:pointer}
+#fresh{background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:14px}
+#fresh h2{margin:0 0 8px}
+#fresh .show{background:var(--ground)}
+#fresh .grp{display:block;width:100%;text-align:left;font:600 15px "Work Sans",sans-serif;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:10px 0;cursor:pointer}
+#fresh .grp small{color:var(--soft);font-weight:400}
 #newNote{background:var(--card);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:15px}
 footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 </style>
@@ -176,6 +181,7 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
 
   <section id="shows" hidden>
     <p id="newNote" hidden></p>
+    <div id="fresh" hidden></div>
     <details id="trip" class="trip">
       <summary>Going somewhere? <span id="tripSum"></span></summary>
       <form id="tripForm">
@@ -530,6 +536,42 @@ function fillMenus(){
    Morrison, not Denver). Bands other people follow are listed last, to find new ones.
    The trip stays on this phone. */
 let trip = load("tf.trip", null);
+// "New for you": this phone remembers which shows of each band it has already shown you.
+// A band you just started following counts as all seen, so only dates added later show up as new.
+let fresh = [], freshOpen = "";
+const showKey = s => s.day + "|" + s.venue;
+function findFresh(){
+  const seen = load("tf.seen", {});
+  for (const b of bands.filter(on)){
+    const keys = tours.filter(s => s.band === b && s.day >= today).map(showKey);
+    if (seen[b]) fresh.push(...tours.filter(s => s.band === b && s.day >= today && !seen[b].includes(showKey(s))));
+    seen[b] = keys;
+  }
+  save("tf.seen", seen);
+}
+function renderFresh(){
+  const list = fresh.filter(s => on(s.band));
+  $("#fresh").hidden = !list.length;
+  if (!list.length) return;
+  // Near your home base (or your trip) in full; elsewhere, one line per band.
+  const nearYou = s => regionOf(s.state) === home || (trip && s.state === trip.state && s.day >= trip.from && s.day <= trip.to);
+  const near = list.filter(nearYou), far = list.filter(s => !nearYou(s));
+  const groups = [...new Set(list.map(s => s.band))];
+  $("#fresh").innerHTML = `<h2>New for you<small>since your last visit</small></h2>` +
+    near.map(showCard).join("") +
+    groups.map(b => {
+      const away = far.filter(s => s.band === b); if (!away.length) return "";
+      const n = list.filter(s => s.band === b).length, nn = near.filter(s => s.band === b).length;
+      return `<button type="button" class="grp" data-fresh="${esc(b)}">${esc(b)} added ${n} date${n > 1 ? "s" : ""}${nn ? `, ${nn} near you` : ""}<small style="display:block">${freshOpen === b ? "Hide" : "See " + (nn ? "the rest" : "them")} ›</small></button>` +
+        (freshOpen === b ? byMonth(away) : "");
+    }).join("") +
+    `<button type="button" class="btn" data-fresh-done style="width:100%;margin-top:8px">Got it</button>`;
+}
+$("#fresh").onclick = e => {
+  if (e.target.closest("[data-fresh-done]")){ fresh = []; renderFresh(); return; }
+  const g = e.target.closest("[data-fresh]"); if (!g) return;
+  freshOpen = freshOpen === g.dataset.fresh ? "" : g.dataset.fresh; renderFresh();
+};
 const fmtDay = iso => day(iso).toLocaleDateString("en-US", {weekday: "short", month: "short", day: "numeric"});
 function renderTrip(){
   const states = Object.entries(STATES).sort((a, b) => a[1].localeCompare(b[1]));
@@ -559,7 +601,7 @@ $("#tripForm").onsubmit = e => {
 };
 $("#tripClear").onclick = () => { trip = null; save("tf.trip", null); $("#tripForm").reset(); renderTrip(); };
 
-function all(){ fillMenus(); renderTrip(); renderShows(); renderVenues(); renderVenueShows(); renderBoxOffices(); renderIwic(); }
+function all(){ fillMenus(); renderFresh(); renderTrip(); renderShows(); renderVenues(); renderVenueShows(); renderBoxOffices(); renderIwic(); }
 
 const TABS = ["bands","shows","venues","iwic","add"];
 let currentTab = "bands";
@@ -878,7 +920,7 @@ Promise.all([
   tours = [...(t.tours || []), ...fromVenues].sort((a, b) => a.day.localeCompare(b.day));
   bands = (b.bands || []).map(x => x.name);
   bandInfo = Object.fromEntries((b.bands || []).map(x => [x.name, x]));
-  keepOldPicks();
+  keepOldPicks(); findFresh();
   $("#updated").textContent = "Last checked " + new Date(t.updated).toLocaleDateString("en-US", {weekday: "long", month: "short", day: "numeric"}) + ".";
   renderBands(); all();
   if (!bands.some(on) && !load("tf.skipWelcome", false)){ document.documentElement.classList.add("welcome"); renderWelcome(); }
