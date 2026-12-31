@@ -14,4 +14,4 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
-      - run: node tourfinder/debug/look.cjs https://www.pertnearsandstone.com/tour https://www.brokencompassbluegrass.com/tour https://www.coffisbrothers.com/tour
+      - run: node tourfinder/debug/read.mjs
