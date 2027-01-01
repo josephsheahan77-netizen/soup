@@ -131,6 +131,18 @@ html.welcome body{background:#111923}
 #fresh .grp{display:block;width:100%;text-align:left;font:600 15px "Work Sans",sans-serif;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:10px 0;cursor:pointer}
 #fresh .grp small{color:var(--soft);font-weight:400}
 #newNote{background:var(--card);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:15px}
+/* Photo reader: a playlist screenshot or poster becomes a list of bands to check. */
+.photoBtn{display:block;width:100%;margin-top:10px;font:600 15px "Work Sans",sans-serif;color:var(--ink);background:none;border:1px dashed var(--line);border-radius:12px;padding:12px;cursor:pointer}
+#welcome .photoBtn{border-color:var(--accent);color:var(--accent)}
+#photoSheet{position:fixed;inset:0;z-index:20;background:rgba(10,15,22,.92);overflow:auto;padding:6vh 16px 40px}
+#photoSheet>div{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+#photoSheet h2{margin:0 0 4px}
+#photoSheet label{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 2px;cursor:pointer}
+#photoSheet label input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+#photoSheet label small{display:block;color:var(--soft);font-size:13px}
+#photoSheet .acts{display:flex;gap:8px;margin-top:14px}
+#photoSheet .acts .btn{flex:1}
+#photoSheet .btn.go{background:var(--accent);border-color:var(--accent)}
 footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 </style>
 </head>
@@ -141,6 +153,7 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
   <h2>What kind of music?</h2>
   <div id="wGenres"></div>
   <input type="search" id="wQ" placeholder="Search for a band" autocomplete="off" aria-label="Search for a band">
+  <button type="button" class="photoBtn" data-photo="welcome">📷 Add bands from a photo<br><small style="font-weight:400">a playlist screenshot or a concert poster</small></button>
   <div id="wChips"></div>
   <div id="wSug" role="listbox"></div>
   <div class="wimport">
@@ -150,6 +163,8 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
   <button type="button" id="wGo" disabled>Pick 3 bands to start</button>
   <button type="button" id="wSkip">Skip for now</button>
 </div>
+<input type="file" id="photoFile" accept="image/*" hidden>
+<div id="photoSheet" hidden role="dialog" aria-modal="true" aria-labelledby="photoTitle"><div id="photoBox"></div></div>
 <main>
   <h1>Next Show</h1>
   <p class="sub">Shows from your favorite bands and Northwest venues, read from their own websites.</p>
@@ -211,6 +226,7 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
         <button class="btn go" id="findGo">Search</button></div>
       </label>
       <div id="findOut" role="status"></div>
+      <button type="button" class="photoBtn" data-photo="bands">📷 Add bands from a photo: a playlist screenshot or a concert poster</button>
     </form>
     <h2 class="split">My bands</h2>
     <p class="sub">Search above to follow a band. Your list stays on this phone only. Tap a name to see all its shows; uncheck to stop following.</p>
@@ -844,14 +860,21 @@ $("#wChips").onclick = e => {
 };
 const leaveWelcome = () => { document.documentElement.classList.remove("welcome"); scrollTo({top: 0}); };
 $("#wSkip").onclick = () => { save("tf.skipWelcome", true); saveWGenres(); renderBands(); all(); leaveWelcome(); };
-$("#wGo").onclick = async () => {
-  $("#wGo").disabled = true; $("#wGo").textContent = "Saving your bands…";
+// Follow a list of bands: ones on Next Show right away; new ones by finding their website
+// (MusicBrainz) and adding it, like the Add tab does. Returns what happened, for a note.
+async function followAll(list){
   const added = [], nosite = [];
-  for (const h of wPicks){
-    if (h.local){ hidden.delete(h.name); shown.add(h.name); continue; }
-    // A band new to Next Show: find its website and add it, like the Add tab does.
+  for (const h of list){
+    const have = h.local ? h.name : bands.find(b => sq(b) === sq(h.name));
+    if (have){ hidden.delete(have); shown.add(have); continue; }
     try {
-      const d = await mbGet(`artist/${h.id}?inc=url-rels`);
+      let id = h.id;
+      if (!id){   // a name from a photo: find the artist by name first
+        const r = await mbGet(`artist/?query=${encodeURIComponent(`artist:"${h.name}"`)}&limit=5`);
+        id = (r.artists || []).find(a => a.score >= 90 && sq(a.name) === sq(h.name))?.id;
+        if (!id){ nosite.push(h.name); continue; }
+      }
+      const d = await mbGet(`artist/${id}?inc=url-rels`);
       const site = (d.relations || []).filter(r => r.type === "official homepage" && !r.ended).map(r => r.url.resource)
         .find(u => !/facebook|instagram|twitter|bandcamp|myspace|linktr|youtube|spotify/i.test(u));
       if (!site){ nosite.push(h.name); continue; }
@@ -862,11 +885,71 @@ $("#wGo").onclick = async () => {
       myLinks.add(site.toLowerCase()); added.push(h.name);
     } catch { nosite.push(h.name); }
   }
-  save("tf.hidden", [...hidden]); save("tf.shown", [...shown]); save("tf.mine", [...myLinks]); saveWGenres();
-  const note = [added.length ? `New to Next Show: ${added.join(", ")}. We'll read their tour dates within a few days, once they've been checked.` : "",
+  save("tf.hidden", [...hidden]); save("tf.shown", [...shown]); save("tf.mine", [...myLinks]);
+  return [added.length ? `New to Next Show: ${added.join(", ")}. We'll read their tour dates within a few days, once they've been checked.` : "",
     nosite.length ? `Couldn't find a website for ${nosite.join(", ")}. If you know it, paste it on the Add tab.` : ""].filter(Boolean).join(" ");
+}
+$("#wGo").onclick = async () => {
+  $("#wGo").disabled = true; $("#wGo").textContent = "Saving your bands…";
+  const note = await followAll(wPicks); saveWGenres();
   $("#newNote").textContent = note; $("#newNote").hidden = !note;
   wPicks = []; renderBands(); all(); tab("shows"); leaveWelcome();
+};
+
+// Photo reader: the photo goes to our reader on Supabase (Claude reads the names), then comes back
+// as a list to check. The photo isn't kept.
+const PHOTO_URL = `${SUPABASE}/functions/v1/read-band-photo`;
+let photoFrom = "", photoNames = [];
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-photo]"); if (!b) return;
+  photoFrom = b.dataset.photo; $("#photoFile").value = ""; $("#photoFile").click();
+});
+const shrink = file => new Promise((ok, bad) => {
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const k = Math.min(1, 1568 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    ok(c.toDataURL("image/jpeg", 0.85).split(",")[1]);
+  };
+  img.onerror = () => bad(new Error("That file isn't a photo."));
+  img.src = url;
+});
+const sheet = html => { $("#photoBox").innerHTML = html; $("#photoSheet").hidden = false; };
+const closeSheet = () => { $("#photoSheet").hidden = true; };
+$("#photoFile").onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  sheet(`<h2 id="photoTitle">Reading your photo…</h2><p class="where">This takes a few seconds. The photo goes to an AI (Claude) to read the band names, and isn't kept.</p>`);
+  try {
+    const image = await shrink(file);
+    const r = await fetch(PHOTO_URL, {method: "POST", headers: {apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json"},
+      body: JSON.stringify({image, media_type: "image/jpeg"})}).catch(() => null);
+    const d = r ? await r.json().catch(() => ({})) : {};
+    if (!r || !r.ok) throw new Error(r?.status === 404 ? "The photo reader isn't switched on yet." : d.error || "Couldn't reach the photo reader. Try again in a minute.");
+    photoNames = (d.artists || []).map(n => ({name: bands.find(b => sq(b) === sq(n)) || n}));
+    if (!photoNames.length) throw new Error("No band names found in that photo. Try a clearer screenshot or poster.");
+    const title = d.kind === "poster" && d.event ? esc(d.event) + (d.when || d.where ? `<small>${esc([d.when, d.where].filter(Boolean).join(" · "))}</small>` : "") : `Found ${photoNames.length} band${photoNames.length > 1 ? "s" : ""}`;
+    sheet(`<h2 id="photoTitle">${title}</h2><p class="where">Uncheck any you don't want to follow.</p>` +
+      photoNames.map((h, i) => { const on_ = bands.includes(h.name);
+        return `<label><input type="checkbox" data-pn="${i}" ${on(h.name) ? "disabled" : "checked"}><span>${esc(h.name)}<small>${on(h.name) ? "Already following" : on_ ? (upcoming(h.name) ? upcoming(h.name) + " upcoming shows" : "On Next Show") : "New to Next Show: we'll look up their website"}</small></span></label>`; }).join("") +
+      `<div class="acts"><button type="button" class="btn" data-photo-cancel>Cancel</button><button type="button" class="btn go" data-photo-ok>Follow checked</button></div>`);
+  } catch (err) {
+    sheet(`<h2 id="photoTitle">Couldn't read that</h2><p class="where">${esc(err.message)}</p><div class="acts"><button type="button" class="btn" data-photo-cancel>OK</button></div>`);
+  }
+};
+$("#photoSheet").onclick = async e => {
+  if (e.target.closest("[data-photo-cancel]") || e.target === $("#photoSheet")){ closeSheet(); return; }
+  const ok = e.target.closest("[data-photo-ok]"); if (!ok) return;
+  const picked = [...document.querySelectorAll("#photoSheet [data-pn]:checked")].map(c => photoNames[+c.dataset.pn]);
+  if (photoFrom === "welcome"){
+    // On the welcome screen the picks become chips, same as searching.
+    for (const h of picked) if (!wPicks.some(p => sq(p.name) === sq(h.name))) wPicks.push({name: h.name, local: bands.includes(h.name)});
+    closeSheet(); wSugs = genreSugs(); renderWelcome(); return;
+  }
+  ok.disabled = true; ok.textContent = "Following…";
+  const note = await followAll(picked);
+  closeSheet(); renderBands(); all();
+  $("#findOut").innerHTML = `<p class="where">${esc(note || `Following ${picked.length} band${picked.length === 1 ? "" : "s"}.`)}</p>`;
 };
 
 Promise.all([

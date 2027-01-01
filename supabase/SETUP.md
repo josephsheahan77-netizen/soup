@@ -125,3 +125,23 @@ In a few seconds the soup should fill in with "Read from the board. Check it, th
 
 ## Cost
 Each photo costs roughly 1 to 2 cents. 50 photos a day is about $15 to $30 a month.
+
+# Next Show photo reader (bands from a playlist screenshot or poster)
+
+On Next Show, "📷 Add bands from a photo" sends the picture to a small function in your Supabase
+project. The function asks Claude to list the band names, and the page shows them as a checklist.
+The photo isn't saved. Until this is set up, the button just says the photo reader isn't switched on yet.
+
+It uses the same Anthropic key as the soup-board reader above.
+
+1. If you haven't yet, do steps 1 and 2 of the soup-board reader: get an Anthropic API key, set a
+   monthly spend limit, and add it in Supabase as the secret `ANTHROPIC_API_KEY`.
+2. In Supabase, open **Edge Functions** → **Deploy a new function** → **Via Editor**.
+3. Name it exactly `read-band-photo`.
+4. Replace the sample code with everything in [`functions/read-band-photo/index.ts`](functions/read-band-photo/index.ts) and click **Deploy**.
+5. In the function's **Details** (or settings), turn **off** "Verify JWT" / "Enforce JWT verification".
+   The function protects itself: it only answers soupsandtunes.com, rejects oversized photos, and your
+   spend limit caps costs.
+6. Try it: open Next Show, tap **📷 Add bands from a photo** under Find a band, and pick a screenshot of a playlist.
+
+Cost: roughly 1 to 3 cents a photo.
