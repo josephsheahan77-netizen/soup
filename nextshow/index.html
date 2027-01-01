@@ -767,7 +767,7 @@ $("#addForm").onsubmit = async e => {
     }
     $("#addMsg").textContent = said === "ok" ? (kind === "festival" ? "Thanks! We'll read the lineup within a few days, once it's been checked. It'll show on your Wish list tab."
         : kind === "playlist" ? "Thanks! We'll look up every artist within a few days, once it's been checked. They'll show under My bands."
-        : `Thanks! We'll check that ${kind}'s site within a few days, once it's been checked.`)
+        : `Thanks! We'll look at that ${kind}'s site within a few days.`)
       : said === "bad link" ? "That doesn't look like a website link." : "Couldn't add it right now. Try again later.";
     if (said === "ok"){ $("#addUrl").value = ""; $("#addName").value = ""; $("#addNames").value = ""; }
   } catch { $("#addMsg").textContent = "Couldn't add it right now. Try again later."; }
