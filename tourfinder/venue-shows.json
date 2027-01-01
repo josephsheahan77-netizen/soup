@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-31T19:08:06.082Z",
+ "updated": "2027-01-01T22:04:13.537Z",
  "report": {
   "The Get Down": 24,
-  "Revolution Hall": 28,
-  "Mississippi Studios": 102,
-  "Aladdin Theater": 74,
+  "Revolution Hall": 29,
+  "Mississippi Studios": 101,
+  "Aladdin Theater": 73,
   "Wonder Ballroom": 28,
   "Crystal Ballroom": 7,
-  "Mission Theater": 20,
-  "Edgefield": 35,
+  "Mission Theater": 19,
+  "Edgefield": 33,
   "Grand Lodge": 23,
-  "The Ruins": 11,
-  "Double Mountain": 1,
-  "Trout Lake Hall": 36,
-  "Volcanic Theatre Pub": 20,
-  "The Belfry": 12,
-  "WOW Hall": 28
+  "The Ruins": 10,
+  "Double Mountain": 3,
+  "Trout Lake Hall": 35,
+  "Volcanic Theatre Pub": 19,
+  "The Belfry": 11,
+  "WOW Hall": 27
  },
  "venues": [
   {
@@ -182,138 +182,6 @@
  ],
  "shows": [
   {
-   "venue": "Aladdin Theater",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "",
-   "act": "Jenny Dont And The Spurs Cowboy Prom Nye 2026",
-   "url": "https://www.etix.com/ticket/p/40559385/jenny-dont-and-the-spurs-cowboy-prom-nye-2026-portland-aladdin-theater"
-  },
-  {
-   "venue": "Double Mountain",
-   "town": "Hood River",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "21:00",
-   "act": "Ring in 2027 with The West Coast Superstars!",
-   "url": "https://doublemountainbrewery.com/event/ring-in-2027-with-the-west-coast-superstars/"
-  },
-  {
-   "venue": "Edgefield",
-   "town": "Troutdale",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "19:00",
-   "act": "New Year's Eve in the Winery",
-   "url": "https://www.mcmenamins.com/events/279779-new-years-eve-in-the-winery"
-  },
-  {
-   "venue": "Edgefield",
-   "town": "Troutdale",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "20:00",
-   "act": "New Year’s Eve with My Siamese Twin",
-   "url": "https://www.mcmenamins.com/events/279432-new-years-eve-with-my-siamese-twin"
-  },
-  {
-   "venue": "Mission Theater",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "19:00",
-   "act": "New Year's Eve with Garcia Birthday Band",
-   "url": "https://www.mcmenamins.com/events/278879-new-years-eve-with-garcia-birthday-band"
-  },
-  {
-   "venue": "Mississippi Studios",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "",
-   "act": "The Macks",
-   "url": "https://www.etix.com/ticket/p/80232497/the-macks-portland-mississippi-studios"
-  },
-  {
-   "venue": "Mississippi Studios",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "",
-   "act": "New Year's Eve with DJ Anjali and The Incredible Kid",
-   "url": "https://www.etix.com/ticket/p/49920507/sold-outnew-years-eve-with-dj-anjali-and-the-incredible-kid-portland-polaris-hall",
-   "styles": [
-    "edm"
-   ]
-  },
-  {
-   "venue": "Revolution Hall",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "",
-   "act": "The Disco Biscuits NYE",
-   "url": "https://www.etix.com/ticket/p/95972752/sold-outthe-disco-biscuits-nye-portland-revolution-hall"
-  },
-  {
-   "venue": "Revolution Hall",
-   "town": "Portland",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "",
-   "act": "NONBINARY GIRLFRIEND",
-   "url": "https://www.etix.com/ticket/p/38743141/nonbinary-girlfriend-portland-show-bar-at-revolution-hall"
-  },
-  {
-   "venue": "The Belfry",
-   "town": "Sisters",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "20:00",
-   "act": "New Years Eve with Kota Dosa",
-   "url": "https://belfryevents.com/event/new-years-eve-with-kota-dosa/"
-  },
-  {
-   "venue": "The Ruins",
-   "town": "Hood River",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "21:00",
-   "act": "NYE Party with Scott Pemberton O Theory",
-   "url": "https://www.theruins.org/event-details/nye-party-with-scott-pemberton-o-theory"
-  },
-  {
-   "venue": "Trout Lake Hall",
-   "town": "Trout Lake",
-   "state": "WA",
-   "day": "2026-12-31",
-   "time": "20:00",
-   "act": "Drag in the New Year with Never Come Down, Tradwife Stringband, Silk & Steel",
-   "url": "https://troutlakehall.eventcalendarapp.com/december-31-2026",
-   "styles": [
-    "bluegrass"
-   ]
-  },
-  {
-   "venue": "Volcanic Theatre Pub",
-   "town": "Bend",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "21:00",
-   "act": "New Years Eve w/ MiMOSA and Goopsteppa",
-   "url": "https://www.tixr.com/groups/volcanictheatre/events/new-years-eve-w-mimosa-and-goopsteppa-213317"
-  },
-  {
-   "venue": "WOW Hall",
-   "town": "Eugene",
-   "state": "OR",
-   "day": "2026-12-31",
-   "time": "19:30",
-   "act": "Dyke NYE 2027",
-   "url": "https://wowhall.org/event/dyke-night/"
-  },
-  {
    "venue": "Edgefield",
    "town": "Troutdale",
    "state": "OR",
@@ -459,8 +327,20 @@
    "state": "OR",
    "day": "2027-01-06",
    "time": "",
-   "act": "Info",
+   "act": "Join or Die: A Screening and Conversation About Democratic Participation",
    "url": "https://www.etix.com/ticket/p/47460859/join-or-diea-screening-and-conversation-about-democratic-participation-portland-revolution-hall"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-01-06",
+   "time": "",
+   "act": "The People's Jam (FREE)",
+   "url": "https://www.etix.com/ticket/p/95676374/the-peoples-jam-free-portland-show-bar-at-revolution-hall",
+   "styles": [
+    "jam"
+   ]
   },
   {
    "venue": "Edgefield",
@@ -563,6 +443,15 @@
    "styles": [
     "edm"
    ]
+  },
+  {
+   "venue": "Double Mountain",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2027-01-09",
+   "time": "19:30",
+   "act": "Sgnt. Klaver's Album cover band",
+   "url": "https://doublemountainbrewery.com/event/live-music-featuring-sgnt-klavers-album-cover-band/"
   },
   {
    "venue": "Edgefield",
@@ -785,6 +674,15 @@
    "styles": [
     "edm"
    ]
+  },
+  {
+   "venue": "Double Mountain",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2027-01-15",
+   "time": "19:30",
+   "act": "Use' TA D",
+   "url": "https://doublemountainbrewery.com/event/live-music-featuring-use-ta-d/"
   },
   {
    "venue": "Edgefield",
@@ -1248,8 +1146,8 @@
    "state": "OR",
    "day": "2027-01-23",
    "time": "20:00",
-   "act": "Satsang",
-   "url": "https://www.tixr.com/groups/volcanictheatre/events/satsang-205995"
+   "act": "Satsang w/ Brian Ernst",
+   "url": "https://www.tixr.com/groups/volcanictheatre/events/satsang-w-brian-ernst-205995"
   },
   {
    "venue": "Edgefield",
@@ -1451,6 +1349,15 @@
    "time": "",
    "act": "Dina Martina",
    "url": "https://www.etix.com/ticket/p/83189114/dina-martina-portland-aladdin-theater"
+  },
+  {
+   "venue": "Double Mountain",
+   "town": "Hood River",
+   "state": "OR",
+   "day": "2027-01-29",
+   "time": "19:30",
+   "act": "Sean Mclean & the Vibetenders",
+   "url": "https://doublemountainbrewery.com/event/live-music-featuring-sean-mclean-the-vibetenders-3/"
   },
   {
    "venue": "Edgefield",
@@ -1774,6 +1681,15 @@
    "styles": [
     "rock"
    ]
+  },
+  {
+   "venue": "Mississippi Studios",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-03",
+   "time": "",
+   "act": "galdive & rum.gold - A Friend Tour",
+   "url": "https://www.etix.com/ticket/p/49234574/galdive-rumgold-a-friend-tour-portland-polaris-hall"
   },
   {
    "venue": "Revolution Hall",
@@ -2617,6 +2533,24 @@
    "time": "",
    "act": "Ryan Conner",
    "url": "https://www.etix.com/ticket/p/47998328/ryan-conner-portland-mississippi-studios"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-20",
+   "time": "",
+   "act": "CHARLIE BERENS: THE LOST AND FOUND TOUR (EARLY SHOW)",
+   "url": "https://www.etix.com/ticket/p/74724244/charlie-berensthe-lost-and-found-tour-early-show-portland-revolution-hall"
+  },
+  {
+   "venue": "Revolution Hall",
+   "town": "Portland",
+   "state": "OR",
+   "day": "2027-02-20",
+   "time": "",
+   "act": "CHARLIE BERENS: THE LOST AND FOUND TOUR",
+   "url": "https://www.etix.com/ticket/p/83277371/charlie-berensthe-lost-and-found-tour-portland-revolution-hall"
   },
   {
    "venue": "The Belfry",

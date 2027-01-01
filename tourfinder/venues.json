@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T19:04:18.137Z",
+ "updated": "2027-01-01T22:00:52.175Z",
  "venues": [
   {
    "venue": "Saturn",
@@ -82,31 +82,11 @@
    "shows": 1
   },
   {
-   "venue": "The Freight",
-   "city": "Berkeley",
-   "state": "CA",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 2
-  },
-  {
    "venue": "Felton Music Hall",
    "city": "Felton",
    "state": "CA",
    "bands": [
     "Grateful Shred"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
-   "venue": "The Center For The Arts",
-   "city": "Grass Valley",
-   "state": "CA",
-   "bands": [
-    "The Brothers Comatose"
    ],
    "also": [],
    "shows": 1
@@ -139,16 +119,6 @@
    "state": "CA",
    "bands": [
     "The Brothers Comatose"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
-   "venue": "Crown Hall Inc",
-   "city": "Mendocino",
-   "state": "CA",
-   "bands": [
-    "The Coffis Brothers"
    ],
    "also": [],
    "shows": 1
@@ -210,16 +180,6 @@
    "state": "CA",
    "bands": [
     "The Coffis Brothers"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
-   "venue": "Harlow's",
-   "city": "Sacramento",
-   "state": "CA",
-   "bands": [
-    "Yonder Mountain String Band"
    ],
    "also": [],
    "shows": 1
@@ -317,28 +277,6 @@
    ],
    "also": [],
    "shows": 1
-  },
-  {
-   "venue": "Boulder Theater",
-   "city": "Boulder",
-   "state": "CO",
-   "bands": [
-    "Broken Compass Bluegrass"
-   ],
-   "also": [
-    "The Infamous Stringdusters"
-   ],
-   "shows": 1
-  },
-  {
-   "venue": "Cervantes' Masterpiece Ballroom & Cervantes' Other Side",
-   "city": "Denver",
-   "state": "CO",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 2
   },
   {
    "venue": "Ogden Theatre",
@@ -455,16 +393,6 @@
    "state": "CO",
    "bands": [
     "Dogs In A Pile"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
-   "venue": "Telluride Bluegrass Festival 2027",
-   "city": "Telluride",
-   "state": "CO",
-   "bands": [
-    "Yonder Mountain String Band"
    ],
    "also": [],
    "shows": 1
@@ -591,16 +519,6 @@
    "shows": 1
   },
   {
-   "venue": "Ocala Citizens' Circle",
-   "city": "Ocala",
-   "state": "FL",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
    "venue": "The Social",
    "city": "Orlando",
    "state": "FL",
@@ -675,11 +593,10 @@
    "city": "Atlanta",
    "state": "GA",
    "bands": [
-    "Yonder Mountain String Band",
     "The Wood Brothers"
    ],
    "also": [],
-   "shows": 2
+   "shows": 1
   },
   {
    "venue": "Westside Motor Lounge",
@@ -712,16 +629,6 @@
    "shows": 1
   },
   {
-   "venue": "Wildwood Smokehouse & Saloon",
-   "city": "Iowa City",
-   "state": "IA",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
    "venue": "Treefort Music Hall",
    "city": "Boise",
    "state": "ID",
@@ -742,32 +649,12 @@
    "shows": 1
   },
   {
-   "venue": "The Castle Theatre",
-   "city": "Bloomington",
-   "state": "IL",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
    "venue": "Martyrs'",
    "city": "Chicago",
    "state": "IL",
    "bands": [
     "Armchair Boogie",
     "The Brothers Comatose"
-   ],
-   "also": [],
-   "shows": 2
-  },
-  {
-   "venue": "Space",
-   "city": "Evanston",
-   "state": "IL",
-   "bands": [
-    "Yonder Mountain String Band"
    ],
    "also": [],
    "shows": 2
@@ -823,16 +710,6 @@
    "shows": 1
   },
   {
-   "venue": "The Cabot",
-   "city": "Beverly",
-   "state": "MA",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
    "venue": "The Wilbur",
    "city": "Boston",
    "state": "MA",
@@ -883,16 +760,6 @@
    "shows": 1
   },
   {
-   "venue": "Gordon Center For Performing Arts",
-   "city": "Owings Mills",
-   "state": "MD",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
    "venue": "State Theatre",
    "city": "Portland",
    "state": "ME",
@@ -933,31 +800,11 @@
    "shows": 1
   },
   {
-   "venue": "Flagstar Strand Theatre",
-   "city": "Pontiac",
-   "state": "MI",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
    "venue": "Electric Forest Festival",
    "city": "Rothbury",
    "state": "MI",
    "bands": [
     "The String Cheese Incident"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
-   "venue": "Knuckleheads",
-   "city": "Kansas City",
-   "state": "MO",
-   "bands": [
-    "Yonder Mountain String Band"
    ],
    "also": [],
    "shows": 1
@@ -978,16 +825,6 @@
    "state": "MO",
    "bands": [
     "The Brothers Comatose"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
-   "venue": "The Sheldon Concert Hall and Galleries",
-   "city": "St. Louis",
-   "state": "MO",
-   "bands": [
-    "Yonder Mountain String Band"
    ],
    "also": [],
    "shows": 1
@@ -1093,16 +930,6 @@
    "shows": 1
   },
   {
-   "venue": "The Waiting Room Lounge",
-   "city": "Omaha",
-   "state": "NE",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
    "venue": "Tico Time Bluegrass Festival",
    "city": "Aztec",
    "state": "NM",
@@ -1163,31 +990,11 @@
    "shows": 1
   },
   {
-   "venue": "Sony Hall",
-   "city": "New York",
-   "state": "NY",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
    "venue": "The Capitol Theatre",
    "city": "Port Chester",
    "state": "NY",
    "bands": [
     "Dogs In A Pile"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
-   "venue": "Beston Hall at Nazareth University",
-   "city": "Rochester",
-   "state": "NY",
-   "bands": [
-    "Yonder Mountain String Band"
    ],
    "also": [],
    "shows": 1
@@ -1213,16 +1020,6 @@
    "shows": 1
   },
   {
-   "venue": "Beachland Ballroom & Tavern",
-   "city": "Cleveland",
-   "state": "OH",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
    "venue": "The Odeon",
    "city": "Cleveland",
    "state": "OH",
@@ -1237,11 +1034,10 @@
    "city": "Columbus",
    "state": "OH",
    "bands": [
-    "Yonder Mountain String Band",
     "Armchair Boogie"
    ],
    "also": [],
-   "shows": 2
+   "shows": 1
   },
   {
    "venue": "Volcanic Theatre Pub",
@@ -1327,16 +1123,6 @@
    "shows": 1
   },
   {
-   "venue": "Charleston Pour House",
-   "city": "Charleston",
-   "state": "SC",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 2
-  },
-  {
    "venue": "The Charleston Pour House",
    "city": "Charleston",
    "state": "SC",
@@ -1392,16 +1178,6 @@
    "state": "St. James Parish",
    "bands": [
     "The Brothers Comatose"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
-   "venue": "The Park Theater",
-   "city": "Mcminnville",
-   "state": "TN",
-   "bands": [
-    "Yonder Mountain String Band"
    ],
    "also": [],
    "shows": 1
@@ -1467,16 +1243,6 @@
    "shows": 1
   },
   {
-   "venue": "Tally Ho Theater",
-   "city": "Leesburg",
-   "state": "VA",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
    "venue": "Elevation 27",
    "city": "Virginia Beach",
    "state": "VA",
@@ -1525,16 +1291,6 @@
    ],
    "also": [],
    "shows": 1
-  },
-  {
-   "venue": "Nectar Lounge",
-   "city": "Seattle",
-   "state": "WA",
-   "bands": [
-    "Yonder Mountain String Band"
-   ],
-   "also": [],
-   "shows": 2
   },
   {
    "venue": "The Showbox",
@@ -1644,16 +1400,6 @@
   {
    "venue": "The Argo",
    "city": "Milwaukee",
-   "state": "WI",
-   "bands": [
-    "Armchair Boogie"
-   ],
-   "also": [],
-   "shows": 1
-  },
-  {
-   "venue": "Holiday Inn Stevens Point - Convention Ctr",
-   "city": "Stevens Point",
    "state": "WI",
    "bands": [
     "Armchair Boogie"

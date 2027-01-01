@@ -1,27 +1,16 @@
-# New this week (2026-12-31)
+# New this week (2027-01-01)
 
-9 new shows since 2026-12-29.
+0 new shows since 2026-12-31.
 
 ## Northwest
-- 2027-04-15 · **The Coffis Brothers** · The Belfry, Sisters, OR
-
+None this week.
 
 ## Everywhere else
-- 2026-12-31 · **The Coffis Brothers** · Crown Hall Inc, Mendocino, CA
-- 2027-01-02 · **The Coffis Brothers** · Old Western Saloon, Point Reyes Station, CA
-- 2027-01-13 · **The Coffis Brothers** · Tropic of Cancer Music Festival 2027, Todos Santos, Mexico
-- 2027-03-06 · **The Coffis Brothers** · The Siren, Morro Bay, CA
-- 2027-03-20 · **The Coffis Brothers** · Moe's Alley, Santa Cruz, CA
-- 2027-03-21 · **The Coffis Brothers** · Moe's Alley, Santa Cruz, CA
-- 2027-04-30 · **The Coffis Brothers** · Hopmonk Tavern, Sebastopol, CA
-- 2027-06-25 · **The Coffis Brothers** · Ten Mile Creek Revival 2027, Laytonville, CA
 
 ## Added from the page
-- band: added as "Grateful Shred" (19 upcoming shows)
-- band: already on the list
+Nothing added this week.
 
 ## Bands on the same bill to look up
-- The Infamous Stringdusters (with Broken Compass Bluegrass)
 - Charlie Parr (with Armchair Boogie)
 - Useful Jenkins (with Armchair Boogie)
 - Feed The Dog (with Armchair Boogie)
@@ -51,4 +40,4 @@
 
 ## Couldn't read this week
 - Pert Near Sandstone: error: read 0 shows (kept last scan's 8)
-- Broken Compass Bluegrass: error: read 0 shows (kept last scan's 16)
+- Broken Compass Bluegrass: error: read 0 shows (kept last scan's 15)
