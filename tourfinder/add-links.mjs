@@ -176,11 +176,23 @@ async function addList(link, bands, festivals) {
 const checked = await readJson("links-checked.json", {});
 let all = [];
 try { all = await links(); } catch (e) { console.log("Couldn't get the added links:", e.message); }
-const waiting = all.filter(l => !checked[l.url.toLowerCase()]);
+// Now that anyone can use Next Show, a link is only opened once it's OK'd (listed in approved.json).
+// New ones wait, and GitHub emails a list of them once.
+const approved = new Set((await readJson("approved.json", { urls: [] })).urls.map(u => u.toLowerCase()));
+const unchecked = all.filter(l => !checked[l.url.toLowerCase()]);
+const waiting = unchecked.filter(l => approved.has(l.url.toLowerCase()));
+const held = unchecked.filter(l => !approved.has(l.url.toLowerCase()));
 if (process.argv.includes("--count")) {
-  console.log(waiting.length, "links waiting");
+  const told = await readJson("links-held.json", { urls: [] });
+  const fresh = held.filter(l => !told.urls.includes(l.url.toLowerCase()));
+  console.log(waiting.length, "links OK'd and waiting;", held.length, "waiting for an OK,", fresh.length, "of them new");
+  if (fresh.length) {
+    await writeFile(new URL("held-email.md", here), "These links were added on Next Show and are waiting for your OK before they're opened. " +
+      "Tell Claude which ones are fine.\n\n" + held.map(l => `- ${l.kind}: ${l.name ? l.name + " · " : ""}${l.url}${l.names ? " (with a pasted lineup)" : ""}`).join("\n") + "\n");
+    await writeJson("links-held.json", { urls: [...new Set([...told.urls, ...fresh.map(l => l.url.toLowerCase())])] });
+  }
   if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT,
-    `pending=${waiting.length}\nvenues=${waiting.filter(l => l.kind === "venue").length}\n`);
+    `pending=${waiting.length}\nvenues=${waiting.filter(l => l.kind === "venue").length}\nheld=${fresh.length}\n`);
   process.exit(0);
 }
 const bandFile = await readJson("bands.json", { bands: [] });

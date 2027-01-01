@@ -1,5 +1,6 @@
 # Next Show: links people add on the page (bands, venues, playlists, festivals) are
-# checked once a day, early morning, instead of waiting for Monday's scan.
+# checked once a day, early morning, once they're OK'd (tourfinder/approved.json).
+# New links that aren't OK'd yet are emailed as a list, once.
 # Most runs take a few seconds: they only ask Supabase whether anything new was added.
 name: Next Show daily adds
 on:
@@ -8,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: nextshow
   cancel-in-progress: false
@@ -38,9 +40,16 @@ jobs:
         continue-on-error: true
         env:
           MB_LIMIT: "100"
-      - name: Save
-        if: steps.count.outputs.pending != '0'
+      - name: Email me links waiting for an OK
+        if: steps.count.outputs.held != '0'
         run: |
+          gh issue create --title "Next Show: links waiting for your OK ($(date '+%b %d'))" --body-file tourfinder/held-email.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save
+        if: steps.count.outputs.pending != '0' || steps.count.outputs.held != '0'
+        run: |
+          rm -f tourfinder/held-email.md
           git config user.name "Next Show"
           git config user.email "actions@users.noreply.github.com"
           git add tourfinder/

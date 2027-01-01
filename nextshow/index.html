@@ -473,7 +473,7 @@ function renderIwic(){
   const known = new Set(festivals.map(f => f.url.toLowerCase()));
   const pending = [...wish].filter(u => !known.has(u));
   $("#festList").innerHTML = festivals.filter(f => wish.has(f.url.toLowerCase())).map(f => festCard(f, true)).join("") +
-    pending.map(u => `<div class="fest"><div class="n">${esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</div><p class="where">We'll read the lineup early tomorrow morning.</p></div>`).join("")
+    pending.map(u => `<div class="fest"><div class="n">${esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}</div><p class="where">We'll read the lineup within a few days, once it's been checked.</p></div>`).join("")
     || `<div class="empty">No festivals yet. Add one from the Add tab: paste the festival's lineup page and pick Festival.</div>`;
   const others = festivals.filter(f => !wish.has(f.url.toLowerCase()));
   $("#festOthers").innerHTML = others.map(f => festCard(f, false)).join("") || `<div class="empty">None yet.</div>`;
@@ -689,7 +689,7 @@ $("#findOut").onclick = async e => {
       body: JSON.stringify({p_url: site, p_kind: "band", p_name: h.name})});
     if (!r.ok || await r.json() !== "ok") throw new Error();
     myLinks.add(site.toLowerCase()); save("tf.mine", [...myLinks]);
-    h.state = "added"; h.msg = "Added. We'll read their tour dates early tomorrow morning.";
+    h.state = "added"; h.msg = "Added. We'll read their tour dates within a few days, once they've been checked.";
   } catch { h.msg = "Couldn't add right now. Try again in a minute."; }
   renderHits();
 };
@@ -765,9 +765,9 @@ $("#addForm").onsubmit = async e => {
       myLinks.add(url.toLowerCase()); save("tf.mine", [...myLinks]);
       if (kind === "festival"){ wish.add(url.toLowerCase()); save("tf.wish", [...wish]); renderIwic(); }
     }
-    $("#addMsg").textContent = said === "ok" ? (kind === "festival" ? "Thanks! We'll read the lineup early tomorrow morning. It'll show on your Wish list tab."
-        : kind === "playlist" ? "Thanks! We'll look up every artist early tomorrow morning. They'll show under My bands."
-        : `Thanks! We'll check that ${kind}'s site early tomorrow morning.`)
+    $("#addMsg").textContent = said === "ok" ? (kind === "festival" ? "Thanks! We'll read the lineup within a few days, once it's been checked. It'll show on your Wish list tab."
+        : kind === "playlist" ? "Thanks! We'll look up every artist within a few days, once it's been checked. They'll show under My bands."
+        : `Thanks! We'll check that ${kind}'s site within a few days, once it's been checked.`)
       : said === "bad link" ? "That doesn't look like a website link." : "Couldn't add it right now. Try again later.";
     if (said === "ok"){ $("#addUrl").value = ""; $("#addName").value = ""; $("#addNames").value = ""; }
   } catch { $("#addMsg").textContent = "Couldn't add it right now. Try again later."; }
@@ -863,7 +863,7 @@ $("#wGo").onclick = async () => {
     } catch { nosite.push(h.name); }
   }
   save("tf.hidden", [...hidden]); save("tf.shown", [...shown]); save("tf.mine", [...myLinks]); saveWGenres();
-  const note = [added.length ? `New to Next Show: ${added.join(", ")}. We'll read their tour dates early tomorrow morning.` : "",
+  const note = [added.length ? `New to Next Show: ${added.join(", ")}. We'll read their tour dates within a few days, once they've been checked.` : "",
     nosite.length ? `Couldn't find a website for ${nosite.join(", ")}. If you know it, paste it on the Add tab.` : ""].filter(Boolean).join(" ");
   $("#newNote").textContent = note; $("#newNote").hidden = !note;
   wPicks = []; renderBands(); all(); tab("shows"); leaveWelcome();
