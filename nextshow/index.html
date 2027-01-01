@@ -131,13 +131,14 @@ html.welcome body{background:#111923}
 #fresh .grp{display:block;width:100%;text-align:left;font:600 15px "Work Sans",sans-serif;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);padding:10px 0;cursor:pointer}
 #fresh .grp small{color:var(--soft);font-weight:400}
 #newNote{background:var(--card);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:15px}
+button.linkish{display:block;margin:8px auto 0;font:400 14px "Work Sans",sans-serif;color:var(--soft);background:none;border:0;text-decoration:underline;cursor:pointer}
 footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 </style>
 </head>
 <body>
 <div id="welcome">
   <h1>Who do you love seeing live?</h1>
-  <p class="sub">Tap a kind of music or search for a band. Pick a few and we'll show you where they're playing. Your picks stay on this phone.</p>
+  <p class="sub">Tap a kind of music or search for a band. Pick one or more and we'll show you where they're playing. Your picks stay on this phone.</p>
   <h2>What kind of music?</h2>
   <div id="wGenres"></div>
   <input type="search" id="wQ" placeholder="Search for a band" autocomplete="off" aria-label="Search for a band">
@@ -147,9 +148,11 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
     <button type="button" disabled>Import from Spotify<small>Coming soon</small></button>
     <button type="button" disabled>Import from Apple Music<small>Coming soon</small></button>
   </div>
-  <button type="button" id="wGo" disabled>Pick 3 bands to start</button>
+  <button type="button" id="wGo" disabled>Pick a band to start</button>
   <button type="button" id="wSkip">Skip for now</button>
+  <button type="button" class="linkish" data-restore>Moving from another phone? Restore your backup</button>
 </div>
+<input type="file" id="restoreFile" accept=".json,.txt,application/json,text/plain" hidden>
 <main>
   <h1>Next Show</h1>
   <p class="sub">Shows from your favorite bands and Northwest venues, read from their own websites.</p>
@@ -215,6 +218,14 @@ footer{color:var(--soft);font-size:13px;margin-top:28px;border-top:1px solid var
     <h2 class="split">My bands</h2>
     <p class="sub">Search above to follow a band. Your list stays on this phone only. Tap a name to see all its shows; uncheck to stop following.</p>
     <div id="bandList"></div>
+    <h2 class="split">Back up my list</h2>
+    <p class="sub">Your bands live only on this phone. Save a backup file to keep them safe, or to move them to a new phone.</p>
+    <div class="row" style="flex-wrap:wrap">
+      <button type="button" class="btn" id="saveBackup">Save a backup</button>
+      <button type="button" class="btn" data-restore>Restore a backup</button>
+      <button type="button" class="btn" id="copyList">Copy band names</button>
+    </div>
+    <p class="where" id="backupMsg" role="status"></p>
     <h2 class="split">My genres</h2>
     <p class="sub">Pick what you like. These become the filters on the Venues tab and under "Also near you".</p>
     <div class="genres" id="genrePick"></div>
@@ -799,8 +810,8 @@ function renderWelcome(note){
   $("#wChips").innerHTML = wPicks.map((h, i) => `<span class="wchip">${esc(h.name)}<button type="button" data-unpick="${i}" aria-label="Remove ${esc(h.name)}">×</button></span>`).join("");
   $("#wGenres").innerHTML = Object.entries(GENRE_NAMES).map(([g, n]) => `<button type="button" data-wg="${g}" aria-pressed="${wGenres.includes(g)}">${esc(n)}</button>`).join("");
   const n = wPicks.length;
-  $("#wGo").disabled = n < 3;
-  $("#wGo").textContent = n >= 3 ? "Show me where they're playing" : `Pick ${3 - n} more band${3 - n > 1 ? "s" : ""}`;
+  $("#wGo").disabled = n < 1;
+  $("#wGo").textContent = n ? "Show me where they're playing" : "Pick a band to start";
 }
 function wSearch(){
   const q = $("#wQ").value.trim(), seq = ++wSeq;
@@ -867,6 +878,48 @@ $("#wGo").onclick = async () => {
     nosite.length ? `Couldn't find a website for ${nosite.join(", ")}. If you know it, paste it on the Add tab.` : ""].filter(Boolean).join(" ");
   $("#newNote").textContent = note; $("#newNote").hidden = !note;
   wPicks = []; renderBands(); all(); tab("shows"); leaveWelcome();
+};
+
+// Backup: everything Next Show keeps on this phone, in one small file. Trip plans stay out.
+function backupData(){
+  return {app: "Next Show", version: 1, saved: new Date().toISOString().slice(0, 10),
+    following: bands.filter(on), shown: [...shown], hidden: [...hidden], mine: [...myLinks],
+    genres: myGenres, home, wish: [...wish]};
+}
+$("#saveBackup").onclick = () => {
+  const d = backupData(), a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], {type: "application/json"}));
+  a.download = `next-show-backup-${d.saved}.json`; document.body.append(a); a.click(); a.remove();
+  $("#backupMsg").textContent = `Saved a backup of ${d.following.length} band${d.following.length === 1 ? "" : "s"}. Keep the file somewhere safe (Files, email it to yourself).`;
+};
+$("#copyList").onclick = async () => {
+  const names = bands.filter(on).join("\n");
+  try { await navigator.clipboard.writeText(names); $("#backupMsg").textContent = "Copied your band names."; }
+  catch { $("#backupMsg").textContent = names ? "Couldn't copy on this phone. Your bands: " + bands.filter(on).join(", ") : "You're not following any bands yet."; }
+};
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-restore]")) return;
+  $("#restoreFile").value = ""; $("#restoreFile").click();
+});
+// Restore adds to what's here (nothing is removed). A plain list of band names works too.
+$("#restoreFile").onchange = async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const text = await file.text(); let d = null, got = 0;
+  try { d = JSON.parse(text); } catch {}
+  const names = d ? [...(d.following || []), ...(d.shown || [])] : text.split(/\r?\n|,/).map(t => t.trim()).filter(Boolean);
+  for (const n of names){ const b = bands.find(x => sq(x) === sq(n)); if (b && !on(b)){ hidden.delete(b); shown.add(b); got++; } }
+  if (d){
+    for (const u of d.mine || []) myLinks.add(String(u).toLowerCase());
+    for (const u of d.wish || []) wish.add(u);
+    if (Array.isArray(d.genres) && d.genres.length){ myGenres = d.genres.filter(g => GENRE_NAMES[g]); save("tf.genres", myGenres); }
+    if (d.home && REGIONS.some(r => r[0] === d.home)){ home = d.home; save("tf.home", home); fillMenus(); }
+  }
+  save("tf.hidden", [...hidden]); save("tf.shown", [...shown]); save("tf.mine", [...myLinks]); save("tf.wish", [...wish]);
+  const total = bands.filter(on).length;
+  const msg = total ? `Restored. You're following ${total} band${total === 1 ? "" : "s"}${got ? "" : " (nothing new in that file)"}.` : "Couldn't find any Next Show bands in that file.";
+  renderBands(); all();
+  if (total && document.documentElement.classList.contains("welcome")){ save("tf.skipWelcome", true); leaveWelcome(); tab("bands"); }
+  $("#backupMsg").textContent = msg;
 };
 
 Promise.all([
