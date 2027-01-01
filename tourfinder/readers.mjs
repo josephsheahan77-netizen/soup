@@ -57,14 +57,6 @@ export async function readBitWidget({ url }) {
   const browser = await chromium.launch();
   try {
     const page = await (await browser.newContext()).newPage();
-    // The band's page downloads its own date list from Bandsintown to fill the box. Keep a copy: on some
-    // computers (GitHub's) the box downloads the list but never draws it, so the list is the fallback.
-    const listed = [];
-    page.on("response", async r => {
-      if (!/rest\.bandsintown\.com\/.*\/events/i.test(r.url())) return;
-      const t = await r.text().catch(() => "");
-      try { const a = JSON.parse(t.trim().startsWith("[") ? t : t.slice(t.indexOf("(") + 1, t.lastIndexOf(")"))); if (Array.isArray(a)) listed.push(...a); } catch {}
-    });
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
     await page.waitForTimeout(6000);
     for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 800); await page.waitForTimeout(700); }
@@ -114,19 +106,8 @@ export async function readBitWidget({ url }) {
       const city = title(cityRaw), venue = title(venueRaw);
       out.push({ day: iso(year, m, day), venue: clean(venue), city, state, with: co.map(clean) });
     });
-    if (!out.length && listed.length) return fromList(listed);
     return out;
   } finally { await browser.close(); }
-}
-
-// Bandsintown's date list, as the band's page downloads it: one entry per show.
-function fromList(list) {
-  const seen = new Set();
-  return list.filter(e => e?.datetime && e.venue).map(e => {
-    const v = e.venue, us = !v.country || /united states|^us$|^usa$/i.test(v.country);
-    return { day: e.datetime.slice(0, 10), venue: clean(v.name || ""), city: title(clean(v.city || "")),
-      state: clean(us || /canada/i.test(v.country) ? v.region || "" : v.country), with: (e.lineup || []).slice(1).map(clean) };
-  }).filter(s => s.day >= today && !seen.has(s.day + s.venue) && seen.add(s.day + s.venue));
 }
 
 export const READ = { page: readPage, seated: readSeated, bitwidget: readBitWidget };
