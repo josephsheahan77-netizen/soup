@@ -1,63 +1,15 @@
 {
- "updated": "2026-12-31T20:31:14.473Z",
+ "updated": "2027-01-01T20:50:41.389Z",
  "sources": {
-  "Double Mountain": 1,
+  "Double Mountain": 3,
   "Walking Man": 6,
-  "Trout Lake Hall": 36,
-  "McMenamins Edgefield": 37,
-  "Everybody's Brewing": 6,
+  "Trout Lake Hall": 35,
+  "McMenamins Edgefield": 35,
+  "Everybody's Brewing": 4,
   "Hood Crest Winery": 10,
-  "The Ruins": 11
+  "The Ruins": 10
  },
  "shows": [
-  {
-   "act": "New Year's Eve in the Winery",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-31",
-   "time": "19:00",
-   "url": "https://www.mcmenamins.com/events/279779-new-years-eve-in-the-winery"
-  },
-  {
-   "act": "New Year's Eve with MPort DJ",
-   "venue": "Granada Theatre",
-   "town": "The Dalles",
-   "day": "2026-12-31",
-   "time": "19:00",
-   "url": "https://www.granadatheatrethedalles.com"
-  },
-  {
-   "act": "Drag in the New Year with Never Come Down, Tradwife Stringband, Silk & Steel",
-   "venue": "Trout Lake Hall",
-   "town": "Trout Lake",
-   "day": "2026-12-31",
-   "time": "20:00",
-   "url": "https://troutlakehall.eventcalendarapp.com/december-31-2026"
-  },
-  {
-   "act": "New Year’s Eve with My Siamese Twin",
-   "venue": "McMenamins Edgefield",
-   "town": "Troutdale",
-   "day": "2026-12-31",
-   "time": "20:00",
-   "url": "https://www.mcmenamins.com/events/279432-new-years-eve-with-my-siamese-twin"
-  },
-  {
-   "act": "Ring in 2027 with The West Coast Superstars!",
-   "venue": "Double Mountain",
-   "town": "Hood River",
-   "day": "2026-12-31",
-   "time": "21:00",
-   "url": "https://doublemountainbrewery.com/event/ring-in-2027-with-the-west-coast-superstars/"
-  },
-  {
-   "act": "NYE Party with Scott Pemberton O Theory",
-   "venue": "The Ruins",
-   "town": "Hood River",
-   "day": "2026-12-31",
-   "time": "21:00",
-   "url": "https://www.theruins.org/event-details/nye-party-with-scott-pemberton-o-theory"
-  },
   {
    "act": "Reb Conner",
    "venue": "McMenamins Edgefield",
@@ -155,6 +107,14 @@
    "url": "https://www.mcmenamins.com/events/280745-second-saturday-irish-night"
   },
   {
+   "act": "Sgnt. Klaver's Album cover band",
+   "venue": "Double Mountain",
+   "town": "Hood River",
+   "day": "2027-01-09",
+   "time": "19:30",
+   "url": "https://doublemountainbrewery.com/event/live-music-featuring-sgnt-klavers-album-cover-band/"
+  },
+  {
    "act": "Lewi Longmire",
    "venue": "McMenamins Edgefield",
    "town": "Troutdale",
@@ -193,6 +153,14 @@
    "day": "2027-01-15",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/280749-a-town-called-home"
+  },
+  {
+   "act": "Use' TA D",
+   "venue": "Double Mountain",
+   "town": "Hood River",
+   "day": "2027-01-15",
+   "time": "19:30",
+   "url": "https://doublemountainbrewery.com/event/live-music-featuring-use-ta-d/"
   },
   {
    "act": "Megan Alder & the Woods",
@@ -393,6 +361,14 @@
    "day": "2027-01-29",
    "time": "19:00",
    "url": "https://www.mcmenamins.com/events/281043-the-fourth-friday-square-dance"
+  },
+  {
+   "act": "Sean Mclean & the Vibetenders",
+   "venue": "Double Mountain",
+   "town": "Hood River",
+   "day": "2027-01-29",
+   "time": "19:30",
+   "url": "https://doublemountainbrewery.com/event/live-music-featuring-sean-mclean-the-vibetenders-3/"
   },
   {
    "act": "Dolly & Friends with Honey Jays",
