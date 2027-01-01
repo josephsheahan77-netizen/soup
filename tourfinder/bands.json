@@ -150,8 +150,7 @@
     "jam",
     "rock",
     "blues"
-   ],
-   "via": "http://www.thewoodbrothers.com/"
+   ]
   },
   {
    "name": "Goose",
@@ -165,8 +164,7 @@
     "jam",
     "rock",
     "blues"
-   ],
-   "via": "https://www.goosetheband.com/home"
+   ]
   },
   {
    "name": "Grateful Shred",
@@ -176,7 +174,6 @@
     "id": "bf394b4f-7571-48b4-867f-bfd177c8e7c8"
    },
    "added": "2026-12-24",
-   "via": "https://gratefulshredmusic.com/",
    "genres": [
     "jam",
     "rock"

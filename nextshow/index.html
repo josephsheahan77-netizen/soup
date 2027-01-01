@@ -290,11 +290,37 @@ const myLinks = new Set(load("tf.mine", [])), wish = new Set(load("tf.wish", [])
 const GENRE_NAMES = {bluegrass: "Bluegrass", americana: "Americana", jam: "Jam", country: "Country", rock: "Rock", metal: "Metal",
   edm: "EDM", hiphop: "Hip Hop", jazz: "Jazz", blues: "Blues & Soul", reggae: "Reggae", latin: "Latin"};
 let myGenres = load("tf.genres", ["bluegrass", "americana", "jam"]).filter(g => GENRE_NAMES[g]);
+// Bands you added: each link you add gets a random ID, kept here on the phone in tf.mine.
+// A band added from it carries that ID ("via") in the public list, never your link.
+// (Phones from before this kept the links themselves; those still match by the band's own website.)
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };
+const myHosts = () => new Set([...myLinks].filter(u => /^https?:/i.test(u)).map(hostOf).filter(Boolean));
+function addedByMe(b){
+  if (!b) return false;
+  if (b.via && myLinks.has(String(b.via).toLowerCase())) return true;
+  return !!(b.site && myHosts().has(hostOf(b.site)));
+}
 function on(name){
   if (hidden.has(name)) return false;
   if (shown.has(name)) return true;
-  const b = bandInfo[name];
-  return !!(b?.via && myLinks.has(b.via.toLowerCase()));  // you added it (or your playlist did)
+  return addedByMe(bandInfo[name]);   // you added it (or your playlist did)
+}
+// Add a link. Returns the link's random ID (kept on the phone), or throws.
+// Public sites are sent without the tracking bits after "?" or "#".
+const plainUrl = u => { try { const x = new URL(u); x.search = ""; x.hash = ""; return x.href; } catch { return u; } };
+async function submitLink(url, kind, name = null, names = null){
+  const body = JSON.stringify({p_url: url, p_kind: kind, p_name: name, ...(names ? {p_names: names} : {})});
+  const headers = {apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json"};
+  let r = await fetch(`${SUPABASE}/rest/v1/rpc/tf_submit`, {method: "POST", headers, body});
+  if (r.status === 404){   // before the database update: the older way, no ID
+    r = await fetch(`${SUPABASE}/rest/v1/rpc/tf_add`, {method: "POST", headers, body});
+    const said = r.ok ? await r.json() : "error";
+    if (said !== "ok") throw new Error(said);
+    return url.toLowerCase();
+  }
+  const d = r.ok ? await r.json() : {status: "error"};
+  if (d.status !== "ok" || !d.id) throw new Error(d.status || "error");
+  return d.id.toLowerCase();
 }
 // Phones that used Next Show before this change keep the bands they had on.
 function keepOldPicks(){
@@ -303,7 +329,7 @@ function keepOldPicks(){
   if (!hidden.size && !shown.size && !myLinks.size) return;   // brand-new phone: start empty
   for (const n of bands){
     const b = bandInfo[n];
-    if (!hidden.has(n) && (!b.via || myLinks.has(b.via.toLowerCase()))) shown.add(n);
+    if (!hidden.has(n) && (!b.via || addedByMe(b))) shown.add(n);
   }
   save("tf.shown", [...shown]);
 }
@@ -694,11 +720,7 @@ $("#findOut").onclick = async e => {
     const site = (d.relations || []).filter(r => r.type === "official homepage" && !r.ended).map(r => r.url.resource)
       .find(u => !/facebook|instagram|twitter|bandcamp|myspace|linktr|youtube|spotify/i.test(u));
     if (!site){ h.state = "nosite"; h.msg = `No website on file. If you know it, paste it on the <a class="link" href="#" data-goto-add="${esc(h.name)}">Add tab</a>.`; renderHits(); return; }
-    const r = await fetch(`${SUPABASE}/rest/v1/rpc/tf_add`, {method: "POST",
-      headers: {apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json"},
-      body: JSON.stringify({p_url: site, p_kind: "band", p_name: h.name})});
-    if (!r.ok || await r.json() !== "ok") throw new Error();
-    myLinks.add(site.toLowerCase()); save("tf.mine", [...myLinks]);
+    myLinks.add(await submitLink(plainUrl(site), "band", h.name)); save("tf.mine", [...myLinks]);
     h.state = "added"; h.msg = "Added. We'll read their tour dates within a few days, once they've been checked.";
   } catch { h.msg = "Couldn't add right now. Try again in a minute."; }
   renderHits();
@@ -764,15 +786,14 @@ $("#addForm").onsubmit = async e => {
   let url = $("#addUrl").value.trim();
   if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
   const kind = document.querySelector("input[name=kind]:checked").value;
+  if (kind !== "playlist") url = plainUrl(url);
   $("#addGo").disabled = true; $("#addMsg").textContent = "Adding…";
   try {
-    const r = await fetch(`${SUPABASE}/rest/v1/rpc/tf_add`, {method: "POST",
-      headers: {apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json"},
-      body: JSON.stringify({p_url: url, p_kind: kind, p_name: $("#addName").value.trim() || null,
-        ...(kind === "festival" && $("#addNames").value.trim() ? {p_names: $("#addNames").value.trim()} : {})})});
-    const said = r.ok ? await r.json() : "error";
+    let said = "ok", id = "";
+    try { id = await submitLink(url, kind, $("#addName").value.trim() || null, kind === "festival" && $("#addNames").value.trim() || null); }
+    catch (err) { said = err.message; }
     if (said === "ok"){
-      myLinks.add(url.toLowerCase()); save("tf.mine", [...myLinks]);
+      myLinks.add(id); save("tf.mine", [...myLinks]);
       if (kind === "festival"){ wish.add(url.toLowerCase()); save("tf.wish", [...wish]); renderIwic(); }
     }
     $("#addMsg").textContent = said === "ok" ? (kind === "festival" ? "Thanks! We'll read the lineup within a few days, once it's been checked. It'll show on your Wish list tab."
@@ -865,11 +886,7 @@ $("#wGo").onclick = async () => {
       const site = (d.relations || []).filter(r => r.type === "official homepage" && !r.ended).map(r => r.url.resource)
         .find(u => !/facebook|instagram|twitter|bandcamp|myspace|linktr|youtube|spotify/i.test(u));
       if (!site){ nosite.push(h.name); continue; }
-      const r = await fetch(`${SUPABASE}/rest/v1/rpc/tf_add`, {method: "POST",
-        headers: {apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json"},
-        body: JSON.stringify({p_url: site, p_kind: "band", p_name: h.name})});
-      if (!r.ok || await r.json() !== "ok") throw new Error();
-      myLinks.add(site.toLowerCase()); added.push(h.name);
+      myLinks.add(await submitLink(plainUrl(site), "band", h.name)); added.push(h.name);
     } catch { nosite.push(h.name); }
   }
   save("tf.hidden", [...hidden]); save("tf.shown", [...shown]); save("tf.mine", [...myLinks]); saveWGenres();

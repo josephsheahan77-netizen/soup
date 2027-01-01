@@ -17,8 +17,8 @@
 - 2027-06-25 · **The Coffis Brothers** · Ten Mile Creek Revival 2027, Laytonville, CA
 
 ## Added from the page
-- band: https://gratefulshredmusic.com/ → added as "Grateful Shred" (19 upcoming shows)
-- band: https://www.brokencompassbluegrass.com/tour → already on the list
+- band: added as "Grateful Shred" (19 upcoming shows)
+- band: already on the list
 
 ## Bands on the same bill to look up
 - The Infamous Stringdusters (with Broken Compass Bluegrass)

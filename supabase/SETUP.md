@@ -125,3 +125,21 @@ In a few seconds the soup should fill in with "Read from the board. Check it, th
 
 ## Cost
 Each photo costs roughly 1 to 2 cents. 50 photos a day is about $15 to $30 a month.
+
+# Next Show: keeping added links private (privacy step 1)
+
+Links people paste on Next Show's Add tab stay private. Public files only show a random ID,
+the daily job opens only links you've approved, and its emails give counts, never links.
+Until you do the steps below, added links are saved but not checked.
+
+1. In Supabase, open **SQL Editor**. Paste everything in [`phase1-privacy.sql`](phase1-privacy.sql),
+   read it over, and click **Run**. It ends with "Privacy step 1 is set up."
+2. In the same SQL Editor, run: `select tf_new_job_key();`
+   It shows a long key **once**. (The database keeps only a scrambled copy.)
+3. In GitHub, open the soup repository → **Settings** → **Secrets and variables** → **Actions** →
+   **New repository secret**. Name: `TF_JOB_KEY`. Secret: paste the key. Save.
+   Don't paste the key anywhere else (not in chat, not in an email).
+4. To approve links: Supabase → **Table Editor** → **tf_links**. Tick **approved** on the ones that
+   are fine. They're checked the next morning. GitHub emails you a count when new ones come in.
+
+If the key is ever exposed, repeat steps 2 and 3. The old key stops working right away.

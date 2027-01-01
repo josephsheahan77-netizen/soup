@@ -18,31 +18,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # the steps that visit band sites get no GitHub login
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Browser for bands that use a tour plug-in
         run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
-      - name: Check bands and venues added on the page
-        run: node tourfinder/add-links.mjs
-        continue-on-error: true
       - name: Read the tours
         id: read
         run: node tourfinder/fetch-tours.mjs
       - name: Read the venue calendars
         run: node tourfinder/venue-shows.mjs
         continue-on-error: true
+      - name: Privacy check (no private links in public files)
+        run: node tourfinder/privacy-check.mjs
       - name: Save
         run: |
           git config user.name "Tour finder"
           git config user.email "actions@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
           git add tourfinder/
           git diff --cached --quiet && exit 0
           git commit -m "Tour finder: weekly scan"
           git pull --rebase && git push
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Email me when new shows are booked
         if: (steps.read.outputs.new != '0' && steps.read.outputs.new != '') || (steps.read.outputs.added != '0' && steps.read.outputs.added != '')
         run: |
-          gh issue create --title "Next Show: new shows and links ($(date '+%b %d'))" --body-file tourfinder/new-this-week.md
+          gh issue create --title "Next Show: new shows and links ($(date '+%b %d'))" --repo "$GITHUB_REPOSITORY" --body-file tourfinder/new-this-week.md
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -39,18 +39,9 @@ begin
   return 'ok';
 end $$;
 
--- The scan's list (checked every morning for new ones): links from the last 120 days.
-drop function if exists public.tf_links_recent();
-create or replace function public.tf_links_recent()
-returns table (url text, kind text, name text, names text, added date)
-language sql stable security definer set search_path = public as $$
-  select url, kind, name, names, created_at::date from tf_links
-  where created_at > now() - interval '120 days' order by created_at;
-$$;
+-- The job's list of links is in phase1-privacy.sql (key-protected). The old public list is gone.
 
 revoke execute on function public.tf_add(text, text, text, text) from public;
-revoke execute on function public.tf_links_recent() from public;
 grant execute on function public.tf_add(text, text, text, text) to anon, authenticated;
-grant execute on function public.tf_links_recent() to anon, authenticated;
 
-select 'Next Show is set up (playlists and festivals too)' as done;
+select 'Next Show is set up. Now run phase1-privacy.sql too.' as done;

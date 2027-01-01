@@ -6,33 +6,47 @@
 //   playlist -> (Spotify, Apple Music, YouTube, Amazon Music) every artist on it is looked up on
 //            MusicBrainz for their own website, then checked like a band.
 //   festival -> the lineup is read the same way and saved to festivals.json for the "I wish I could" tab.
-// Anything it can't read is listed as "needs a look" in new-this-week.md.
-//   node tourfinder/add-links.mjs            (reads the list from Supabase)
-//   TF_LINKS_FILE=links.json node ...        (reads a local list instead, for testing)
-//   node tourfinder/add-links.mjs --count    (only says how many links are waiting; quick, for the 15-minute check)
+//
+// Privacy: links people add are private. Only links you've approved in Supabase are opened.
+// Public files get a random ID (via), never the link, and logs show only the website's domain.
+// It runs in three steps so the job key never sits alongside the website visits:
+//   node tourfinder/add-links.mjs --fetch    (needs TF_JOB_KEY) saves approved links to a temp file outside
+//                                            the repo, and counts links waiting for your OK
+//   node tourfinder/add-links.mjs            (no key) opens each saved link and writes results to a temp file
+//   node tourfinder/add-links.mjs --record   (needs TF_JOB_KEY) records the results in Supabase
+//   TF_LINKS_FILE=links.json node ...        (checks a local list instead, for testing)
 import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { appendFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { get, decode, READ, today } from "./readers.mjs";
 import { sniff } from "../tunes/calendars.mjs";
 import { findArtist } from "./musicbrainz.mjs";
 import { artistsFrom } from "./playlists.mjs";
 
 const here = new URL(".", import.meta.url);
-const SUPABASE = "https://tejtuiucbhaszlxolkou.supabase.co";
+const SUPABASE = process.env.TF_SUPABASE || "https://tejtuiucbhaszlxolkou.supabase.co";   // TF_SUPABASE: only for testing
 const KEY = "sb_publishable_5TJ0qE7DynhKzA1Et5-VdQ__rbgAS_6"; // public key; can only call the allowed functions
 
 const readJson = async (name, fallback) => readFile(new URL(name, here), "utf8").then(JSON.parse).catch(() => fallback);
 const writeJson = (name, data) => writeFile(new URL(name, here), JSON.stringify(data, null, 1) + "\n");
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, "").toLowerCase(); } catch { return ""; } };
 
-async function links() {
-  if (process.env.TF_LINKS_FILE) return JSON.parse(await readFile(process.env.TF_LINKS_FILE, "utf8"));
-  const res = await fetch(`${SUPABASE}/rest/v1/rpc/tf_links_recent`, {
-    method: "POST", headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: "{}" });
-  if (!res.ok) throw new Error(`Supabase said ${res.status} (run supabase/tour-finder.sql?)`);
-  return res.json();
+// Temp files live outside the repo, so they're never saved or published.
+const TMP = process.env.RUNNER_TEMP || tmpdir();
+const LINKS_FILE = process.env.TF_LINKS_FILE || join(TMP, "tf-links.json"), RESULTS_FILE = join(TMP, "tf-results.json");
+// Logs are public on GitHub: show a website's domain, never a full link.
+const scrub = t => String(t).replace(/https?:\/\/[^\s"')<>]+/gi, u => host(u) || "a link");
+async function job(fn, args) {
+  const res = await fetch(`${SUPABASE}/rest/v1/rpc/${fn}`, {
+    method: "POST", headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_key: process.env.TF_JOB_KEY, ...args }) });
+  if (!res.ok) throw new Error(`Supabase said ${res.status} to ${fn}`);
+  const t = await res.text(); return t ? JSON.parse(t) : null;
 }
+// A public site (band, venue, festival) is saved without tracking bits after "?" or "#".
+const plain = u => { try { const x = new URL(u); x.search = ""; x.hash = ""; return x.href; } catch { return u; } };
 
 // The site's own name, from its page title, choosing the part that matches the web address:
 // "Live Bluegrass Experience - Yonder Mountain String Band" on yondermountain.com -> "Yonder Mountain String Band".
@@ -92,7 +106,7 @@ async function addBand(link, bands, extra = {}) {
   try { shows = (await READ[found.tour.type](found.tour)).filter(s => s.day >= today).length; } catch {}
   if (!extra.genres) { try { extra.genres = (await findArtist(name))?.genres; } catch {} }
   bands.push({ name, site: new URL("/", link.url).href.replace(/\/$/, ""), tour: found.tour, added: today,
-    ...(extra.genres?.length ? { genres: extra.genres } : {}), ...(extra.from ? { from: extra.from } : {}), via: extra.via || link.url });
+    ...(extra.genres?.length ? { genres: extra.genres } : {}), ...(extra.from ? { from: extra.from } : {}), ...((extra.via || link.id) ? { via: extra.via || link.id } : {}) });
   return `added as "${name}" (${shows} upcoming shows)`;
 }
 
@@ -159,7 +173,7 @@ async function addList(link, bands, festivals) {
     lineup.push(a.name);
     if (known.has(a.name.toLowerCase())) { results.known.push(a.name); continue; }
     if (!a.site) { results.noSite.push(a.name); continue; }
-    const r = await addBand({ url: a.site, name: a.name }, bands, { genres: a.genres, from: from ? `festival: ${title}` : "", via: link.url }).catch(e => "needs a look: " + e.message);
+    const r = await addBand({ url: a.site, name: a.name }, bands, { genres: a.genres, from: from ? `festival: ${title}` : "", via: link.id }).catch(e => "needs a look: " + e.message);
     (/^added/.test(r) ? results.added : /already/.test(r) ? results.known : results.unreadable).push(a.name);
     known.add(a.name.toLowerCase());
   }
@@ -173,45 +187,54 @@ async function addList(link, bands, festivals) {
     n("unreadable", "couldn't be read")].filter(Boolean).join(", ") + (got.artists.length ? "" : "no artists found");
 }
 
-const checked = await readJson("links-checked.json", {});
-let all = [];
-try { all = await links(); } catch (e) { console.log("Couldn't get the added links:", e.message); }
-// Now that anyone can use Next Show, a link is only opened once it's OK'd (listed in approved.json).
-// New ones wait, and GitHub emails a list of them once.
-const approved = new Set((await readJson("approved.json", { urls: [] })).urls.map(u => u.toLowerCase()));
-const unchecked = all.filter(l => !checked[l.url.toLowerCase()]);
-const waiting = unchecked.filter(l => approved.has(l.url.toLowerCase()));
-const held = unchecked.filter(l => !approved.has(l.url.toLowerCase()));
-if (process.argv.includes("--count")) {
-  const told = await readJson("links-held.json", { urls: [] });
-  const fresh = held.filter(l => !told.urls.includes(l.url.toLowerCase()));
-  console.log(waiting.length, "links OK'd and waiting;", held.length, "waiting for an OK,", fresh.length, "of them new");
-  if (fresh.length) {
-    await writeFile(new URL("held-email.md", here), "These links were added on Next Show and are waiting for your OK before they're opened. " +
-      "Tell Claude which ones are fine.\n\n" + held.map(l => `- ${l.kind}: ${l.name ? l.name + " · " : ""}${l.url}${l.names ? " (with a pasted lineup)" : ""}`).join("\n") + "\n");
-    await writeJson("links-held.json", { urls: [...new Set([...told.urls, ...fresh.map(l => l.url.toLowerCase())])] });
+const out = t => process.env.GITHUB_OUTPUT ? appendFile(process.env.GITHUB_OUTPUT, t) : null;
+
+if (process.argv.includes("--fetch")) {
+  // Step 1 (has the key): approved links to a temp file, and how many new ones wait for an OK.
+  let waiting = [], held = {};
+  if (!process.env.TF_JOB_KEY) console.log("No job key yet (TF_JOB_KEY), so no links are checked. See supabase/SETUP.md.");
+  else {
+    try { waiting = await job("tf_job_links"); held = await job("tf_job_waiting", { p_mark: true }); }
+    catch (e) { console.log("Couldn't get the added links:", scrub(e.message)); }
   }
-  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT,
-    `pending=${waiting.length}\nvenues=${waiting.filter(l => l.kind === "venue").length}\nheld=${fresh.length}\n`);
+  await writeFile(LINKS_FILE, JSON.stringify(waiting));
+  const nHeld = Object.values(held).reduce((a, n) => a + n, 0);
+  console.log(waiting.length, "approved links to check;", nHeld, "new links waiting for your OK");
+  if (nHeld) await writeFile(join(TMP, "held-email.md"), `${nHeld} new link${nHeld > 1 ? "s were" : " was"} added on Next Show and ` +
+    `${nHeld > 1 ? "are" : "is"} waiting for your OK (${Object.entries(held).map(([k, n]) => `${n} ${k}${n > 1 ? "s" : ""}`).join(", ")}).\n\n` +
+    "To look at them: Supabase → Table Editor → tf_links. Tick **approved** on the ones that are fine; they're checked the next morning.\n\n" +
+    "(The links themselves are never shown here, because this page is public.)\n");
+  await out(`pending=${waiting.length}\nvenues=${waiting.filter(l => l.kind === "venue").length}\nheld=${nHeld}\n`);
   process.exit(0);
 }
+
+if (process.argv.includes("--record")) {
+  // Step 3 (has the key): what was found for each link goes back to Supabase.
+  const results = await readFile(RESULTS_FILE, "utf8").then(JSON.parse).catch(() => []);
+  let n = 0;
+  for (const r of results) { try { await job("tf_job_result", { p_id: r.id, p_result: r.result }); n++; } catch {} }
+  console.log(`Recorded ${n} of ${results.length} results.`);
+  process.exit(0);
+}
+
+// Step 2 (no key): open each approved link.
+const waiting = await readFile(LINKS_FILE, "utf8").then(JSON.parse).catch(() => []);
 const bandFile = await readJson("bands.json", { bands: [] });
 const venueFile = await readJson("venues-northwest.json", { venues: [] });
 const festFile = await readJson("festivals.json", { festivals: [] });
-const thisWeek = [];
+const results = [];
 for (const link of waiting) {
-  const k = link.url.toLowerCase();
+  if (link.kind !== "playlist") link.url = plain(link.url);
   let result;
   try {
     result = link.kind === "venue" ? await addVenue(link, venueFile)
       : link.kind === "playlist" || link.kind === "festival" ? await addList(link, bandFile.bands, festFile)
       : await addBand(link, bandFile.bands);
   } catch (e) { result = `needs a look: ${e.message.split("\n")[0]}`; }
-  checked[k] = { kind: link.kind, checked: today, result };
-  thisWeek.push({ ...link, result });
-  console.log(link.kind, link.url, "->", result);
+  result = scrub(result);
+  results.push({ id: link.id, result });
+  console.log(link.kind, host(link.url), "->", result);
   // Save after each link, so a slow playlist doesn't lose the ones before it.
   await writeJson("bands.json", bandFile); await writeJson("venues-northwest.json", venueFile);
-  await writeJson("festivals.json", festFile); await writeJson("links-checked.json", checked);
+  await writeJson("festivals.json", festFile); await writeFile(RESULTS_FILE, JSON.stringify(results));
 }
-await writeJson("links-this-week.json", thisWeek);

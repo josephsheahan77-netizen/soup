@@ -54,15 +54,17 @@ for (const s of tours) for (const raw of s.with) {
 }
 // Everything checked in the last 7 days (links are now checked every morning, not just on Mondays).
 const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
-const added = Object.entries(await readFile(new URL("links-checked.json", here), "utf8").then(JSON.parse).catch(() => ({})))
-  .filter(([, l]) => l.checked >= weekAgo).map(([url, l]) => ({ url, ...l }));
+// Names only: links people add are private.
+const newVenues = await readFile(new URL("venues-northwest.json", here), "utf8").then(JSON.parse).then(j => j.venues).catch(() => []);
+const added = [...bands.filter(b => b.added >= weekAgo).map(b => `band: ${b.name}${b.from ? " (" + b.from + ")" : ""}`),
+  ...newVenues.filter(v => v.added >= weekAgo).map(v => `venue: ${v.name}${v.town ? ", " + v.town : ""}${v.status === "check" ? " (calendar needs a look)" : ""}`)];
 const broken = Object.entries(report).filter(([, n]) => /^error/.test(n));
 const md = [
   `# New this week (${today})`, "",
   before ? `${newShows.length} new shows since ${before.updated.slice(0, 10)}.` : "First scan, so nothing to compare yet.", "",
   "## Northwest", ...(newShows.filter(s => NW.has(s.state)).map(line)), newShows.some(s => NW.has(s.state)) ? "" : "None this week.", "",
   "## Everywhere else", ...newShows.filter(s => !NW.has(s.state)).map(line), "",
-  "## Added from the page", ...(added.length ? added.map(l => `- ${l.kind}: ${l.url} → ${l.result}`) : ["Nothing added this week."]), "",
+  "## Added from the page", ...(added.length ? added.map(l => `- ${l}`) : ["Nothing added this week."]), "",
   "## Bands on the same bill to look up", ...[...coBills].map(([a, by]) => `- ${a} (with ${[...by].join(", ")})`), "",
   "## Couldn't read this week", ...(broken.length ? broken.map(([b, n]) => `- ${b}: ${n}`) : ["Every band site read fine."]), ""
 ].join("\n");

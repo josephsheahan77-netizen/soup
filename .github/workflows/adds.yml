@@ -1,7 +1,8 @@
 # Next Show: links people add on the page (bands, venues, playlists, festivals) are
-# checked once a day, early morning, once they're OK'd (tourfinder/approved.json).
-# New links that aren't OK'd yet are emailed as a list, once.
-# Most runs take a few seconds: they only ask Supabase whether anything new was added.
+# checked once a day, early morning, once you've approved them in Supabase (Table Editor > tf_links).
+# New links waiting for your OK are emailed as a count only: this repo is public, so links never appear here.
+# Privacy: the job key (secret TF_JOB_KEY) is given only to the two short steps that talk to Supabase.
+# The step that visits outside websites gets no key, and no GitHub login either.
 name: Next Show daily adds
 on:
   schedule:
@@ -19,18 +20,27 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Anything new added?
+      - name: Anything approved?
         id: count
-        run: node tourfinder/add-links.mjs --count
+        run: node tourfinder/add-links.mjs --fetch
+        env:
+          TF_JOB_KEY: ${{ secrets.TF_JOB_KEY }}
       - name: Browser for sites that need one
         if: steps.count.outputs.pending != '0'
         run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
-      - name: Check the new links
+      - name: Check the approved links
         if: steps.count.outputs.pending != '0'
         run: node tourfinder/add-links.mjs
+      - name: Record what was found
+        if: steps.count.outputs.pending != '0'
+        run: node tourfinder/add-links.mjs --record
+        env:
+          TF_JOB_KEY: ${{ secrets.TF_JOB_KEY }}
       - name: Read the tours
         if: steps.count.outputs.pending != '0'
         run: node tourfinder/fetch-tours.mjs && git checkout tourfinder/new-this-week.md
@@ -40,19 +50,24 @@ jobs:
         continue-on-error: true
         env:
           MB_LIMIT: "100"
-      - name: Email me links waiting for an OK
+      - name: Email me how many links are waiting for an OK
         if: steps.count.outputs.held != '0'
         run: |
-          gh issue create --title "Next Show: links waiting for your OK ($(date '+%b %d'))" --body-file tourfinder/held-email.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Next Show: links waiting for your OK ($(date '+%b %d'))" --body-file "$RUNNER_TEMP/held-email.md"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Privacy check (no private links in public files)
+        if: steps.count.outputs.pending != '0'
+        run: node tourfinder/privacy-check.mjs
       - name: Save
-        if: steps.count.outputs.pending != '0' || steps.count.outputs.held != '0'
+        if: steps.count.outputs.pending != '0'
         run: |
-          rm -f tourfinder/held-email.md
           git config user.name "Next Show"
           git config user.email "actions@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"
           git add tourfinder/
           git diff --cached --quiet && exit 0
           git commit -m "Next Show: added links"
           git pull --rebase && git push
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
